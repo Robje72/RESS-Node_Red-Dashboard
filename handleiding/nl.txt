@@ -1,0 +1,244 @@
+ui.uitleg | Uitleg
+ui.handleiding | Handleiding
+ui.zoek | Zoek in de handleiding
+ui.sluit | Sluiten
+ui.pagina | Deze pagina
+ui.stappen | Zo doe je dat
+ui.meldingen | Meldingen
+ui.toetsen | Toetsen
+ui.toon | Toon op het scherm
+ui.terug | Terug naar uitleg
+ui.loop | Loop met me mee
+ui.nstappen | {n} stappen
+ui.stap | stap {n} van {m}
+ui.vorige | Vorige
+ui.volgende | Volgende
+ui.klaar | Klaar
+ui.stop | Stoppen
+ui.ganaar | Ga naar {p}
+ui.velden | Velden in Instellingen
+ui.niets | Niets gevonden voor "{q}". Probeer een korter woord, zoals laden, prijs of token.
+ui.nietzichtbaar | Dit onderdeel staat nu niet op het scherm.
+ui.nu | Nu ingesteld
+ui.std | Standaard
+ui.mag | Toegestaan
+ui.leeg | niet ingevuld
+ui.aan | aan
+ui.uit | uit
+ui.pijltjes | De pijltjes doen niets als je in een invoerveld staat.
+ui.laden | Handleiding wordt geladen...
+ui.tm | t/m
+ui.of | of
+ui.grens | aansluitlimiet
+ui.gemeten | gemeten
+ui.formule | geldige formule
+ui.uumm | UU:MM
+ui.aanofuit | aan of uit
+p.ess | Energiebeheer | De startpagina: wat de thuisaccu nu doet, wat er gepland is, en de knoppen om zelf in te grijpen.
+p.ess.accu | Accu en laadtoestand | De 20 balkjes tonen hoe vol de accu is, elk balkje is 5%. Rood is tot 25%, oranje tot 50%, daarboven groen. Tijdens het laden vult het volgende balkje zich, bij ontladen loopt het bovenste leeg. // Ernaast staat wanneer de accu bij dit verbruik zijn doel of zijn minimum bereikt. Dat is een schatting, elke 5 minuten opnieuw berekend.
+p.ess.status | Actuele status | De live waarden van de Cerbo. **Actieve modus** heeft een regel per apparaat: de thuisaccu, de laadpaal en de zonnepanelen, ook als ze niets doen. Daaronder staat wat RESS doet en waarom, en tijdens het wachten wanneer het volgende laden of ontladen begint. // Staat er een streepje, dan kwam er de laatste 2 minuten geen waarde binnen. Bij **Net** is groen teruglevering.
+p.ess.planning | Planning (doorlopend) | Alle cycli van nu tot de laatste bekende prijs. RESS houdt steeds genoeg in de accu voor het huis tot het volgende laden en kijkt daarvoor 48 uur vooruit. Een cyclus is laden als stroom goedkoop is en daarna ontladen als stroom duur is. // **Dal** is de gemiddelde laadprijs, **Piek** de gemiddelde verkoopprijs en **Marge** het verschil. **SoC** toont het percentage bij het begin, na het laden en na het ontladen. // De prijzen van morgen komen meestal na 13:00. Tot die tijd rekent RESS met gemiddelde prijzen en staat het laden daarna er als voorlopig bij. Zodra de prijzen er zijn, plant RESS opnieuw.
+p.ess.herbereken | Prijzen en blokken nu herberekenen | Haalt de prijzen direct opnieuw op en maakt een nieuwe planning. Een venster toont of het gelukt is en wanneer het volgende laden en ontladen is. Meestal niet nodig: dat gebeurt elke 5 minuten vanzelf. Zijn de prijzen van morgen er na 21:00 nog niet, dan kun je ze hiermee zelf opvragen.
+p.ess.dess | Dynamic ESS | Kiest wie de accu stuurt. **Aan**: Victron stuurt via VRM. **Uit**: RESS stuurt met de planning op deze pagina.
+p.ess.zonnebonus | Zonnebonus | Rekent tussen zonsopkomst en zonsondergang met een hogere verkoopprijs. Zet dit alleen aan als je leverancier een zonnebonus geeft.
+p.ess.handmatig | Handmatig laden, ontladen of wachten | Zet de planning tijdelijk opzij. Op de knop staat hoelang. Daarna neemt de planning het vanzelf weer over; stond Dynamic ESS aan, dan gaat die ook weer aan. // De knop van de actieve stand is groen. // Tijdens een leersessie van de accu werken deze knoppen niet.
+p.ess.stop | Stoppen, verlengen en verkorten | **Stop handmatig** gaat direct terug naar de planning. Met + en - verschuif je het einde van de handmatige stand, standaard per 15 minuten.
+p.ess.analyse | Accu-analyse en (ont)laadplan | Een controlepaneel. Groen is in orde, oranje vraagt aandacht, rood is een fout. // Het (ont)laadplan toont de komende laad- en ontlaadkwartieren met prijs, vermogen en verwachte SoC. Met **Toon alle kwartieren** zie je de hele lijst. Onderaan staan de laatste meldingen.
+p.statistieken | Statistieken | Hoeveel stroom je gebruikt, opwekt, laadt en teruglevert, per kwartier, uur of dag.
+p.statistieken.periode | Periode kiezen | Kies Gisteren, Vandaag, Morgen, Week (7 dagen) of Maand (30 dagen). Morgen is een verwachting en blijft grijs tot de tarieven van morgen bekend zijn. In **History** kijk je een hele dag terug, met alle sessies en kosten. Staat er een laadplanning voor de auto klaar, dan telt die mee in Vandaag en Morgen.
+p.statistieken.totalen | Totalen | De som over de gekozen periode, met per tegel het bedrag en de gemiddelde prijs per kWh. **Echt betaald en ontvangen** is wat je met het net afrekent, met rechts het saldo. // **Verdeling over je installatie** is een berekening: wat het huis en de auto kostten en wat accu en zon opleverden. Zon is gratis, stroom uit de accu kost wat het laden kostte. Tel deze bedragen niet op bij het net. // **Verbruik** is het huis zonder de laadpaal. Zijn van een dag geen prijzen bewaard, dan staat erbij over hoeveel dagen het bedrag gaat. Met VRM als bron zie je alleen kWh.
+p.statistieken.energie | Energie per uur of dag | Volle staven zijn gemeten, gearceerde staven zijn een verwachting. De blauwe lijn is de SoC, af te lezen op de rechteras. Gestippeld is de verwachte SoC. Ook wat de auto nog gaat laden, staat er gearceerd bij (geel). // In de legenda staat bij elke soort het totaal, gelijk aan de tegels. Bij **SoC** staat de stand van nu, aan het eind van de dag of het gemiddelde.
+p.statistieken.net | Net per kwartier | Boven de nullijn haal je stroom van het net (rood), eronder lever je terug (groen). Naast **Nu** staat het vermogen van dit moment. Gestippeld is de verwachting.
+p.statistieken.bron | Waar de cijfers vandaan komen | Standaard de eigen metingen van de Cerbo. Zijn die er niet voor een periode, dan komen de cijfers uit VRM. Je kiest de bron in Instellingen, kolom 7.
+p.statistieken.hdag | History: een dag kiezen | Kies **History** en ga met ‹ en › naast de datum een dag terug of verder, of klik op de datum. In de kalender staat per dag wat hij kostte of opbracht. Dagen zonder gegevens zijn grijs.
+p.statistieken.htot | History: totalen van de dag | Wat er die dag verbruikt, opgewekt, geladen en teruggeleverd is, met de bedragen. Prijzen worden bewaard vanaf build 64. Van oudere dagen zie je alleen kWh.
+p.statistieken.hlijst | History: sessies en apparaten | Klik op een regel om hem uit te klappen. Je ziet elke laad- en ontlaadsessie van de accu en van de auto, met tijden, kWh en kosten. Stroom van je panelen is gratis. Energie uit de accu kost wat het laden ervan kostte. Bij het openen is alles dicht; er staat er steeds hooguit één open. // Klap je een laadsessie van de auto open, dan zie je het gemeten laadvermogen per 10 seconden, met de ingestelde laadstroom gestippeld. Wijs of tik in de grafiek voor de waarden. De laatste minuten van een lopende sessie komen elke 15 minuten bij het bestand op de Cerbo; op het scherm loopt hij gewoon mee.
+p.ress | RESS | De stroomprijzen van vandaag en morgen, met wat de accu wanneer gaat doen.
+p.ress.prijzen | Prijslijnen | Blauw is wat je per kWh betaalt, groen gestippeld wat je per kWh krijgt. De rode lijn is nu, de paarse is middernacht. // De witte stippellijn is de verwachte SoC. Beweeg over de grafiek of tik erop voor de precieze prijs. // Ontbreken er prijzen, dan staat hier waarom, wanneer RESS het opnieuw probeert en wat de accu intussen doet.
+p.ress.balk | Gekleurde balk | Wat de accu per kwartier doet: **blauw** laden, **groen** ontladen, **oranje** wachten. Tussen laadkwartieren kunnen wachtkwartieren zitten, omdat die net te duur zijn. Is een laadkwartier half geel, dan laadt de accu ook met zon van je eigen panelen. De **roze** strook onderin laat zien wanneer de auto laadt: wat gepland is en wat al gebeurd is.
+p.ress.cycli | Cycli boven de grafiek | Elke haak loopt van het begin van het laden tot het einde van het ontladen. De nummers zijn dezelfde als in de planning op Energiebeheer.
+p.ress.dalpiek | Dal-piek verschil | Zo groot moet het verschil tussen de laagste en hoogste prijs minstens zijn om een cyclus te maken. Bij elke cyclus staat het echte verschil: groen is genoeg, rood te weinig.
+p.laadpaal | Laadpaal | De auto laden in de goedkoopste kwartieren, zonder de thuisaccu in de weg te zitten.
+p.laadpaal.status | Status | Of de auto is aangesloten, hoe hard hij laadt en hoeveel kWh er in deze sessie bij kwam. // Laadt de auto langzamer dan je koos, dan staat eronder waarom en tot hoe laat. // Het laden is klaar als de auto 5 minuten bijna geen stroom meer vraagt. Een melding **Geladen** van de laadpaal alleen is niet genoeg. Is de auto 100%, dan mag hij nog even doorladen om zijn cellen gelijk te trekken. Hoelang stel je in bij Instellingen, kolom 4.
+p.laadpaal.start | Starten en stoppen | Met de linkerknop gaat de timer of het laden in, met de rechterknop stop je. Is de tijd te kort om je doel te halen, dan krijg je eerst een keuze.
+p.laadpaal.ampere | Laadstroom | Hoeveel ampère de auto per fase mag gebruiken. Bij slim laden kiest RESS dit zelf per kwartier.
+p.laadpaal.stand | Timer-stand | **Slim laden** kiest zelf de goedkoopste kwartieren en houdt rekening met de thuisaccu en de zon. Bij **Start/stop** kies je zelf de starttijd; met **Auto en doel** rekent RESS de stoptijd uit. Bij **Uit** en **Stop** hoef je niets over de auto in te vullen. Met het prullenbakje wis je de planning. // Je keuzes worden pas opgeslagen bij **Start timer**. Start je niet, dan vervallen ze zodra je naar een andere pagina gaat. // Loopt slim laden, dan staan auto, doel en eindtijd vast. Klik eerst op **Stop timer** om ze te wijzigen. // Begint de auto niet vanzelf, dan probeert RESS het zelf nog een paar keer. // Heb je bij Start/stop of Stop niet ingevuld hoe vol de auto is, dan stopt het laden op de stoptijd.
+p.laadpaal.voorstel | Laadvoorstel | Zoekt in de komende 24 uur de goedkoopste aaneengesloten perioden voor de laadduur die je kiest. Je neemt er één over met Opslaan.
+p.laadpaal.auto | Auto | Kies de auto die je gaat laden. De accugrootte en het laadverlies staan bij **Naam en gegevens**. Het verlies stelt zichzelf bij als je na een sessie invult welk percentage de auto bereikte. // Heb je een OBD2-dongle in de auto en een lezer (ESP32), dan koppel je de dongle ook bij **Naam en gegevens**. Klik op de regel met de accustand voor alle gegevens uit de auto.
+p.laadpaal.aanvang | Accu bij aanvang en laden tot | Vul het percentage in dat de auto nu aangeeft. Dat moet elke keer opnieuw, want de laadpaal kan het niet uitlezen. Bij **Laden tot** kies je hoe vol de auto moet worden. // Met een OBD2-dongle vult RESS dit zelf in als de auto thuiskomt, met de tijd van de meting erbij. Je mag het altijd wijzigen. Een meting start nooit het laden.
+p.laadpaal.klaar | Klaar om | De tijd waarop de auto klaar moet zijn, tot 24 uur vooruit.
+p.laadpaal.stroom | Als de thuisaccu ook laadt | De aansluiting is te klein om beide op vol vermogen te laden. Met **10 A** houdt de thuisaccu voorrang. Met **16 A** gaat de auto voor en laadt de thuisaccu langzamer.
+p.laadpaal.resultaat | Planning van slim laden | Wat de auto nodig heeft, wanneer hij klaar is en wat het kost. Stroom van je eigen panelen telt als gratis. Soms stelt RESS voor om de thuisaccu voor de auto in te zetten. Dat gebeurt alleen als jij op **Inzetten** klikt. // Slim laden begint op het gunstigste moment en laadt daarna aan één stuk door tot het doel. In de duurste kwartieren gaat de auto naar 6 A, de laagste stroom. Zo gaat de laadpaal tussendoor niet uit en blijft de auto wakker. Alleen als er op de aansluiting geen 6 A over is, stopt het laden even. Staat Auto doorladen na 100% aan en is het doel 100%, dan laadt hij daarna door op 6 A om de cellen te balanceren.
+p.laadpaal.timer | Timer en kosten | De start- en stoptijd met de verwachte kosten. Groene kwartieren zijn goedkoop, rode duur. Tijdens het laden zie je wat het tot nu toe kostte. // De timer loopt op de Cerbo zelf. De telefoon en het dashboard mogen dus dicht.
+p.jkbms | JK-BMS | De gegevens van de accu zelf, rechtstreeks uit de batterijbewaking. Alleen om te kijken.
+p.jkbms.overzicht | Overzicht | Spanning, stroom en hoeveel er nog in de accu zit. Een min bij stroom of vermogen betekent ontladen.
+p.jkbms.cellen | Cellen en limieten | De hoogste en de laagste cel, en het verschil daartussen. Een klein verschil betekent dat de cellen goed gelijk lopen. // **CCL**, **CVL** en **DCL** zijn de grenzen die de accu zelf stelt aan laadstroom, laadspanning en ontlaadstroom.
+p.jkbms.laadsturing | Laadsturing | **Accu vol bij** is de spanning waarop de accu echt vol is. RESS laadt na 100% nog even door tot die spanning.
+p.jkbms.alarmen | Alarmen | Elke tegel is een bewaking. Groen is OK, oranje een waarschuwing, rood een alarm. Bij een alarm kan de accu het laden of ontladen zelf stoppen.
+p.jkbms.historie | Historie | Alles wat er ooit in en uit de accu ging. **SoH** is wat de batterijbewaking zelf als gezondheid opgeeft. Een echte meting doe je op de pagina Accugezondheid.
+p.accugezondheid | Accugezondheid | Hoeveel er nog in de accu past vergeleken met de eerste meting, en hoe goed hij laadt en ontlaadt.
+p.accugezondheid.tegels | De vijf cijfers | **Gezondheid**, **Capaciteit** en **Op vol vermogen** komen uit de laatste leersessie. **Rendement totaal** en **Inwendige weerstand** meet RESS elke maand vanzelf, zonder iets te sturen. // Tijdens een leersessie staat hier wat er op dat moment gebeurt, met in rood de tijd zonder reserve.
+p.accugezondheid.sessie | Leersessie | Eerst vol, dan leeg en weer vol. Zo meet RESS wat er echt in de accu past. De eerste keer is 100%. // **Snelste** doet alles achter elkaar, zodat je zo kort mogelijk zonder reserve zit. **Voordeligste** wacht op de goedkoopste uren. **Nu starten** begint meteen. Je kunt altijd stoppen. // Zolang de leersessie loopt, zijn alle andere knoppen op alle pagina's grijs. Laadt de auto, dan begint de leersessie niet.
+p.accugezondheid.leeg | Geen reserve | Voor een eerlijke meting moet de accu echt leeg, tot de laagste cel 3,00 V is. Dat is eenmalig onder je Min SoC. Valt het net in de rode tijd uit, dan heb je bijna geen stroom. De tijden staan vooraf in de tabel.
+p.accugezondheid.grafiek | Grafiek | Vermogen, stroom en spanning zoals de omvormers ze meten. Gestippeld is verwacht, rood is de tijd zonder reserve. Wijs een moment aan voor de getallen, of kijk alleen naar het ontladen of het weer laden.
+p.accugezondheid.rendement | Rendement omvormers | Hoeveel er verloren gaat in de omvormers, apart voor **Laden** en **Ontladen**. RESS vergelijkt elke maand de netkant van de omvormers met de JK-BMS en stuurt hier niets mee. Klik op **Per maand**, en met de pijltjes op een andere maand. // **Samen** is het nauwkeurigst. Meet de batterijbewaking de stroom iets te hoog of te laag, dan zit laden er een paar procent naast en ontladen net zoveel de andere kant op.
+p.accugezondheid.uitkomst | Uitkomst overnemen | RESS verandert je instellingen niet vanzelf. Met **Overnemen** zet je het gemeten rendement of de gemeten capaciteit in Instellingen, kolom 4.
+p.accugezondheid.historie | Historie | Alle leersessies en daaronder het verloop. Klik op een test voor de grafiek van toen; van de laatste 10 blijven de metingen bewaard. Een weerstand die langzaam stijgt, wijst op veroudering.
+p.accugezondheid.instellingen | Instellingen leersessie | Houd testvermogen en leeg bij laagste cel elke sessie gelijk, dan zijn de metingen vergelijkbaar. Het testvermogen geldt voor het ontladen; laden gaat zo hard als op dat moment mag. RESS herinnert je na 6 of 12 maanden aan een nieuwe sessie.
+p.instellingen | Instellingen | Negen kolommen, waarvan er vier in beeld staan. Klik op een kop, zoals **Vermogens**, om dat onderdeel te openen. Het blijft open zolang je bent ingelogd. Een uitroepteken op de kop vraagt aandacht, **niet bewaard** betekent dat je nog op Opslaan moet klikken. // Klik op het vraagteken bij een veld voor uitleg over dat veld. Lichte vakjes rekent RESS zelf uit; die kun je niet aanpassen.
+p.instellingen.k1 | 1. Omvormervermogens en SoC | Hoe hard de accu mag laden en ontladen, overdag en in de nacht, en hoe leeg hij mag worden. Met **Snel instellen** kies je je omvormers en aansluiting en vult RESS de vermogens in.
+p.instellingen.k2 | 2. Cyclusmarges en tariefformules | Hoeveel een cyclus minstens moet opleveren, en hoe van de kale marktprijs jouw stroomprijs wordt gemaakt. Gaan je tarieven veranderen, dan vul je onder **Formules vanaf een datum** de nieuwe formules vooraf in. Helemaal onderaan herstel je bedragen in Statistieken.
+p.instellingen.k3 | 3. Locatie en VRM | Je adres voor zonsopkomst en zonsondergang, en de koppeling met VRM.
+p.instellingen.k4 | 4. Accu en veiligheid | De grootte van de accu, de veilige waarden bij een storing, de duur van de handmatige standen, de **GX-limieten** en de ESS-modus van de Cerbo. Onderaan stel je in dat de accu één keer per week helemaal vol geladen wordt.
+p.instellingen.k5 | 5. Toegang | Accounts, pincode, Authenticator en automatisch vergrendelen. **Beheerder** mag alles, **Gebruiker** mag bedienen maar niet instellen, **Gast** mag alleen kijken. // **Pincode vergeten?** staat onder het pincodeveld. Kloppen je geboortedatum en het antwoord op je controlevraag, dan kies je meteen een nieuwe pincode. Weet je ze niet meer, dan maakt een beheerder bij Accounts een tijdelijke pincode. Een beheerder kan dit alleen zelf als de Authenticator aan staat. Is er geen andere weg, klik dan in Node-RED, tabblad 0. Toegang, op **Toegang UIT**, geef je account bij Accounts een nieuwe pincode en klik op **Toegang AAN**. // Wil je het dashboard ook onderweg openen, gebruik dan een VPN, bijvoorbeeld Tailscale op de Cerbo. Het pakket TailscaleGX (github.com/kwindrem/TailscaleGX) plaats je met SetupHelper (github.com/kwindrem/SetupHelper). Zet geen poorten open in je router. De pincode blijft ook via een VPN gelden. De stappen staan in de installatie-instructies, hoofdstuk 9. // Ontbreekt het bestand voor QR-codes op de Cerbo, dan zet je het terug met **QR-bestand plaatsen**.
+p.instellingen.k6 | 6. API's | Waar de stroomprijzen en de zonvoorspelling vandaan komen. Met **Test** probeer je een bron zonder iets op te slaan.
+p.instellingen.k7 | 7. Gegevens | Hoe lang alles op de Cerbo en op de SD-kaart blijft staan, en wanneer het naar verwachting bijna vol is. Bij de SD-kaart open je ook het logboek. Helemaal onderaan maak je een backup van je instellingen.
+p.instellingen.k8 | 8. Verversen | Hoe vaak de schermen en de app nieuwe gegevens krijgen, en hoeveel data dat per dag ongeveer kost.
+p.instellingen.k9 | 9. Externe apparaten | Wat een eigen apparaat meet, zoals een ESP32 bij je warmtepomp of ventilatie. Het meldt zich zelf aan; klik op **Apparaat koppelen** om het te tonen. RESS stuurt er niets mee aan. // Onder **Accustand van de auto (OBD2)** maak je de sleutel voor de lezer en kies je hoe lang een meting geldig blijft. Alleen een beheerder ziet deze kolom.
+p.instellingen.opslaan | Opslaan | Elke kolom heeft een eigen knop Opslaan. Is er één veld fout, dan wordt er niets opgeslagen en zie je wat er mis is. Goede waarden gaan direct in.
+v.snel | Kies je omvormers, hoofdzekering en accu. RESS rekent de aansluitlimiet en de vermogens uit en toont ze eerst. Je kunt de velden daarna zelf aanpassen.
+v.dessMinSocPct | Zo leeg mag de accu worden als Dynamic ESS stuurt.
+v.ladenMinSocPct | Het minimum dat de Cerbo tijdens een laadblok aanhoudt.
+v.ontladenMinSocPct | Tot hier wordt de accu ontladen naar het net. De planning houdt er rekening mee. Hoger betekent meer reserve voor het huis, maar minder opbrengst.
+v.wachtMinSocPct | Zo leeg mag het huis de accu maken terwijl RESS wacht.
+v.wachtAcSetpointW | Hoeveel vermogen er in de wachtstand van het net mag komen. Licht negatief betekent: het huis draait op de accu en er gaat een klein beetje terug. Laadt de auto, dan komt het laadpaalvermogen erbij.
+v.ladenDagStart | Vanaf deze tijd gelden de dagvermogens.
+v.ladenNachtStart | Vanaf deze tijd gelden de nachtvermogens. Mag niet gelijk zijn aan Dagmodus.
+v.ladenDagAcSetpointW | Hoe hard de accu overdag maximaal laadt.
+v.ontlaadDagAcSetpointW | Hoe hard de accu overdag maximaal ontlaadt. Vul een negatief getal in.
+v.ladenNachtAcSetpointW | Hoe hard de accu in de nacht maximaal laadt. Wat er van de aansluiting overblijft, is voor de auto.
+v.ontlaadNachtAcSetpointW | Hoe hard de accu in de nacht maximaal ontlaadt. Vul een negatief getal in.
+v.aansluitlimietNetKw | Hoeveel vermogen je netaansluiting aankan. RESS blijft hieronder. Een aansluiting van 3 x 20 A is ongeveer 13,8 kW.
+v.nachtverbruikKw | Het gemiddelde verbruik van het huis in de nacht. Zelf aan te passen; RESS berekent het elke dag bij de start van de dagmodus opnieuw uit de afgelopen nacht. Laat het leeg om niets te wijzigen. | Het gemiddelde verbruik van het huis in de nacht. Laat het leeg om niets te wijzigen.
+v.nachtverbruikAuto | **Aan**: RESS vult het nachtverbruik elke dag bij de start van de dagmodus zelf in, uit de afgelopen nacht. **Uit**: jouw waarde blijft staan. Eronder zie je dan wat er gemeten is.
+v.huisMargePct | Zoveel extra houdt RESS achter de hand boven het verwachte verbruik van het huis.
+v.altijdHuisBewaren | Aan: er blijft na het ontladen altijd genoeg over voor het huis tot het volgende laden. Uit: RESS kiest per kWh wat het meeste oplevert, terugleveren of bewaren.
+v.accuKostenPerKwh | Wat een kWh door de accu aan slijtage kost. Gaat van de verkoopprijs af, dus hoger betekent minder cycli.
+v.minCyclusVerschil | Zoveel moet een cyclus per kWh minstens opleveren. Hoger betekent minder, maar betere cycli.
+v.energiebelasting | De energiebelasting per kWh, inclusief btw. Wordt alleen gebruikt om een nieuwe inkoopformule voor te stellen. Bij terugleveren telt hij vanaf 2027 niet meer mee.
+v.btwPct | Wordt alleen gebruikt om een nieuwe formule voor te stellen. De formules zelf veranderen niet vanzelf mee.
+v.inkoopOpslag | Wat je leverancier per kWh rekent bovenop de marktprijs. Wordt alleen gebruikt om een formule voor te stellen.
+v.verkoopOpslag | Wat je leverancier per teruggeleverde kWh geeft bovenop de marktprijs. Wordt alleen gebruikt om een formule voor te stellen.
+v.zonnebonusFactor | 1,10 betekent 10% extra tijdens de zonuren. Wordt alleen gebruikt om een formule voor te stellen.
+v.zonnebonusMaxKwh | Tot hoeveel kWh teruglevering per kalenderjaar je leverancier de zonnebonus betaalt. Leeg is geen maximum. RESS telt de teruglevering tussen zonsopkomst en zonsondergang, ook die uit de accu, en rekent na het maximum tot 1 januari met de gewone verkoopformule. Dagen zonder metingen tellen niet mee. Onder het veld zie je hoeveel er gebruikt is.
+v.formulaInkoop | Zo wordt je stroomprijs berekend. **p** is de kale marktprijs zonder btw. Je mag getallen, p, + - * / en haakjes gebruiken.
+v.formulaVerkoop | Zo wordt je terugleverprijs berekend, met **p** als kale marktprijs. Je eigen formule wijzigt nooit vanzelf. Vanaf 1 januari 2027 krijg je als particulier meestal geen btw en energiebelasting meer over teruglevering: kijk na wat je leverancier vergoedt.
+v.formulaVerkoopZonnebonus | De terugleverprijs tussen zonsopkomst en zonsondergang, als de zonnebonus aan staat. Heeft de formule de vorm **(...)*1.10** en is het bedrag negatief, dan telt de extra 10% niet mee.
+v.tarieven | Voor als je tarieven veranderen, zoals op 1 januari 2027. Vul de datum en de drie nieuwe formules in en klik op Opslaan. Tot die dag blijven de gewone formules gelden, daarna deze. // Prijzen worden per kwartier met de formules van die dag berekend, ook in Statistieken. // RESS vult hier nooit zelf iets in. Zijn de formules ingegaan, dan zet je ze met **Overnemen** bij de gewone formules.
+v.herstel | Stonden je formules een tijd verkeerd, dan kloppen de bedragen van die dagen in Statistieken niet. Zet eerst je formules goed, kies de periode en klik op **Bekijk wat er wijzigt**. Je ziet het verschil. Pas bij **Herstellen** verandert er iets. // Je kWh blijven gelijk en van het oude wordt eerst een kopie bewaard.
+v.laadDoelSocPct | Laden stopt bij dit percentage.
+v.naladenMaxMin | Hoelang de accu na 100% nog doorlaadt om echt vol te worden. 0 is niet naladen. De tijd past zichzelf aan. | Hoelang de accu na 100% hoogstens nog doorlaadt om echt vol te worden. 0 is niet naladen.
+v.naladenVanafSocPct | Het doorladen tot de hoogste spanning begint pas als de accu dit percentage heeft bereikt. Met 100% gebeurt het alleen als de accu echt vol geladen is. Stopt de planning eerder, bijvoorbeeld bij 80%, dan laadt RESS niet door.
+v.naladenAuto | **Aan**: RESS past de maximale laadduur op 100% zelf aan, naar wat je accu nodig bleek te hebben. **Uit**: jouw waarde blijft staan. Eronder zie je dan het advies.
+v.evDoorladenMin | Hoelang de auto na 100% hoogstens mag doorladen om zijn cellen gelijk te trekken. Vraagt hij eerder geen stroom meer, dan stopt het laden al eerder. 0 betekent: stoppen bij 100%. Het doorladen gaat op 6 A, de laagste stroom, bij Slim laden, Start/stop en Stop. // Laad je de auto tot een lager percentage, dan stopt hij gewoon daar.
+v.accuCapaciteitKwh | De bruikbare grootte van je accu. Nodig voor de planning. Vul minstens 1 kWh in; bij 0 maakt RESS geen planning en staat de accu in de wachtstand. De echte waarde meet je met een leersessie op de pagina Accugezondheid.
+v.rendementPct | Wat er van een geladen kWh weer uitkomt. 90% betekent dat 1 op de 10 kWh verloren gaat. Na een leersessie kun je het gemeten rendement overnemen op de pagina Accugezondheid.
+v.maxWachtSetpointW | De grens voor het veld Wacht grid setpoint in kolom 1.
+v.veiligSetpointW | Dit krijgt de Cerbo als een waarde ongeldig is of instellingen ontbreken.
+v.veiligMinSocPct | Het minimum dat geldt als er iets misgaat.
+v.neutraalDessSetpointW | Wordt ingesteld zodra je Dynamic ESS aanzet, zodat er geen oude waarde van RESS blijft staan.
+v.balans | Eén keer per week laadt RESS de accu tot 100% en houdt hem daar even op, zodat de cellen gelijk getrokken worden. Kies een dag waarop dat meestal goed uitkomt. // Is die dag duur en staat er geen laadsessie gepland, dan schuift RESS het door. Je ziet hier van welke dag naar welke dag, en waarom. Na het aantal dagen dat je kiest, gebeurt het hoe dan ook. // De accu telt pas als vol als hij lang genoeg op zijn hoogste spanning stond; alleen 100% is niet genoeg.
+v.handmatigOverrideDuurMin | Hoelang een handmatige stand duurt. Staat ook op de knoppen van Energiebeheer.
+v.handmatigMinDuurMin | De kortste duur die je kunt kiezen.
+v.handmatigMaxDuurMin | De langste duur, ook als je verlengt.
+v.handmatigStapMin | Hoeveel de knoppen + en - er per keer bij doen of af halen.
+v.gxMaxLaadvermogenW | Het hoogste laadvermogen buiten de laadblokken. -1 is geen limiet, leeg is niet wijzigen.
+v.gxMaxOmvormerW | Het hoogste ontlaadvermogen buiten de ontlaadblokken. -1 is geen limiet, leeg is niet wijzigen.
+v.gxMaxTerugleveringW | Hoeveel je hooguit teruglevert aan het net. -1 is geen limiet, leeg is niet wijzigen.
+v.vrmSite | Het nummer van je installatie in VRM. Je vindt het in het adres van je VRM-pagina, achter installation.
+v.vrmToken | De sleutel waarmee de Cerbo bij VRM mag. Na opslaan zie je alleen de laatste 4 tekens. Leeg laten betekent: de huidige houden.
+v.adres | Straat, huisnummer en plaats. Klik daarna op Zoek GPS-locatie om de coördinaten in te vullen.
+v.lat | Wordt ingevuld door Zoek GPS-locatie. Je kunt het ook zelf aanpassen.
+v.lng | Wordt ingevuld door Zoek GPS-locatie. Je kunt het ook zelf aanpassen.
+v.af:gs | Rekenveld. Wat RESS dan van het net vraagt of eraan levert. Bij laden is dat de aansluitlimiet, bij ontladen het ontlaadvermogen plus de zonopbrengst, tot de aansluitlimiet.
+v.af:a | Rekenveld. Je aansluitlimiet omgerekend naar ampère per fase.
+v.af:laadpaal | Rekenveld. Wat er in de nacht voor de auto overblijft: aansluitlimiet min laden nacht max min nachtverbruik. Rood betekent te weinig om te laden.
+v.af:cvl | Rekenveld. De spanning waarop de accu vol is volgens de JK-BMS.
+v.tg.pincode | Vraagt bij het openen van het dashboard om een pincode.
+v.tg.auth | Vraagt ook om een code uit een app zoals Google Authenticator. Dat kan pas als er een Authenticator gekoppeld is.
+v.tg.accounts | Mensen toevoegen, hun rol kiezen, hun pincode wijzigen of hun toegang uitzetten.
+v.tg.gast | Laat accounts met de rol Gast toe. Gasten kunnen alleen kijken.
+v.tg.aanvraag | Mensen kunnen op het inlogscherm zelf toegang vragen. Jij keurt de aanvraag hier goed of af.
+v.tg.koppel | Koppel een app met een QR-code, of verwijder een oude koppeling.
+v.tg.slot | Na deze tijd zonder bediening vraagt het dashboard opnieuw om de pincode.
+v.api.naam | De naam die in meldingen en op het dashboard staat.
+v.api.url | Het adres waar RESS de gegevens ophaalt. De woorden tussen accolades vult RESS zelf in.
+v.api.datum | Hoe de bron de datum in het adres wil zien.
+v.api.energietype | Het woord of nummer waarmee deze bron stroomprijzen aanduidt.
+v.api.interval | De waarde die in het adres komt voor prijzen per kwartier. Daarnaast staat de waarde voor prijzen per uur, als terugval.
+v.api.key | De sleutel van de bron, als die er een vraagt. Hij staat alleen op de Cerbo. Leeg laten betekent: de huidige houden.
+v.api.keyHeader | Vul de naam van de header in als de bron de sleutel daar verwacht. Leeg betekent: de sleutel staat in het adres.
+v.api.pad | Waar in het antwoord de lijst met waarden staat.
+v.api.velden | De namen van de velden met de tijd en de waarde in die lijst.
+v.api.eenheid | In welke eenheid de bron de kale prijs geeft. Btw, opslag en belasting rekent kolom 2.
+v.api.nietvrij | Waaraan RESS herkent dat de prijzen van morgen er nog niet zijn. Dan probeert hij het later opnieuw.
+v.api.zonaan | Haalt de verwachte zon op. De planning laat dan ruimte in de accu voor je eigen stroom.
+v.api.elke | Hoe vaak de zonvoorspelling wordt opgehaald. Vaker kost meer van je gratis aanvragen.
+v.api.rendement | Welk deel van de instraling je installatie omzet in stroom. Met **Automatisch bijstellen** past RESS dit elke nacht hooguit 2% aan je gemeten opbrengst aan, na 5 bruikbare dagen.
+v.api.panelen | Klik de windrichtingen aan waar panelen liggen. Vul per richting het vermogen en de hellingshoek in.
+v.geg.export | Zet alle instellingen in één bestand dat met jouw pincode versleuteld is: op de Cerbo (hooguit 5), op een USB-stick of SD-kaart, of op je computer of telefoon. In dezelfde lijst zet je een backup terug, of download, kopieer of wis je hem. // Bij terugzetten en importeren zie je eerst wat er wijzigt; pas na **Doorgaan** verandert er iets.
+v.geg.sdkaart | Elke nacht zet RESS een kopie van je geschiedenis op de SD-kaart. Met **Geschiedenis terughalen van de kaart** vul je aan wat op de Cerbo ontbreekt. Verder schrijft RESS er elk kwartier het logboek op. Het origineel van je geschiedenis blijft op de Cerbo. // Wil je de kaart eruit halen, klik dan eerst op **SD-kaart afmelden** en wacht op de melding dat het mag. // Staat er **niet te gebruiken voor RESS**, dan kan RESS niet op de kaart schrijven. Dat is zo bij een nieuwe kaart. In de installatie-instructies, hoofdstuk 8, staat hoe je hem eenmalig klaarmaakt. // Voor de laadgrafieken van de auto op de kaart is toegangsmodule 1.3.0 nodig.
+v.geg.logjaren | Hoe lang alles op de SD-kaart blijft staan: de geschiedenis, de laadgrafieken en het logboek. Daarna gaat de oudste maand eraf, eerder alleen als de kaart voor 90% vol is. Backups wist RESS nooit. // Met de knop **Logboek** zoek je per dag op wat RESS plande, wat hij deed en waarom, en download je een dag of een periode. Er staan geen pincodes, sleutels of adres in.
+v.geg.bron | Waar Statistieken de cijfers vandaan haalt. Cerbo meet zelf elke 5 seconden.
+v.geg.terug | Hoe lang de metingen op de Cerbo blijven staan. Daarna gaat de oudste maand eraf. Zit er een SD-kaart in de Cerbo, dan pas als die maand op de kaart staat.
+v.geg.max | Hoeveel ruimte de metingen mogen innemen. Daarboven verdwijnt de oudste maand.
+v.geg.vrm | Haalt oude dagen op uit VRM. Eigen metingen worden nooit overschreven. Een jaar ophalen duurt ongeveer een kwartier; je mag intussen naar een andere pagina. // Onder de knop zie je de voortgang en wat er eventueel misgaat. Na afloop staat er vanaf welke datum er gegevens zijn.
+v.ver.scherm | Hoe vaak een pagina nieuwe gegevens krijgt, op het dashboard en in de app. Langer wachten kost minder data. Na een klik op de pagina ververst hij een paar tellen op volle snelheid. // De app volgt dezelfde tijden waar dat kan; grote berichten gaan hooguit elke 15 of 60 seconden. Het verbruik is gemeten.
+v.ver.open | Stuurt alleen gegevens naar de pagina die je open hebt, op het dashboard en in de app. Het meten en sturen van de accu gaat gewoon door.
+v.ver.internet | Wat RESS zelf ophaalt, ook als er geen scherm open is. De zonvoorspelling is dezelfde instelling als in kolom 6.
+v.ver.vast | Dit gebeurt op de Cerbo zelf en kost geen data. Het tempo ligt vast, omdat de sturing van de accu ervan afhangt.
+v.ver.dag | Vul in hoeveel uur per dag het dashboard en de app open staan. Het dagtotaal is een schatting: grafieken zijn niet elke dag even groot.
+s.auto | De auto laden voor morgen
+s.auto.1 | Kies je auto | Sluit de kabel aan en kies hier je auto. Staat hij er nog niet bij, klik dan op Nieuwe auto. Zet bij Timer-stand Slim laden aan.
+s.auto.2 | Vul in hoe vol hij nu is | Kijk in de auto en neem het percentage over.
+s.auto.3 | Kies het doel en de tijd | Hoe vol moet de auto worden, en wanneer moet hij klaar zijn?
+s.auto.4 | Bekijk de kosten | Je ziet in welke kwartieren de auto laadt en wat het kost.
+s.auto.5 | Klik op Start timer | Vanaf nu regelt de Cerbo het. Je mag het dashboard sluiten.
+s.nu-laden | De thuisaccu nu laden of ontladen
+s.nu-laden.1 | Kies laden of ontladen | De knop wordt groen. Op de knop staat hoelang het duurt.
+s.nu-laden.2 | Pas de tijd aan | Verleng of verkort als je wilt.
+s.nu-laden.3 | Eerder stoppen | Met Stop handmatig ga je direct terug naar de planning. Doe je niets, dan gebeurt dat vanzelf.
+s.waarom | Begrijpen waarom de accu nu wacht
+s.waarom.1 | Kijk bij Actieve modus | Staat er WACHT, dan is er in dit kwartier niets gepland. Dat is normaal: laden en ontladen gebeurt alleen als het genoeg oplevert.
+s.waarom.2 | Bekijk de volgende cyclus | Hier staat wanneer de accu weer gaat laden of ontladen. Staat er Geen rendabele cycli, dan is het prijsverschil te klein.
+s.waarom.3 | Bekijk de prijzen | In de grafiek zie je waarom: laden gebeurt in de dalen, ontladen op de pieken.
+s.reserve | Meer stroom voor het huis bewaren
+s.reserve.1 | Zet Altijd genoeg bewaren aan | Het ontladen stopt dan op tijd, zodat het huis tot het volgende laden op de accu kan draaien.
+s.reserve.2 | Kies een marge | Met 20% houdt RESS een vijfde meer achter de hand dan het verwachte verbruik.
+s.reserve.3 | Klik op Opslaan | De planning wordt direct opnieuw gemaakt.
+s.reserve.4 | Controleer het resultaat | In de kolom SoC staat het percentage na het ontladen, met daaronder wat er voor het huis is bewaard.
+s.prijzen | Je stroomtarief aanpassen
+s.prijzen.1 | Vul de opslagen in | Neem de bedragen inclusief btw over uit je contract.
+s.prijzen.2 | Klik op Opslaan | Je krijgt een voorstel voor de formules. Die veranderen niet vanzelf.
+s.prijzen.3 | Neem de formules over | Typ het voorstel over in de drie velden en klik nog een keer op Opslaan.
+s.gezond | De gezondheid van de accu meten
+s.gezond.1 | Kies een moment | Snelste is meestal goed. Kies een dag waarop je de auto niet hoeft te laden.
+s.gezond.2 | Kijk wanneer er geen reserve is | De accu wordt een keer helemaal leeg. Valt het net in die tijd uit, dan is er bijna geen stroom.
+s.gezond.3 | Start of plan de sessie | Daarna hoef je niets te doen. Je ziet hier hoever hij is en je kunt altijd stoppen.
+s.gezond.4 | Neem de uitkomst over | Na de sessie staan hier het gemeten rendement en de capaciteit, met een knop om ze over te nemen.
+m.1 | Bevroren: ontladen gepauzeerd | De SoC verandert niet meer terwijl de accu wel werkt. RESS stopt met ontladen tot er weer goede waarden zijn. Kijk op de pagina JK-BMS of de accu verbonden is.
+m.2 | Verouderd (bij SoC-uitlezing) | Er kwam 60 seconden geen SoC binnen. Meestal lost dit zichzelf op. Blijft het staan, controleer dan de verbinding tussen de accu en de Cerbo.
+m.3 | Nog niet gepubliceerd | De prijzen van morgen zijn er nog niet. RESS probeert het vanaf 13:00 elk heel uur, tot 21:00. Je hoeft niets te doen. Na 21:00 kun je ze zelf opvragen met **Prijzen en blokken nu herberekenen**.
+m.4 | De planning gebruikt uurprijzen | De kwartierprijzen zijn nog niet vrijgegeven. RESS plant zolang met uurprijzen en vervangt ze vanzelf.
+m.5 | VRM-token of site-id ontbreekt | Zonder deze gegevens kan RESS de verkoopprijzen niet naar VRM sturen. De planning van RESS zelf werkt gewoon door.
+m.6 | Keep batteries charged | De Cerbo staat in de verkeerde ESS-stand en RESS kan de accu niet goed sturen. Zet hem op de Cerbo op Optimized zonder BatteryLife.
+m.7 | Geen rendabele cycli | Het verschil tussen goedkope en dure uren is te klein. De accu voedt het huis en wacht op betere prijzen.
+m.8 | Niet opgeslagen | Eén of meer velden kloppen niet. De melding noemt welke. Tot je het herstelt, blijven de oude waarden gelden.
+m.9 | Leersessie gestopt | De meting is afgebroken en telt niet mee. De melding noemt de reden. De gewone planning loopt weer. Los de oorzaak op en start een nieuwe sessie.
+m.10 | Leersessie afgekeurd | Wat erin ging en wat eruit kwam, verschilt te veel. Waarschijnlijk meet de batterijbewaking de stroom niet zuiver. Doe de meting nog een keer.
+m.11 | RESS staat uit | De hoofdschakelaar staat uit: RESS stuurt, plant en haalt niets meer op. Victron regelt de accu zelf en de statistieken meten door. Aanzetten kan alleen in Node-RED, tabblad 0. Toegang, bovenste groep: RESS AAN.
+m.12 | Knoppen zijn grijs | Er loopt een leersessie van de accu. Klik op een grijze knop om te zien wanneer die klaar is. Rondkijken kan gewoon. Wil je niet wachten, stop dan de leersessie op de pagina Accugezondheid; de meting vervalt dan.
+m.13 | SD-kaart: niet gevonden, niet te lezen of vol | Je instellingen en metingen staan veilig op de Cerbo; alleen de kopie op de kaart loopt niet door. Kijk of de kaart goed in de Cerbo zit. Bij **Instellingen**, kolom 7, zie je de stand en kun je de kaart afmelden of niet meer gebruiken.
+m.14 | De auto begint niet met laden | RESS heeft het een paar keer geprobeerd, maar de auto vraagt geen stroom. Ontgrendel de auto en vergrendel hem weer, of haal de stekker eruit en steek hem er opnieuw in. De planning blijft staan.
+t.1 | Vorige of volgende pagina
+t.2 | Op Energiebeheer: bladeren door de cycli
+t.3 | Op Statistieken: andere periode
+t.4 | Op Instellingen: kolommen schuiven
+t.5 | Zijmenu openen of sluiten: tweede keer een halve seconde vasthouden
+t.6 | Dashboard vergrendelen: tweede keer een halve seconde vasthouden
+t.7 | In het zijmenu: pagina openen, vergrendelen of afmelden
+t.8 | Zijmenu of uitleg sluiten
+t.9 | Deze uitleg openen of sluiten
+t.10 | In het logboek: andere soort
+t.11 | In het logboek: door de regels
+t.12 | In het logboek: sluiten

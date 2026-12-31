@@ -1,0 +1,244 @@
+ui.uitleg | Hilfe
+ui.handleiding | Anleitung
+ui.zoek | In der Anleitung suchen
+ui.sluit | Schließen
+ui.pagina | Diese Seite
+ui.stappen | So geht's
+ui.meldingen | Meldungen
+ui.toetsen | Tasten
+ui.toon | Auf dem Bildschirm zeigen
+ui.terug | Zurück zur Hilfe
+ui.loop | Schritt für Schritt zeigen
+ui.nstappen | {n} Schritte
+ui.stap | Schritt {n} von {m}
+ui.vorige | Zurück
+ui.volgende | Weiter
+ui.klaar | Fertig
+ui.stop | Beenden
+ui.ganaar | Zu {p}
+ui.velden | Felder in den Einstellungen
+ui.niets | Nichts gefunden für "{q}". Versuche ein kürzeres Wort, zum Beispiel Laden, Preis oder Token.
+ui.nietzichtbaar | Dieser Teil ist gerade nicht auf dem Bildschirm.
+ui.nu | Aktuell
+ui.std | Standard
+ui.mag | Erlaubt
+ui.leeg | nicht ausgefüllt
+ui.aan | ein
+ui.uit | aus
+ui.pijltjes | Die Pfeiltasten haben keine Wirkung, wenn du in einem Eingabefeld bist.
+ui.laden | Anleitung wird geladen...
+ui.tm | bis
+ui.of | oder
+ui.grens | Anschlussgrenze
+ui.gemeten | gemessen
+ui.formule | gültige Formel
+ui.uumm | HH:MM
+ui.aanofuit | ein oder aus
+p.ess | Energiemanagement | Die Startseite: was die Hausbatterie gerade macht, was geplant ist, und die Tasten zum Eingreifen.
+p.ess.accu | Akku und Ladestand | Die 20 Balken zeigen, wie voll der Akku ist, jeder Balken steht für 5 %. Rot ist bis 25 %, Orange bis 50 %, darüber Grün. Beim Laden füllt sich der nächste Balken, beim Entladen leert sich der oberste. // Daneben steht, wann der Akku so sein Ziel oder sein Minimum erreicht. Das ist eine Schätzung, alle 5 Minuten neu berechnet.
+p.ess.status | Aktueller Status | Die Live-Werte des Cerbo. **Aktiver Modus** hat eine Zeile pro Gerät: Hausbatterie, Ladestation und Solarmodule, auch wenn sie nichts tun. Darunter steht, was RESS macht und warum, und im Standby, wann das nächste Laden oder Entladen beginnt. // Ein Strich bedeutet, dass in den letzten 2 Minuten kein Wert kam. Bei **Netz** ist Grün Einspeisung.
+p.ess.planning | Planung (fortlaufend) | Alle Zyklen von jetzt bis zum letzten bekannten Preis. RESS hält immer genug im Akku für das Haus bis zum nächsten Laden und schaut dafür 48 Stunden voraus. Ein Zyklus ist Laden, wenn Strom günstig ist, und danach Entladen, wenn Strom teuer ist. // **Tief** ist der mittlere Ladepreis, **Spitze** der mittlere Verkaufspreis und **Marge** der Unterschied. **SoC** zeigt den Prozentwert am Anfang, nach dem Laden und nach dem Entladen. // Die Preise für morgen kommen meist nach 13:00 Uhr. Bis dahin rechnet RESS mit Durchschnittspreisen und zeigt das Laden danach als vorläufig. Sobald die Preise da sind, plant RESS neu.
+p.ess.herbereken | Preise und Blöcke jetzt neu berechnen | Holt die Preise sofort neu und erstellt eine neue Planung. Ein Fenster zeigt, ob es geklappt hat und wann als Nächstes geladen und entladen wird. Meist nicht nötig: Das passiert alle 5 Minuten von selbst. Fehlen die Preise für morgen nach 21:00 Uhr noch, kannst du sie hiermit selbst anfragen.
+p.ess.dess | Dynamic ESS | Legt fest, wer den Akku steuert. **Ein**: Victron steuert über VRM. **Aus**: RESS steuert mit der Planung auf dieser Seite.
+p.ess.zonnebonus | Solarbonus | Rechnet zwischen Sonnenaufgang und Sonnenuntergang mit einem höheren Verkaufspreis. Nur einschalten, wenn dein Anbieter einen Solarbonus zahlt.
+p.ess.handmatig | Manuell laden, entladen oder Standby | Setzt die Planung vorübergehend aus. Auf der Taste steht, wie lange. Danach übernimmt die Planung wieder; war Dynamic ESS an, wird es auch wieder eingeschaltet. // Die Taste des aktiven Modus ist grün. // Während einer Lernsitzung des Akkus funktionieren diese Tasten nicht.
+p.ess.stop | Stoppen, verlängern und verkürzen | **Manuell Stoppen** geht direkt zurück zur Planung. Mit + und - verschiebst du das Ende des manuellen Modus, standardmäßig um 15 Minuten.
+p.ess.analyse | Batterieanalyse und (Ent-)Ladeplan | Ein Kontrollfeld. Grün ist in Ordnung, Orange braucht Aufmerksamkeit, Rot ist ein Fehler. // Der (Ent-)Ladeplan zeigt die kommenden Lade- und Entladeviertelstunden mit Preis, Leistung und erwartetem SoC. **Alle Viertelstunden anzeigen** öffnet die ganze Liste. Ganz unten stehen die letzten Meldungen.
+p.statistieken | Statistiken | Wie viel Strom du verbrauchst, erzeugst, lädst und einspeist, pro Viertelstunde, Stunde oder Tag.
+p.statistieken.periode | Zeitraum wählen | Wähle Gestern, Heute, Morgen, Woche (7 Tage) oder Monat (30 Tage). Morgen ist eine Prognose und bleibt grau, bis die Preise für morgen bekannt sind. Unter **Verlauf** siehst du einen ganzen Tag zurück, mit allen Sitzungen und Kosten. Ist eine Ladeplanung für das Auto aktiv, zählt sie bei Heute und Morgen mit.
+p.statistieken.totalen | Summen | Die Summe über den gewählten Zeitraum, mit Betrag und Durchschnittspreis pro kWh auf jeder Kachel. **Wirklich bezahlt und erhalten** ist das, was du mit dem Netz abrechnest, rechts steht der Saldo. // **Verteilung über deine Anlage** ist eine Berechnung: was Haus und Auto gekostet haben und was Akku und Solar wert waren. Solar ist kostenlos, Strom aus dem Akku kostet, was das Laden gekostet hat. Addiere diese Beträge nicht zum Netz. // **Verbrauch** ist das Haus ohne die Ladestation. Sind für einen Tag keine Preise gespeichert, steht dabei, für wie viele Tage der Betrag gilt. Mit VRM als Quelle siehst du nur kWh.
+p.statistieken.energie | Energie pro Stunde oder Tag | Volle Balken sind gemessen, schraffierte Balken sind eine Prognose. Die blaue Linie ist der SoC, abzulesen auf der rechten Achse. Gepunktet ist der erwartete SoC. Auch was das Auto noch laden wird, ist schraffiert zu sehen (gelb). // In der Legende steht bei jeder Art die Summe, gleich wie in den Kacheln. Bei **SoC** steht der Stand jetzt, am Ende des Tages oder der Durchschnitt.
+p.statistieken.net | Netz pro Viertelstunde | Über der Nulllinie beziehst du Strom aus dem Netz (rot), darunter speist du ein (grün). Neben **Jetzt** steht die aktuelle Leistung. Gestrichelt ist die Prognose.
+p.statistieken.bron | Woher die Zahlen kommen | Standardmäßig aus den eigenen Messungen des Cerbo. Gibt es für einen Zeitraum keine, kommen die Zahlen aus VRM. Die Quelle wählst du in den Einstellungen, Spalte 7.
+p.statistieken.hdag | Verlauf: einen Tag wählen | Wähle **Verlauf** und gehe mit ‹ und › neben dem Datum einen Tag zurück oder weiter, oder klicke auf das Datum. Im Kalender steht, was jeder Tag gekostet oder gebracht hat. Tage ohne Daten sind grau.
+p.statistieken.htot | Verlauf: Tagessummen | Was an dem Tag verbraucht, erzeugt, geladen und eingespeist wurde, mit den Beträgen. Preise werden ab Build 64 gespeichert. Für ältere Tage siehst du nur kWh.
+p.statistieken.hlijst | Verlauf: Sitzungen und Geräte | Klicke auf eine Zeile, um sie zu öffnen. Du siehst jede Lade- und Entladesitzung des Akkus und des Autos, mit Zeiten, kWh und Kosten. Strom von deinen Modulen ist kostenlos. Energie aus dem Akku kostet, was das Laden gekostet hat. Beim Öffnen ist alles zugeklappt; es ist immer höchstens eine geöffnet. // Öffnest du eine Ladesitzung des Autos, siehst du die gemessene Ladeleistung pro 10 Sekunden, mit dem eingestellten Ladestrom gestrichelt. Zeige oder tippe in die Kurve für die Werte. Eine laufende Sitzung wird alle 15 Minuten auf dem Cerbo gespeichert; auf dem Bildschirm läuft sie einfach mit.
+p.ress | RESS | Die Strompreise von heute und morgen, und was der Akku wann macht.
+p.ress.prijzen | Preislinien | Blau ist, was du pro kWh zahlst, Grün gepunktet, was du pro kWh bekommst. Die rote Linie ist jetzt, die violette ist Mitternacht. // Die weiße gepunktete Linie ist der erwartete SoC. Fahre über die Grafik oder tippe darauf für den genauen Preis. // Fehlen Preise, steht hier, warum, wann RESS es erneut versucht und was der Akku inzwischen tut.
+p.ress.balk | Farbiger Balken | Was der Akku pro Viertelstunde macht: **Blau** Laden, **Grün** Entladen, **Orange** Standby. Zwischen Ladeviertelstunden können Standby-Viertelstunden liegen, weil diese gerade zu teuer sind. Ist eine Ladeviertelstunde halb gelb, lädt der Akku auch mit Solarstrom von deinen eigenen Modulen. Der **rosa** Streifen unten zeigt, wann das Auto lädt: was geplant ist und was schon geschehen ist.
+p.ress.cycli | Zyklen über der Grafik | Jede Klammer reicht vom Beginn des Ladens bis zum Ende des Entladens. Die Nummern sind dieselben wie in der Planung im Energiemanagement.
+p.ress.dalpiek | Tief-Spitze-Unterschied | So groß muss der Unterschied zwischen dem niedrigsten und dem höchsten Preis mindestens sein, um einen Zyklus zu bilden. Bei jedem Zyklus steht der echte Unterschied: Grün reicht, Rot ist zu wenig.
+p.laadpaal | Ladestation | Das Auto in den günstigsten Viertelstunden laden, ohne der Hausbatterie in die Quere zu kommen.
+p.laadpaal.status | Status | Ob das Auto angeschlossen ist, wie schnell es lädt und wie viele kWh in dieser Sitzung dazukamen. // Lädt das Auto langsamer als gewählt, steht darunter, warum und bis wann. // Das Laden ist fertig, wenn das Auto 5 Minuten lang fast keinen Strom mehr nimmt. Die Meldung **Geladen** der Ladestation allein reicht nicht. Ist das Auto bei 100 %, darf es noch etwas weiterladen, um seine Zellen auszugleichen. Wie lange, stellst du in Einstellungen, Spalte 4, ein.
+p.laadpaal.start | Starten und stoppen | Die linke Taste startet den Timer oder das Laden, die rechte stoppt es. Reicht die Zeit nicht für dein Ziel, bekommst du zuerst eine Auswahl.
+p.laadpaal.ampere | Ladestrom | Wie viel Ampere das Auto pro Phase nutzen darf. Beim intelligenten Laden wählt RESS das selbst pro Viertelstunde.
+p.laadpaal.stand | Timer-Modus | **Intelligentes Laden** wählt selbst die günstigsten Viertelstunden und berücksichtigt Hausbatterie und Sonne. Bei **Start/Stopp** wählst du die Startzeit selbst; mit **Auto und Ziel** berechnet RESS die Stoppzeit. Bei **Aus** und **Stopp** musst du nichts zum Auto ausfüllen. Mit dem Papierkorb löschst du die Planung. // Deine Auswahl wird erst bei **Timer starten** gespeichert. Startest du nicht, verfällt sie, sobald du zu einer anderen Seite wechselst. // Läuft das intelligente Laden, sind Auto, Ziel und Endzeit fest. Klicke zum Ändern zuerst auf **Timer stoppen**. // Beginnt das Auto nicht von selbst, versucht RESS es noch einige Male. // Hast du bei Start/Stopp oder Stopp nicht eingetragen, wie voll das Auto ist, endet das Laden zur Stoppzeit.
+p.laadpaal.voorstel | Ladevorschlag | Sucht in den nächsten 24 Stunden die günstigsten zusammenhängenden Zeiträume für die gewählte Ladedauer. Mit Speichern übernimmst du einen davon.
+p.laadpaal.auto | Auto | Wähle das Auto, das du laden willst. Akkugröße und Ladeverlust stehen unter **Name und Daten**. Der Verlust passt sich an, wenn du nach einer Sitzung den erreichten Prozentwert einträgst. // Hast du einen OBD2-Dongle im Auto und einen Leser (ESP32), koppelst du den Dongle auch unter **Name und Daten**. Klicke auf die Zeile mit dem Akkustand für alle Daten aus dem Auto.
+p.laadpaal.aanvang | Akku zu Beginn und Laden bis | Trage den Prozentwert ein, den das Auto jetzt anzeigt. Das ist jedes Mal nötig, denn die Ladestation kann ihn nicht auslesen. Bei **Laden bis** wählst du, wie voll das Auto werden soll. // Mit einem OBD2-Dongle trägt RESS das selbst ein, wenn das Auto nach Hause kommt, mit der Zeit der Messung. Du kannst es immer ändern. Eine Messung startet nie das Laden.
+p.laadpaal.klaar | Fertig um | Die Zeit, zu der das Auto fertig sein muss, bis zu 24 Stunden im Voraus.
+p.laadpaal.stroom | Wenn die Hausbatterie auch lädt | Der Anschluss ist zu klein, um beide mit voller Leistung zu laden. Mit **10 A** behält die Hausbatterie Vorrang. Mit **16 A** geht das Auto vor und die Hausbatterie lädt langsamer.
+p.laadpaal.resultaat | Planung des intelligenten Ladens | Was das Auto braucht, wann es fertig ist und was es kostet. Strom von deinen eigenen Modulen zählt als kostenlos. Manchmal schlägt RESS vor, die Hausbatterie für das Auto zu nutzen. Das passiert nur, wenn du es hier bestätigst. // Smart-Laden beginnt im günstigsten Moment und lädt dann ohne Unterbrechung bis zum Ziel. In den teuersten Viertelstunden geht das Auto auf 6 A, den niedrigsten Strom. So schaltet die Ladestation zwischendurch nicht ab und das Auto bleibt wach. Nur wenn am Anschluss keine 6 A frei sind, pausiert das Laden kurz. Ist das Weiterladen nach 100% eingeschaltet und das Ziel 100%, lädt es danach mit 6 A weiter, um die Zellen auszugleichen.
+p.laadpaal.timer | Timer und Kosten | Start- und Stoppzeit mit den erwarteten Kosten. Grüne Viertelstunden sind günstig, rote teuer. Während des Ladens siehst du, was es bisher gekostet hat. // Der Timer läuft auf dem Cerbo selbst. Telefon und Dashboard dürfen also geschlossen sein.
+p.jkbms | JK-BMS | Die Daten des Akkus selbst, direkt aus der Batterieüberwachung. Nur zum Ansehen.
+p.jkbms.overzicht | Übersicht | Spannung, Strom und wie viel noch im Akku ist. Ein Minus bei Strom oder Leistung bedeutet Entladen.
+p.jkbms.cellen | Zellen und Grenzwerte | Die höchste und die niedrigste Zelle und der Unterschied dazwischen. Ein kleiner Unterschied bedeutet, dass die Zellen gut im Gleichgewicht sind. // **CCL**, **CVL** und **DCL** sind die Grenzen, die der Akku selbst für Ladestrom, Ladespannung und Entladestrom setzt.
+p.jkbms.laadsturing | Ladesteuerung | **Akku voll bei** ist die Spannung, bei der der Akku wirklich voll ist. RESS lädt nach 100 % noch etwas weiter bis zu dieser Spannung.
+p.jkbms.alarmen | Alarme | Jede Kachel ist eine Überwachung. Grün ist OK, Orange eine Warnung, Rot ein Alarm. Bei einem Alarm kann der Akku das Laden oder Entladen selbst stoppen.
+p.jkbms.historie | Verlauf | Alles, was je in den Akku hinein- und herausging. **SoH** ist die Gesundheit, die die Batterieüberwachung selbst angibt. Eine echte Messung machst du auf der Seite Akkugesundheit.
+p.accugezondheid | Akkugesundheit | Wie viel noch in den Akku passt, verglichen mit der ersten Messung, und wie gut er lädt und entlädt.
+p.accugezondheid.tegels | Die fünf Zahlen | **Gesundheit**, **Kapazität** und **Bei voller Leistung** kommen aus der letzten Lernsitzung. **Gesamtwirkungsgrad** und **Innenwiderstand** misst RESS jeden Monat von selbst, ohne etwas zu steuern. // Während einer Lernsitzung steht hier, was gerade passiert, mit der Zeit ohne Reserve in Rot.
+p.accugezondheid.sessie | Lernsitzung | Erst voll, dann leer und wieder voll. So misst RESS, was wirklich in den Akku passt. Das erste Mal ist 100 %. // **Schnellste** macht alles direkt nacheinander, damit du so kurz wie möglich ohne Reserve bist. **Günstigste** wartet auf die günstigsten Stunden. **Jetzt starten** beginnt sofort. Du kannst jederzeit stoppen. // Solange die Lernsitzung läuft, sind alle anderen Tasten auf allen Seiten grau. Lädt das Auto, beginnt die Lernsitzung nicht.
+p.accugezondheid.leeg | Keine Reserve | Für eine ehrliche Messung muss der Akku wirklich leer sein, bis die niedrigste Zelle 3,00 V hat. Das liegt einmalig unter deinem Min SoC. Fällt das Netz in der roten Zeit aus, hast du fast keinen Strom. Die Zeiten stehen vorher in der Tabelle.
+p.accugezondheid.grafiek | Diagramm | Leistung, Strom und Spannung, wie die Wechselrichter sie messen. Gepunktet ist erwartet, rot ist die Zeit ohne Reserve. Zeige auf einen Zeitpunkt für die Zahlen, oder sieh dir nur das Entladen oder das Wiederaufladen an.
+p.accugezondheid.rendement | Wirkungsgrad Wechselrichter | Wie viel in den Wechselrichtern verloren geht, getrennt für **Laden** und **Entladen**. RESS vergleicht jeden Monat die Netzseite der Wechselrichter mit dem JK-BMS und steuert damit nichts. Klicke auf **Pro Monat** und mit den Pfeilen auf einen anderen Monat. // **Zusammen** ist am genauesten. Misst die Akkuüberwachung den Strom etwas zu hoch oder zu niedrig, liegt das Laden ein paar Prozent daneben und das Entladen genauso viel in die andere Richtung.
+p.accugezondheid.uitkomst | Ergebnis übernehmen | RESS ändert deine Einstellungen nicht von selbst. Mit **Übernehmen** setzt du den gemessenen Wirkungsgrad oder die gemessene Kapazität in die Einstellungen, Spalte 4.
+p.accugezondheid.historie | Verlauf | Alle Lernsitzungen und darunter der Trend. Klicke auf einen Test für das Diagramm von damals; die Messungen der letzten 10 bleiben gespeichert. Ein langsam steigender Widerstand deutet auf Alterung hin.
+p.accugezondheid.instellingen | Einstellungen Lernsitzung | Testleistung und Leer bei niedrigster Zelle in jeder Sitzung gleich halten, dann sind die Messungen vergleichbar. Die Testleistung gilt für das Entladen; geladen wird so schnell, wie es gerade erlaubt ist. RESS erinnert dich nach 6 oder 12 Monaten an eine neue Sitzung.
+p.instellingen | Einstellungen | Neun Spalten, davon vier im Bild. Klicke auf eine Überschrift, etwa **Leistungen**, um den Abschnitt zu öffnen. Er bleibt offen, solange du angemeldet bist. Ein Ausrufezeichen an der Überschrift bittet um Aufmerksamkeit, **nicht gespeichert** heißt, dass du noch auf Speichern klicken musst. // Klicke auf das Fragezeichen bei einem Feld für die Erklärung dazu. Helle Felder berechnet RESS selbst; die kannst du nicht ändern.
+p.instellingen.k1 | 1. Wechselrichter-Leistung und SoC | Wie schnell der Akku laden und entladen darf, tagsüber und nachts, und wie leer er werden darf. Mit **Schnelleinrichtung** wählst du Wechselrichter und Anschluss und RESS trägt die Leistungen ein.
+p.instellingen.k2 | 2. Zyklusmargen und Tarifformeln | Wie viel ein Zyklus mindestens bringen muss und wie aus dem reinen Marktpreis dein Strompreis wird. Ändern sich deine Tarife, trägst du die neuen Formeln vorab unter **Formeln ab einem Datum** ein. Ganz unten korrigierst du Beträge in Statistiken.
+p.instellingen.k3 | 3. Standort und VRM | Deine Adresse für Sonnenaufgang und Sonnenuntergang und die Verbindung mit VRM.
+p.instellingen.k4 | 4. Batterie und Sicherheit | Die Größe des Akkus, die sicheren Werte bei einer Störung, die Dauer der manuellen Modi, die **GX-Grenzen** und der ESS-Modus des Cerbo. Ganz unten stellst du ein, dass der Akku einmal pro Woche ganz voll geladen wird.
+p.instellingen.k5 | 5. Zugang | Konten, PIN, Authenticator und automatisches Sperren. **Administrator** darf alles, **Benutzer** darf bedienen, aber nichts einstellen, **Gast** darf nur ansehen. // **PIN vergessen?** steht unter dem PIN-Feld. Stimmen dein Geburtsdatum und die Antwort auf deine Sicherheitsfrage, wählst du sofort eine neue PIN. Weißt du sie nicht mehr, erstellt ein Administrator unter Konten eine vorläufige PIN. Ein Administrator kann das nur selbst, wenn der Authenticator an ist. Gibt es keinen anderen Weg, klicke in Node-RED, Tabblatt 0. Toegang, auf **Toegang UIT** (Zugang aus), gib deinem Konto unter Konten eine neue PIN und klicke auf **Toegang AAN** (Zugang an). // Möchtest du das Dashboard auch unterwegs öffnen, nutze ein VPN, zum Beispiel Tailscale auf dem Cerbo. Das Paket TailscaleGX (github.com/kwindrem/TailscaleGX) installierst du mit SetupHelper (github.com/kwindrem/SetupHelper). Öffne keine Ports in deinem Router. Die PIN gilt auch über ein VPN. Die Schritte stehen in der Installationsanleitung, Kapitel 9. // Fehlt die Datei für QR-Codes auf dem Cerbo, stellst du sie mit **QR-Datei installieren** wieder her.
+p.instellingen.k6 | 6. APIs | Woher die Strompreise und die Sonnenprognose kommen. Mit **Test** probierst du eine Quelle, ohne etwas zu speichern.
+p.instellingen.k7 | 7. Daten | Wie lange alles auf dem Cerbo und auf der SD-Karte bleibt und wann es voraussichtlich fast voll ist. Bei der SD-Karte öffnest du auch das Logbuch. Ganz unten erstellst du ein Backup deiner Einstellungen.
+p.instellingen.k8 | 8. Aktualisierung | Wie oft die Bildschirme und die App neue Daten bekommen und wie viele Daten das pro Tag ungefähr kostet.
+p.instellingen.k9 | 9. Externe Geräte | Was ein eigenes Gerät misst, etwa ein ESP32 an deiner Wärmepumpe oder Lüftung. Es meldet sich selbst an; klicke auf **Gerät koppeln**, um es anzuzeigen. RESS steuert damit nichts. // Unter **Akkustand des Autos (OBD2)** erstellst du den Schlüssel für den Leser und wählst, wie lange eine Messung gültig bleibt. Nur ein Administrator sieht diese Spalte.
+p.instellingen.opslaan | Speichern | Jede Spalte hat eine eigene Taste Speichern. Ist ein Feld falsch, wird nichts gespeichert und du siehst, was nicht stimmt. Richtige Werte gelten sofort.
+v.snel | Wähle Wechselrichter, Hauptsicherung und Akku. RESS berechnet die Anschlussgrenze und die Leistungen und zeigt sie zuerst. Danach kannst du die Felder noch selbst ändern.
+v.dessMinSocPct | So leer darf der Akku werden, wenn Dynamic ESS steuert.
+v.ladenMinSocPct | Das Minimum, das der Cerbo während eines Ladeblocks einhält.
+v.ontladenMinSocPct | Bis hierhin wird der Akku ins Netz entladen. Die Planung berücksichtigt das. Höher bedeutet mehr Reserve für das Haus, aber weniger Ertrag.
+v.wachtMinSocPct | So leer darf das Haus den Akku machen, während RESS im Standby ist.
+v.wachtAcSetpointW | Wie viel Leistung im Standby aus dem Netz kommen darf. Leicht negativ bedeutet: Das Haus läuft über den Akku und ein wenig wird eingespeist. Lädt das Auto, kommt die Leistung der Ladestation dazu.
+v.ladenDagStart | Ab dieser Zeit gelten die Tagesleistungen.
+v.ladenNachtStart | Ab dieser Zeit gelten die Nachtleistungen. Darf nicht gleich Tagmodus sein.
+v.ladenDagAcSetpointW | Wie schnell der Akku tagsüber höchstens lädt.
+v.ontlaadDagAcSetpointW | Wie schnell der Akku tagsüber höchstens entlädt. Trage eine negative Zahl ein.
+v.ladenNachtAcSetpointW | Wie schnell der Akku nachts höchstens lädt. Was vom Anschluss übrig bleibt, ist für das Auto.
+v.ontlaadNachtAcSetpointW | Wie schnell der Akku nachts höchstens entlädt. Trage eine negative Zahl ein.
+v.aansluitlimietNetKw | Wie viel Leistung dein Netzanschluss verträgt. RESS bleibt darunter. Ein Anschluss mit 3 x 20 A sind etwa 13,8 kW.
+v.nachtverbruikKw | Der mittlere Verbrauch des Hauses in der Nacht. Du kannst ihn selbst anpassen; RESS berechnet ihn jeden Tag beim Start des Tagmodus neu aus der vergangenen Nacht. Leer lassen, um nichts zu ändern. | Der mittlere Verbrauch des Hauses in der Nacht. Leer lassen, um nichts zu ändern.
+v.nachtverbruikAuto | **Ein**: RESS trägt den Nachtverbrauch jeden Tag beim Start des Tagmodus selbst ein, aus der vergangenen Nacht. **Aus**: Dein Wert bleibt stehen. Darunter siehst du dann, was gemessen wurde.
+v.huisMargePct | So viel extra hält RESS über dem erwarteten Verbrauch des Hauses zurück.
+v.altijdHuisBewaren | Ein: Nach dem Entladen bleibt immer genug für das Haus bis zum nächsten Laden. Aus: RESS wählt pro kWh, was mehr bringt, einspeisen oder behalten.
+v.accuKostenPerKwh | Was eine kWh durch den Akku an Verschleiß kostet. Wird vom Verkaufspreis abgezogen, höher bedeutet also weniger Zyklen.
+v.minCyclusVerschil | So viel muss ein Zyklus pro kWh mindestens bringen. Höher bedeutet weniger, aber bessere Zyklen.
+v.energiebelasting | Die Energiesteuer pro kWh, inklusive MwSt. Wird nur für den Vorschlag einer neuen Einkaufsformel genutzt. Bei der Einspeisung zählt sie ab 2027 nicht mehr mit.
+v.btwPct | Wird nur für den Vorschlag einer neuen Formel genutzt. Die Formeln selbst ändern sich nicht automatisch.
+v.inkoopOpslag | Was dein Anbieter pro kWh zusätzlich zum Marktpreis berechnet. Wird nur für den Formelvorschlag genutzt.
+v.verkoopOpslag | Was dein Anbieter pro eingespeister kWh zusätzlich zum Marktpreis zahlt. Wird nur für den Formelvorschlag genutzt.
+v.zonnebonusFactor | 1,10 bedeutet 10 % extra während der Sonnenstunden. Wird nur für den Formelvorschlag genutzt.
+v.zonnebonusMaxKwh | Bis zu wie vielen kWh Einspeisung pro Kalenderjahr dein Anbieter den Solarbonus zahlt. Leer bedeutet kein Maximum. RESS zählt die Einspeisung zwischen Sonnenaufgang und Sonnenuntergang, auch aus der Batterie, und rechnet nach dem Maximum bis zum 1. Januar mit der normalen Verkaufsformel. Tage ohne Messungen zählen nicht mit. Unter dem Feld siehst du, wie viel genutzt ist.
+v.formulaInkoop | So wird dein Strompreis berechnet. **p** ist der reine Marktpreis ohne MwSt. Erlaubt sind Zahlen, p, + - * / und Klammern.
+v.formulaVerkoop | So wird dein Einspeisepreis berechnet, mit **p** als reinem Marktpreis. Deine eigene Formel ändert sich nie von selbst. Ab dem 1. Januar 2027 erhalten Privatkunden in den Niederlanden für die Einspeisung meist keine Mehrwertsteuer und Energiesteuer mehr: Prüfe, was dein Anbieter vergütet.
+v.formulaVerkoopZonnebonus | Der Einspeisepreis zwischen Sonnenaufgang und Sonnenuntergang, wenn der Solarbonus an ist. Hat die Formel die Form **(...)*1.10** und ist der Betrag negativ, zählen die zusätzlichen 10 % nicht mit.
+v.tarieven | Für den Fall, dass sich deine Tarife ändern, zum Beispiel am 1. Januar 2027. Trage das Datum und die drei neuen Formeln ein und klicke auf Speichern. Bis zu diesem Tag gelten die normalen Formeln, danach diese. // Preise werden pro Viertelstunde mit den Formeln dieses Tages berechnet, auch in Statistiken. // RESS trägt hier nie selbst etwas ein. Gelten die Formeln, setzt du sie mit **Übernehmen** zu den normalen Formeln.
+v.herstel | Waren deine Formeln eine Zeit lang falsch, stimmen die Beträge dieser Tage in Statistiken nicht. Korrigiere zuerst deine Formeln, wähle den Zeitraum und klicke auf **Änderungen ansehen**. Du siehst den Unterschied. Erst bei **Korrigieren** ändert sich etwas. // Deine kWh bleiben gleich und vom alten Stand wird zuerst eine Kopie gespeichert.
+v.laadDoelSocPct | Das Laden stoppt bei diesem Prozentwert.
+v.naladenMaxMin | Wie lange der Akku nach 100 % weiterlädt, um wirklich voll zu werden. 0 bedeutet kein Nachladen. Die Zeit passt sich selbst an. | Wie lange der Akku nach 100 % höchstens weiterlädt, um wirklich voll zu werden. 0 bedeutet kein Nachladen.
+v.naladenVanafSocPct | Das Weiterladen bis zur höchsten Spannung beginnt erst, wenn der Akku diesen Prozentsatz erreicht hat. Bei 100 % geschieht es nur, wenn der Akku wirklich voll geladen wurde. Endet die Planung früher, zum Beispiel bei 80 %, lädt RESS nicht weiter.
+v.naladenAuto | **Ein**: RESS passt die maximale Ladedauer bei 100 % selbst an, je nachdem, was dein Akku brauchte. **Aus**: Dein Wert bleibt stehen. Darunter siehst du dann die Empfehlung.
+v.evDoorladenMin | Wie lange das Auto nach 100 % höchstens weiterladen darf, um seine Zellen auszugleichen. Nimmt es früher keinen Strom mehr, endet das Laden früher. 0 bedeutet: bei 100 % stoppen. Das geschieht mit 6 A, dem niedrigsten Strom, bei Smart-Laden, Start/Stopp und Stopp. // Lädst du das Auto bis zu einem niedrigeren Prozentsatz, stoppt es einfach dort.
+v.accuCapaciteitKwh | Die nutzbare Größe deines Akkus. Nötig für die Planung. Trage mindestens 1 kWh ein; bei 0 erstellt RESS keine Planung und der Akku steht auf Standby. Den echten Wert misst du mit einer Lernsitzung auf der Seite Akkugesundheit.
+v.rendementPct | Was von einer geladenen kWh wieder herauskommt. 90 % bedeutet, dass 1 von 10 kWh verloren geht. Nach einer Lernsitzung kannst du den gemessenen Wirkungsgrad auf der Seite Akkugesundheit übernehmen.
+v.maxWachtSetpointW | Die Grenze für das Feld Standby Netz-Sollwert in Spalte 1.
+v.veiligSetpointW | Diesen Wert bekommt der Cerbo, wenn ein Wert ungültig ist oder Einstellungen fehlen.
+v.veiligMinSocPct | Das Minimum, das gilt, wenn etwas schiefgeht.
+v.neutraalDessSetpointW | Wird gesetzt, sobald du Dynamic ESS einschaltest, damit kein alter Wert von RESS stehen bleibt.
+v.balans | Einmal pro Woche lädt RESS den Akku auf 100 % und hält ihn dort eine Weile, damit die Zellen ausgeglichen werden. Wähle einen Tag, der meistens gut passt. // Ist dieser Tag teuer und keine Ladung geplant, verschiebt RESS es. Hier siehst du, von welchem auf welchen Tag und warum. Nach der gewählten Anzahl Tage passiert es auf jeden Fall. // Der Akku gilt erst als voll, wenn er lange genug auf seiner höchsten Spannung stand; 100 % allein reicht nicht.
+v.handmatigOverrideDuurMin | Wie lange ein manueller Modus dauert. Steht auch auf den Tasten im Energiemanagement.
+v.handmatigMinDuurMin | Die kürzeste Dauer, die du wählen kannst.
+v.handmatigMaxDuurMin | Die längste Dauer, auch beim Verlängern.
+v.handmatigStapMin | Wie viel die Tasten + und - jeweils hinzufügen oder abziehen.
+v.gxMaxLaadvermogenW | Die höchste Ladeleistung außerhalb der Ladeblöcke. -1 ist keine Grenze, leer ist nicht ändern.
+v.gxMaxOmvormerW | Die höchste Entladeleistung außerhalb der Entladeblöcke. -1 ist keine Grenze, leer ist nicht ändern.
+v.gxMaxTerugleveringW | Wie viel du höchstens ins Netz einspeist. -1 ist keine Grenze, leer ist nicht ändern.
+v.vrmSite | Die Nummer deiner Anlage in VRM. Du findest sie in der Adresse deiner VRM-Seite hinter installation.
+v.vrmToken | Der Schlüssel, mit dem der Cerbo auf VRM zugreifen darf. Nach dem Speichern siehst du nur die letzten 4 Zeichen. Leer lassen bedeutet: den aktuellen behalten.
+v.adres | Straße, Hausnummer und Ort. Klicke danach auf GPS-Standort suchen, um die Koordinaten einzutragen.
+v.lat | Wird durch GPS-Standort suchen ausgefüllt. Du kannst es auch selbst ändern.
+v.lng | Wird durch GPS-Standort suchen ausgefüllt. Du kannst es auch selbst ändern.
+v.af:gs | Berechnetes Feld. Was RESS dann aus dem Netz bezieht oder einspeist. Beim Laden ist das die Anschlussgrenze, beim Entladen die Entladeleistung plus der Solarertrag, bis zur Anschlussgrenze.
+v.af:a | Berechnetes Feld. Deine Anschlussgrenze, umgerechnet in Ampere pro Phase.
+v.af:laadpaal | Berechnetes Feld. Was nachts für das Auto übrig bleibt: Anschlussgrenze minus Laden nachts max minus Nachtverbrauch. Rot bedeutet zu wenig zum Laden.
+v.af:cvl | Berechnetes Feld. Die Spannung, bei der der Akku laut JK-BMS voll ist.
+v.tg.pincode | Fragt beim Öffnen des Dashboards nach einer PIN.
+v.tg.auth | Fragt auch nach einem Code aus einer App wie Google Authenticator. Das geht erst, wenn ein Authenticator verknüpft ist.
+v.tg.accounts | Personen hinzufügen, ihre Rolle wählen, ihre PIN ändern oder ihren Zugang abschalten.
+v.tg.gast | Erlaubt Konten mit der Rolle Gast. Gäste können nur ansehen.
+v.tg.aanvraag | Personen können auf dem Anmeldebildschirm selbst Zugang anfragen. Du genehmigst oder lehnst die Anfrage hier ab.
+v.tg.koppel | Eine App mit einem QR-Code verknüpfen oder eine alte Verknüpfung entfernen.
+v.tg.slot | Nach dieser Zeit ohne Bedienung fragt das Dashboard erneut nach der PIN.
+v.api.naam | Der Name, der in Meldungen und auf dem Dashboard steht.
+v.api.url | Die Adresse, von der RESS die Daten holt. Die Wörter in geschweiften Klammern füllt RESS selbst aus.
+v.api.datum | Wie die Quelle das Datum in der Adresse erwartet.
+v.api.energietype | Das Wort oder die Nummer, mit der diese Quelle Strompreise bezeichnet.
+v.api.interval | Der Wert in der Adresse für Viertelstundenpreise. Daneben steht der Wert für Stundenpreise, als Rückfall.
+v.api.key | Der Schlüssel der Quelle, falls sie einen verlangt. Er steht nur auf dem Cerbo. Leer lassen bedeutet: den aktuellen behalten.
+v.api.keyHeader | Trage den Namen des Headers ein, wenn die Quelle den Schlüssel dort erwartet. Leer bedeutet: Der Schlüssel steht in der Adresse.
+v.api.pad | Wo in der Antwort die Liste mit den Werten steht.
+v.api.velden | Die Namen der Felder mit der Zeit und dem Wert in dieser Liste.
+v.api.eenheid | In welcher Einheit die Quelle den reinen Preis angibt. MwSt., Aufschlag und Steuer rechnet Spalte 2.
+v.api.nietvrij | Woran RESS erkennt, dass die Preise für morgen noch nicht da sind. Dann versucht es RESS später erneut.
+v.api.zonaan | Holt die erwartete Sonne. Die Planung lässt dann im Akku Platz für deinen eigenen Strom.
+v.api.elke | Wie oft die Sonnenprognose geholt wird. Öfter verbraucht mehr von deinen kostenlosen Anfragen.
+v.api.rendement | Welchen Teil der Einstrahlung deine Anlage in Strom umwandelt. Mit **Automatisch anpassen** nähert RESS den Wert jede Nacht um höchstens 2% deinem gemessenen Ertrag an, nach 5 brauchbaren Tagen.
+v.api.panelen | Klicke die Himmelsrichtungen an, in die deine Module zeigen. Trage pro Richtung Leistung und Neigung ein.
+v.geg.export | Schreibt alle Einstellungen in eine Datei, verschlüsselt mit deiner PIN: auf dem Cerbo (höchstens 5), auf einem USB-Stick oder einer SD-Karte oder auf deinem Computer oder Telefon. In derselben Liste stellst du ein Backup wieder her, lädst es herunter, kopierst oder löschst es. // Beim Wiederherstellen und Importieren siehst du zuerst, was sich ändert; erst nach **Fortfahren** ändert sich etwas.
+v.geg.sdkaart | Jede Nacht speichert RESS eine Kopie deines Verlaufs auf der SD-Karte. Mit **Verlauf von der Karte zurückholen** ergänzt du, was auf dem Cerbo fehlt. Außerdem schreibt RESS jede Viertelstunde das Logbuch darauf. Das Original deines Verlaufs bleibt auf dem Cerbo. // Willst du die Karte herausnehmen, klicke zuerst auf **SD-Karte abmelden** und warte auf die Meldung, dass du es darfst. // Steht dort **für RESS nicht nutzbar**, kann RESS nicht auf die Karte schreiben. Das ist bei einer neuen Karte so. In der Installationsanleitung, Kapitel 8, steht, wie du sie einmalig vorbereitest. // Für die Ladekurven des Autos auf der Karte ist das Zugangsmodul 1.3.0 nötig.
+v.geg.logjaren | Wie lange alles auf der SD-Karte bleibt: der Verlauf, die Ladekurven und das Logbuch. Danach wird der älteste Monat gelöscht, früher nur, wenn die Karte zu 90% voll ist. Backups löscht RESS nie. // Mit der Taste **Logbuch** siehst du pro Tag, was RESS plante, was es tat und warum, und lädst einen Tag oder einen Zeitraum herunter. Es enthält keine PINs, Schlüssel oder Adresse.
+v.geg.bron | Woher die Statistiken ihre Zahlen haben. Der Cerbo misst selbst alle 5 Sekunden.
+v.geg.terug | Wie lange die Messungen auf dem Cerbo bleiben. Danach wird der älteste Monat gelöscht. Steckt eine SD-Karte im Cerbo, dann erst, wenn dieser Monat auf der Karte steht.
+v.geg.max | Wie viel Platz die Messungen belegen dürfen. Darüber wird der älteste Monat gelöscht.
+v.geg.vrm | Holt alte Tage aus VRM. Eigene Messungen werden nie überschrieben. Ein Jahr abzurufen dauert ungefähr eine Viertelstunde; du kannst inzwischen auf eine andere Seite gehen. // Unter der Schaltfläche siehst du den Fortschritt und was eventuell schiefgeht. Danach steht dort, ab welchem Datum es Daten gibt.
+v.ver.scherm | Wie oft eine Seite neue Daten bekommt, im Dashboard und in der App. Ein längerer Abstand kostet weniger Daten. Nach einem Klick aktualisiert sich die Seite einige Sekunden mit vollem Tempo. // Die App folgt denselben Zeiten, wo es geht; große Nachrichten kommen höchstens alle 15 oder 60 Sekunden. Der Verbrauch ist gemessen.
+v.ver.open | Sendet nur Daten an die Seite, die du geöffnet hast, im Dashboard und in der App. Das Messen und Steuern der Batterie läuft einfach weiter.
+v.ver.internet | Was RESS selbst abruft, auch wenn kein Bildschirm offen ist. Die Solarprognose ist dieselbe Einstellung wie in Spalte 6.
+v.ver.vast | Das geschieht auf dem Cerbo selbst und kostet keine Daten. Das Tempo ist fest, weil die Steuerung der Batterie davon abhängt.
+v.ver.dag | Gib ein, wie viele Stunden am Tag das Dashboard und die App offen sind. Die Tagessumme ist eine Schätzung: Diagramme sind nicht jeden Tag gleich groß.
+s.auto | Das Auto für morgen laden
+s.auto.1 | Wähle dein Auto | Schließe das Kabel an und wähle hier dein Auto. Steht es noch nicht dabei, klicke auf Neues Auto. Stelle den Timer-Modus auf Intelligentes Laden.
+s.auto.2 | Trage ein, wie voll es jetzt ist | Schau im Auto nach und übernimm den Prozentwert.
+s.auto.3 | Wähle das Ziel und die Zeit | Wie voll soll das Auto werden, und wann muss es fertig sein?
+s.auto.4 | Sieh dir die Kosten an | Du siehst, in welchen Viertelstunden das Auto lädt und was es kostet.
+s.auto.5 | Klicke auf Timer starten | Ab jetzt regelt es der Cerbo. Du kannst das Dashboard schließen.
+s.nu-laden | Die Hausbatterie jetzt laden oder entladen
+s.nu-laden.1 | Wähle Laden oder Entladen | Die Taste wird grün. Auf der Taste steht, wie lange es dauert.
+s.nu-laden.2 | Passe die Zeit an | Verlängere oder verkürze, wenn du willst.
+s.nu-laden.3 | Früher stoppen | Mit Manuell Stoppen gehst du direkt zurück zur Planung. Tust du nichts, passiert das von selbst.
+s.waarom | Verstehen, warum der Akku im Standby ist
+s.waarom.1 | Schau bei Aktiver Modus | Steht dort STANDBY, ist in dieser Viertelstunde nichts geplant. Das ist normal: Geladen und entladen wird nur, wenn es genug bringt.
+s.waarom.2 | Sieh dir den nächsten Zyklus an | Hier steht, wann der Akku wieder lädt oder entlädt. Steht dort Keine rentablen Zyklen, ist der Preisunterschied zu klein.
+s.waarom.3 | Sieh dir die Preise an | In der Grafik siehst du den Grund: Geladen wird in den Tiefs, entladen in den Spitzen.
+s.reserve | Mehr Strom für das Haus behalten
+s.reserve.1 | Schalte Immer genug für das Haus behalten ein | Das Entladen stoppt dann rechtzeitig, damit das Haus bis zum nächsten Laden über den Akku laufen kann.
+s.reserve.2 | Wähle eine Reserve | Mit 20 % hält RESS ein Fünftel mehr zurück als den erwarteten Verbrauch.
+s.reserve.3 | Klicke auf Speichern | Die Planung wird sofort neu erstellt.
+s.reserve.4 | Prüfe das Ergebnis | In der Spalte SoC steht der Prozentwert nach dem Entladen, darunter, was für das Haus behalten wird.
+s.prijzen | Deinen Stromtarif anpassen
+s.prijzen.1 | Trage die Aufschläge ein | Übernimm die Beträge inklusive MwSt. aus deinem Vertrag.
+s.prijzen.2 | Klicke auf Speichern | Du bekommst einen Vorschlag für die Formeln. Sie ändern sich nicht von selbst.
+s.prijzen.3 | Übernimm die Formeln | Tippe den Vorschlag in die drei Felder und klicke noch einmal auf Speichern.
+s.gezond | Die Gesundheit des Akkus messen
+s.gezond.1 | Wähle einen Zeitpunkt | Schnellste passt meistens. Wähle einen Tag, an dem du das Auto nicht laden musst.
+s.gezond.2 | Sieh nach, wann es keine Reserve gibt | Der Akku wird einmal ganz leer. Fällt das Netz in dieser Zeit aus, gibt es fast keinen Strom.
+s.gezond.3 | Starte oder plane die Sitzung | Danach musst du nichts tun. Du siehst hier den Fortschritt und kannst jederzeit stoppen.
+s.gezond.4 | Übernimm das Ergebnis | Nach der Sitzung stehen hier der gemessene Wirkungsgrad und die Kapazität, mit einer Taste zum Übernehmen.
+m.1 | Eingefroren: Entladen pausiert | Der SoC ändert sich nicht mehr, obwohl der Akku arbeitet. RESS stoppt das Entladen, bis die Werte wieder stimmen. Prüfe auf der Seite JK-BMS, ob der Akku verbunden ist.
+m.2 | Veraltet (beim SoC-Wert) | 60 Sekunden lang kam kein SoC. Meist löst sich das von selbst. Bleibt es so, prüfe die Verbindung zwischen Akku und Cerbo.
+m.3 | Noch nicht veröffentlicht | Die Preise für morgen sind noch nicht da. RESS versucht es von 13:00 bis 21:00 Uhr zu jeder vollen Stunde. Du musst nichts tun. Nach 21:00 Uhr kannst du sie mit **Preise und Blöcke jetzt neu berechnen** selbst anfragen.
+m.4 | Die Planung nutzt Stundenpreise | Die Viertelstundenpreise sind noch nicht freigegeben. RESS plant so lange mit Stundenpreisen und ersetzt sie von selbst.
+m.5 | VRM-Token oder Site-ID fehlt | Ohne diese Daten kann RESS die Verkaufspreise nicht an VRM senden. Die Planung von RESS selbst läuft weiter.
+m.6 | Keep batteries charged | Der Cerbo steht im falschen ESS-Modus und RESS kann den Akku nicht richtig steuern. Stelle ihn am Cerbo auf Optimized ohne BatteryLife.
+m.7 | Keine rentablen Zyklen | Der Unterschied zwischen günstigen und teuren Stunden ist zu klein. Der Akku versorgt das Haus und wartet auf bessere Preise.
+m.8 | Nicht gespeichert | Ein oder mehrere Felder stimmen nicht. Die Meldung nennt sie. Bis du es korrigierst, gelten die alten Werte.
+m.9 | Lernsitzung gestoppt | Die Messung wurde abgebrochen und zählt nicht. Die Meldung nennt den Grund. Die normale Planung läuft wieder. Behebe die Ursache und starte eine neue Sitzung.
+m.10 | Lernsitzung ungültig | Was hineinging und was herauskam, unterscheidet sich zu stark. Wahrscheinlich misst die Batterieüberwachung den Strom nicht genau. Wiederhole die Messung.
+m.11 | RESS ist aus | Der Hauptschalter ist aus: RESS steuert, plant und lädt nichts mehr herunter. Victron regelt den Akku selbst und die Statistik misst weiter. Einschalten geht nur in Node-RED, Tab 0. Toegang, oberste Gruppe: RESS AAN.
+m.12 | Tasten sind grau | Es läuft eine Lernsitzung des Akkus. Klicke auf eine graue Taste, um zu sehen, wann sie fertig ist. Umschauen geht weiterhin. Willst du nicht warten, stoppe die Lernsitzung auf der Seite Akkugesundheit; die Messung verfällt dann.
+m.13 | SD-Karte: nicht gefunden, nicht lesbar oder voll | Deine Einstellungen und Messungen liegen sicher auf dem Cerbo; nur die Kopie auf der Karte läuft nicht weiter. Prüfe, ob die Karte richtig im Cerbo steckt. In den **Einstellungen**, Spalte 7, siehst du den Zustand und kannst die Karte abmelden oder nicht mehr verwenden.
+m.14 | Das Auto beginnt nicht zu laden | RESS hat es einige Male versucht, aber das Auto nimmt keinen Strom. Entriegle und verriegle das Auto, oder ziehe den Stecker und stecke ihn wieder ein. Die Planung bleibt bestehen.
+t.1 | Vorherige oder nächste Seite
+t.2 | Im Energiemanagement: durch die Zyklen blättern
+t.3 | In den Statistiken: anderer Zeitraum
+t.4 | In den Einstellungen: Spalten verschieben
+t.5 | Seitenmenü öffnen oder schließen: beim zweiten Mal eine halbe Sekunde halten
+t.6 | Dashboard sperren: beim zweiten Mal eine halbe Sekunde halten
+t.7 | Im Seitenmenü: Seite öffnen, sperren oder abmelden
+t.8 | Seitenmenü oder Hilfe schließen
+t.9 | Diese Hilfe öffnen oder schließen
+t.10 | Im Logbuch: andere Art
+t.11 | Im Logbuch: durch die Einträge
+t.12 | Im Logbuch: schließen

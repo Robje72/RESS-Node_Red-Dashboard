@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="demo-merk" content="__MERK__">
+<meta name="robots" content="noindex">
+<title>RESS dashboard, demo (__VERSIE__, build __BUILD__)</title>
+<!-- Gemaakt met tools/demo/bouw.mjs; niet met de hand wijzigen. Bevat FlowFuse Dashboard 2.0 (Apache-2.0), Vue en Vuetify (MIT) en Material Design Icons (Apache-2.0). -->
+<style>
+:root { --bg: #14171c; --vlak: #1e2229; --rand: #2e3440; --tekst: #e8e8e8; --zacht: #9aa4ad; --accent: #1e88e5; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--tekst); font: 14px/1.4 Roboto, "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+body { display: flex; flex-direction: column; height: 100dvh; }
+#kader { flex: 1; min-height: 0; position: relative; }
+iframe { border: 0; width: 100%; height: 100%; display: block; background: var(--bg); }
+#balk { border-top: 1px solid var(--rand); background: var(--vlak); padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+button, select { font: inherit; color: inherit; background: transparent; border: 1px solid #4a5160; border-radius: 8px; height: 36px; padding: 0 12px; cursor: pointer; }
+select { background: var(--vlak); padding: 0 6px; }
+button:hover, select:hover { border-color: var(--zacht); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #64b5f6; outline-offset: 2px; }
+button[aria-pressed="true"] { background: #0d47a1; border-color: var(--accent); }
+#speel { width: 44px; padding: 0; background: var(--accent); border-color: var(--accent); display: grid; place-items: center; }
+#speel svg { width: 18px; height: 18px; fill: #fff; }
+#tijd { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 58px; }
+#dag { flex: 1 1 260px; min-width: 180px; position: relative; height: 40px; }
+#prijs { position: absolute; left: 8px; right: 8px; top: 0; width: calc(100% - 16px); height: 24px; display: block; }
+#dag input { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; height: 18px; }
+#stroom { display: flex; gap: 12px; color: var(--zacht); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#stroom b { color: var(--tekst); font-weight: 600; }
+#menu { position: fixed; right: 12px; bottom: 68px; z-index: 5; background: var(--vlak); border: 1px solid var(--rand); border-radius: 12px; padding: 16px; width: 320px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 90px); overflow: auto; box-shadow: 0 10px 40px rgba(0,0,0,.6); }
+#menu h2 { font-size: 16px; margin: 0 0 4px; } #menu p { margin: 0 0 14px; color: var(--zacht); font-size: 13px; }
+.groep { margin-bottom: 14px; } .groep > span { display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; }
+.rij { display: flex; gap: 8px; flex-wrap: wrap; } .rij button { flex: 1; white-space: nowrap; }
+#dek { position: absolute; inset: 0; background: rgba(20,23,28,.94); display: grid; place-items: center; z-index: 4; text-align: center; padding: 24px; overflow: auto; }
+#dek > div { width: 420px; max-width: 100%; }
+#dek h1 { font-size: 22px; margin: 0 0 8px; } #dek p { color: var(--zacht); margin: 0 0 18px; }
+#meter { height: 6px; background: var(--rand); border-radius: 3px; overflow: hidden; } #meter i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .15s; }
+#wie { display: grid; gap: 8px; } #wie button { height: auto; padding: 10px 14px; text-align: left; } #wie b { display: block; } #wie small { color: var(--zacht); }
+#spoel { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 3; background: var(--vlak); border: 1px solid var(--accent); border-radius: 99px; padding: 6px 16px; }
+@media (max-width: 760px) { #balk { gap: 6px 8px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); } #stroom { display: none; } #dag { order: 5; flex-basis: 100%; } #knoppen { margin-left: auto; padding: 0 10px; } #menu { bottom: 108px; right: 8px; } }
+</style>
+</head>
+<body>
+<div id="kader">
+  <iframe id="venster" title="RESS dashboard"></iframe>
+  <div id="spoel" role="status" hidden></div>
+  <div id="dek"><div id="dekin"><h1 id="dektitel">RESS dashboard, demo</h1><p id="dektekst"></p><div id="meter"><i></i></div><div id="wie" hidden></div></div></div>
+</div>
+<div id="menu" hidden></div>
+<div id="balk">
+  <button id="speel" disabled></button>
+  <span id="tijd">00:00</span>
+  <div id="dag"><svg id="prijs" viewBox="0 0 96 24" preserveAspectRatio="none" aria-hidden="true"></svg><input id="schuif" type="range" min="0" max="1439" step="5" value="0" disabled></div>
+  <select id="snel"></select>
+  <span id="stroom"></span>
+  <button id="knoppen" aria-expanded="false" aria-controls="menu"></button>
+</div>
+<script>window.__build = { nr: "__BUILD__", versie: "__VERSIE__", datum: "__DATUM__" };</script>
+<!--DELEN-->
+<!--SCHIL-->
+</body>
+</html>

@@ -1,0 +1,254 @@
+{
+ "paginas": {
+  "ess": [
+   ["accu", "#nrdb-ui-widget-1b3325d4c852e119"],
+   ["status", "#nrdb-ui-widget-a7c1e5f90b3d2002"],
+   ["planning", "#nrdb-ui-widget-1fac9e17a0fb9c04"],
+   ["herbereken", "#nrdb-ui-widget-ddd3d78730b6cf9c"],
+   ["dess", "#nrdb-ui-widget-d4b4868d2eb4e990"],
+   ["zonnebonus", "#nrdb-ui-widget-17f40206de368cb6"],
+   ["handmatig", "#nrdb-ui-widget-5ed9b59c6c41ff23, #nrdb-ui-widget-23477ca63cf27019, #nrdb-ui-widget-290ab3821216b507"],
+   ["stop", "#nrdb-ui-widget-0c7777e03a378881, #nrdb-ui-widget-fc6370136bb6ab57, #nrdb-ui-widget-289984f20ccb2a26"],
+   ["analyse", "#nrdb-ui-widget-6f2c8a4e1b9d3075"]
+  ],
+  "statistieken": [
+   ["periode", ".st-pills"],
+   ["totalen", "[data-uitleg=\"st-bedragen\"]"],
+   ["energie", "[data-uitleg=\"st-energie\"]"],
+   ["net", "[data-uitleg=\"st-net\"]"],
+   ["bron", ".st-bron"],
+   ["hdag", ".hs-nav"],
+   ["htot", ".hs-tot"],
+   ["hlijst", ".hs-lijst"]
+  ],
+  "ress": [
+   ["prijzen", ".grafiek"],
+   ["balk", ".balk"],
+   ["cycli", ".haken"],
+   ["dalpiek", ".dp-nodig"]
+  ],
+  "laadpaal": [
+   ["status", "#nrdb-ui-widget-b7a0000000000001"],
+   ["start", "[data-uitleg=\"lp-start\"]"],
+   ["ampere", "[data-uitleg=\"lp-stroom\"]"],
+   ["stand", "[data-uitleg=\"lp-standen\"]"],
+   ["voorstel", "[data-uitleg=\"lp-voorstel\"]"],
+   ["auto", "[data-uitleg=\"sl-auto\"]"],
+   ["aanvang", "[data-uitleg=\"sl-aanvang\"], [data-uitleg=\"sl-doel\"]"],
+   ["klaar", "[data-uitleg=\"sl-klaar\"]"],
+   ["stroom", "[data-uitleg=\"sl-keuze\"]"],
+   ["resultaat", "[data-uitleg=\"sl-uitkomst\"]"],
+   ["timer", "#nrdb-ui-widget-b7a0000000000003"]
+  ],
+  "jkbms": [
+   ["overzicht", "[data-uitleg=\"jk-overzicht\"]"],
+   ["cellen", "[data-uitleg=\"jk-limieten\"]"],
+   ["laadsturing", "[data-uitleg=\"jk-sturing\"]"],
+   ["alarmen", "[data-uitleg=\"jk-alarmen\"]"],
+   ["historie", "[data-uitleg=\"jk-historie\"]"]
+  ],
+  "accugezondheid": [
+   ["tegels", ".acg .tegels"],
+   ["sessie", ".acg .links"],
+   ["leeg", ".acg .kies .rd, .acg .st .rr"],
+   ["grafiek", ".acg .gr"],
+   ["rendement", "[data-uitleg=\"acg-uitkomst\"]"],
+   ["uitkomst", "[data-uitleg=\"acg-overnemen\"]"],
+   ["historie", "[data-uitleg=\"acg-historie\"]"],
+   ["instellingen", "[data-uitleg=\"acg-instellingen\"]"]
+  ],
+  "instellingen": [
+   ["k1", ".nrdb-ui-group:has([data-form=form-row-dessMinSocPct])"],
+   ["k2", ".nrdb-ui-group:has([data-form=form-row-accuKostenPerKwh])"],
+   ["k3", ".nrdb-ui-group:has(#nrdb-ui-widget-4e8b2d6a1f9c7053)"],
+   ["k4", ".nrdb-ui-group:has([data-form=form-row-laadDoelSocPct])"],
+   ["k5", ".nrdb-ui-group:has(#nrdb-ui-widget-a7c1e5f90b3d2301)"],
+   ["k6", ".nrdb-ui-group:has(#nrdb-ui-widget-a7c1e5f90b3d2304)"],
+   ["k7", ".nrdb-ui-group:has(#nrdb-ui-widget-a7c1e5f90b3d2320)"],
+   ["k8", ".nrdb-ui-group:has(#nrdb-ui-widget-b68a000000000061)"],
+   ["k9", ".nrdb-ui-group:has(#nrdb-ui-widget-b78b000000000003)"],
+   ["opslaan", ".nrdb-ui-group:has([data-form=form-row-dessMinSocPct]) .nrdb-ui-form-actions"]
+  ]
+ },
+ "paden": {
+  "ess": "/ess",
+  "statistieken": "/statistieken",
+  "ress": "/tijdlijn",
+  "laadpaal": "/laadpaal",
+  "jkbms": "/jkbms",
+  "accugezondheid": "/accugezondheid",
+  "instellingen": "/instellingen"
+ },
+ "velden": {
+  "dessMinSocPct": ["10", "5 t/m 100"],
+  "ladenMinSocPct": ["10", "5 t/m 100"],
+  "ontladenMinSocPct": ["35", "5 t/m 100"],
+  "wachtMinSocPct": ["10", "5 t/m 100"],
+  "wachtAcSetpointW": ["-50", "-{maxWachtSetpointW} t/m {maxWachtSetpointW}"],
+  "ladenDagStart": ["06:00", "UU:MM"],
+  "ladenNachtStart": ["21:00", "UU:MM"],
+  "ladenDagAcSetpointW": ["13500", "0 t/m aansluitlimiet"],
+  "ontlaadDagAcSetpointW": ["-13500", "-aansluitlimiet t/m 0"],
+  "ladenNachtAcSetpointW": ["6000", "0 t/m aansluitlimiet"],
+  "ontlaadNachtAcSetpointW": ["-6000", "-aansluitlimiet t/m 0"],
+  "aansluitlimietNetKw": ["13,75", "1 t/m 100"],
+  "nachtverbruikKw": ["gemeten", "0 t/m 50"], "nachtverbruikAuto": ["aan", "aan of uit"],
+  "huisMargePct": ["10", "0 t/m 50"],
+  "altijdHuisBewaren": ["uit", "aan of uit"],
+  "accuKostenPerKwh": ["0,03", "0 t/m 1"],
+  "minCyclusVerschil": ["0,05", "0 t/m 1"],
+  "energiebelasting": ["0,1065", "0 t/m 1"],
+  "btwPct": ["21", "0 t/m 50"],
+  "inkoopOpslag": ["0,02", "-0,5 t/m 0,5"],
+  "verkoopOpslag": ["0,02", "-0,5 t/m 0,5"],
+  "zonnebonusFactor": ["1,10", "1 t/m 2"],
+  "zonnebonusMaxKwh": ["leeg", "100 t/m 1.000.000 kWh, of leeg"],
+  "formulaInkoop": ["p*1.21+0.02+0.1065", "geldige formule"],
+  "formulaVerkoop": ["p", "geldige formule"],
+  "formulaVerkoopZonnebonus": ["(p+0.02)*1.10", "geldige formule"],
+  "laadDoelSocPct": ["100", "20 t/m 100"],
+  "naladenMaxMin": ["60", "0 t/m 240"], "naladenVanafSocPct": ["100", "80 t/m 100"], "naladenAuto": ["aan", "aan of uit"], "evDoorladenMin": ["60", "0 t/m 240"],
+  "accuCapaciteitKwh": ["32", "1 t/m 1000"],
+  "rendementPct": ["100", "50 t/m 100"],
+  "maxWachtSetpointW": ["2000", "0 t/m 5000"],
+  "veiligSetpointW": ["-50", "-2000 t/m 2000"],
+  "veiligMinSocPct": ["10", "5 t/m 100"],
+  "neutraalDessSetpointW": ["-50", "-2000 t/m 2000"],
+  "handmatigOverrideDuurMin": ["60", "1 t/m 1440"],
+  "handmatigMinDuurMin": ["15", "1 t/m 240"],
+  "handmatigMaxDuurMin": ["240", "15 t/m 1440"],
+  "handmatigStapMin": ["15", "1 t/m 120"],
+  "gxMaxLaadvermogenW": ["-1", "-1 of 0 t/m 30000"],
+  "gxMaxOmvormerW": ["-1", "-1 of 0 t/m 30000"],
+  "gxMaxTerugleveringW": ["-1", "-1 of 0 t/m 30000"]
+ },
+ "namen": {
+  "snel": "Snel instellen",
+  "vrmSite": "VRM site-id",
+  "vrmToken": "VRM-token",
+  "adres": "Adres (straat, huisnummer, plaats)",
+  "lat": "Breedtegraad",
+  "lng": "Lengtegraad",
+  "af:gs": "Grid setpoint",
+  "af:a": "Aansluitlimiet net",
+  "af:laadpaal": "Laadpaal max",
+  "af:cvl": "Accu vol bij (JK-BMS)",
+  "tg.pincode": "Pincode vragen",
+  "tg.auth": "Authenticator inschakelen",
+  "tg.accounts": "Accounts",
+  "tg.gast": "Gastaccounts toestaan",
+  "tg.aanvraag": "Toegang aanvragen toestaan",
+  "tg.koppel": "Authenticator bijwerken",
+  "tg.slot": "Automatisch vergrendelen na",
+  "api.naam": "Naam bron",
+  "api.url": "URL-sjabloon",
+  "api.datum": "Datumformaat",
+  "api.energietype": "Energietype",
+  "api.interval": "Interval kwartier",
+  "api.key": "API-key",
+  "api.keyHeader": "Key als header",
+  "api.pad": "Pad naar de lijst",
+  "api.velden": "Veld tijd",
+  "api.eenheid": "Eenheid prijs",
+  "api.nietvrij": "Nog niet vrij: statuscode",
+  "api.zonaan": "Zonvoorspelling ophalen",
+  "api.elke": "Ophalen elke",
+  "api.rendement": "Systeemrendement",
+  "api.panelen": "Panelen per richting",
+  "geg.export": "Backup van de instellingen",
+  "geg.sdkaart": "SD-kaart", "geg.logjaren": "Bewaren op de SD-kaart", "balans": "Wekelijks vol laden", "tarieven": "Formules vanaf een datum", "herstel": "Bedragen in Statistieken herstellen",
+  "geg.bron": "Bron statistieken",
+  "geg.terug": "Bewaren op de Cerbo",
+  "geg.max": "Maximale opslag",
+  "geg.vrm": "Geschiedenis uit VRM ophalen",
+  "ver.scherm": "Dashboard en app",
+  "ver.open": "Alleen de open pagina verversen",
+  "ver.internet": "Internet",
+  "ver.vast": "Meten en sturen",
+  "ver.dag": "Verwacht per dag"
+ },
+ "stappen": [
+  [
+   "auto",
+   [
+    ["laadpaal", "[data-uitleg=\"sl-auto\"]"],
+    ["laadpaal", "[data-uitleg=\"sl-aanvang\"]"],
+    ["laadpaal", "[data-uitleg=\"sl-doel\"], [data-uitleg=\"sl-klaar\"]"],
+    ["laadpaal", "[data-uitleg=\"sl-uitkomst\"], #nrdb-ui-widget-b7a0000000000003"],
+    ["laadpaal", "[data-uitleg=\"lp-start\"]"]
+   ]
+  ],
+  [
+   "nu-laden",
+   [
+    ["ess", "#nrdb-ui-widget-5ed9b59c6c41ff23, #nrdb-ui-widget-23477ca63cf27019"],
+    ["ess", "#nrdb-ui-widget-fc6370136bb6ab57, #nrdb-ui-widget-289984f20ccb2a26"],
+    ["ess", "#nrdb-ui-widget-0c7777e03a378881"]
+   ]
+  ],
+  [
+   "waarom",
+   [
+    ["ess", "#nrdb-ui-widget-a7c1e5f90b3d2002"],
+    ["ess", "#nrdb-ui-widget-1fac9e17a0fb9c04"],
+    ["ress", ".grafiek"]
+   ]
+  ],
+  [
+   "reserve",
+   [
+    ["instellingen", "[data-form=form-row-altijdHuisBewaren]"],
+    ["instellingen", "[data-form=form-row-huisMargePct]"],
+    ["instellingen", ".nrdb-ui-group:has([data-form=form-row-dessMinSocPct]) .nrdb-ui-form-actions"],
+    ["ess", "#nrdb-ui-widget-1fac9e17a0fb9c04"]
+   ]
+  ],
+  [
+   "prijzen",
+   [
+    ["instellingen", "[data-form=form-row-inkoopOpslag], [data-form=form-row-verkoopOpslag]"],
+    ["instellingen", ".nrdb-ui-group:has([data-form=form-row-accuKostenPerKwh]) .nrdb-ui-form-actions"],
+    ["instellingen", "[data-form=form-row-formulaInkoop], [data-form=form-row-formulaVerkoop], [data-form=form-row-formulaVerkoopZonnebonus]"]
+   ]
+  ],
+  [
+   "gezond",
+   [
+    ["accugezondheid", ".acg .links"],
+    ["accugezondheid", ".acg .kies .rd, .acg .st .rr"],
+    ["accugezondheid", ".acg .links .kn.g, .acg .links .kn.r"],
+    ["accugezondheid", "[data-uitleg=\"acg-overnemen\"]"]
+   ]
+  ]
+ ],
+ "meldingen": [
+  ["jkbms", "overzicht"],
+  ["ess", "analyse"],
+  ["ess", "analyse"],
+  ["ress", "prijzen"],
+  ["instellingen", "k3"],
+  ["instellingen", "k3"],
+  ["ress", "dalpiek"],
+  ["instellingen", "opslaan"],
+  ["accugezondheid", "sessie"],
+  ["accugezondheid", "historie"],
+  ["ess", "status"],
+  ["accugezondheid", "sessie"],
+  ["instellingen", "k7"],
+  ["laadpaal", "status"]
+ ],
+ "toetsen": [
+  "↑ ↓",
+  "← →",
+  "← →",
+  "← →",
+  "2x ←",
+  "2x →",
+  "Enter",
+  "Esc",
+  "?",
+  "← →",
+  "↑ ↓",
+  "Esc"
+ ]
+}

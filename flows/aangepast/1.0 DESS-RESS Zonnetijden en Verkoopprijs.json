@@ -1,0 +1,1183 @@
+[
+    {
+        "id": "d98386336564bf34",
+        "type": "tab",
+        "label": "1.0 DESS-RESS Zonnetijden en Verkoopprijs",
+        "disabled": false,
+        "info": "DESS/RESS-schakelaar, handmatige standen (laden, ontladen, wachtstand), zonnetijden en tariefformules, en het verkoopprijsschema voor VRM Dynamic ESS.",
+        "env": [
+            {
+                "name": "TIMEZONE",
+                "value": "Europe/Amsterdam",
+                "type": "str"
+            },
+            {
+                "name": "LATITUDE",
+                "value": "53.2192",
+                "type": "str"
+            },
+            {
+                "name": "LONGITUDE",
+                "value": "6.5680",
+                "type": "str"
+            },
+            {
+                "name": "ZONNEBONUS_ACTIEF",
+                "value": "true",
+                "type": "bool"
+            },
+            {
+                "name": "FORMULE_INKOOP",
+                "value": "p*1.21+0.02+0.1065",
+                "type": "str"
+            },
+            {
+                "name": "FORMULE_VERKOOP",
+                "value": "p",
+                "type": "str"
+            },
+            {
+                "name": "FORMULE_VERKOOP_ZONNEBONUS",
+                "value": "(p+0.02)*1.10",
+                "type": "str"
+            }
+        ]
+    },
+    {
+        "id": "4bb9228dc0546c5f",
+        "type": "group",
+        "z": "d98386336564bf34",
+        "name": "1.1 DESS/RESS & Handmatige Standen",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "b6616581e6eaf320",
+            "dde38ab946b470eb",
+            "acb168d659c34e78",
+            "e4ad36101875cab7",
+            "cdc2ab98f7df4ba8",
+            "15c5fca603431f83",
+            "a79b658d621c45fe",
+            "8204ab3ac5743ebb",
+            "77cd3d3550778956",
+            "6879925b74d2a251",
+            "5884595a727b365e",
+            "65125f74ed49fdae",
+            "37c3e00b6cb99769",
+            "16896970bd70db31",
+            "7c1e0a9d3b5f4e21",
+            "3d9a6f2e8c1b4705",
+            "b69b7d2a4b358785",
+            "b69bad33494ebd5a",
+            "b69b9e2efde38710"
+        ],
+        "x": 42,
+        "y": 54,
+        "w": 1232,
+        "h": 362
+    },
+    {
+        "id": "49fec8cf322710cd",
+        "type": "group",
+        "z": "d98386336564bf34",
+        "name": "1.2 Zonnetijden & Tariefformules",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "58584815a66ee1af",
+            "dac0dd151ebdaaa5",
+            "c0164780c232c3f9",
+            "c2cd0005d9ce7a66"
+        ],
+        "x": 40,
+        "y": 489,
+        "w": 792,
+        "h": 202
+    },
+    {
+        "id": "88ad2f0525f320b9",
+        "type": "group",
+        "z": "d98386336564bf34",
+        "name": "1.3 DESS Verkoopprijs Schema Versturen",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "4602c53cd78b1b55",
+            "e5bfb690adebe9b0",
+            "9b2e4c71d0a85f13",
+            "6f0d3a2b9c7e5148",
+            "2c8e7f1a4b6d9035",
+            "8a3d5f1c7e9b2064",
+            "0e6b4d2a9c7f3185",
+            "b69b0a63e9962dbd"
+        ],
+        "x": 38,
+        "y": 764,
+        "w": 966,
+        "h": 162
+    },
+    {
+        "id": "b6616581e6eaf320",
+        "type": "inject",
+        "z": "d98386336564bf34",
+        "g": "4bb9228dc0546c5f",
+        "name": "DESS (Automatisch)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 178,
+        "y": 115,
+        "wires": [
+            [
+                "e4ad36101875cab7"
+            ]
+        ]
+    },
+    {
+        "id": "dde38ab946b470eb",
+        "type": "inject",
+        "z": "d98386336564bf34",
+        "g": "4bb9228dc0546c5f",
+        "name": "RESS (Auto Blokken)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "false",
+        "payloadType": "bool",
+        "x": 188,
+        "y": 155,
+        "wires": [
+            [
+                "e4ad36101875cab7"
+            ]
+        ]
+    },
+    {
+        "id": "acb168d659c34e78",
+        "type": "link in",
+        "z": "d98386336564bf34",
+        "g": "4bb9228dc0546c5f",
+        "name": "Van Flow 4.0 (Dynamic ESS Schakelaar)",
+        "links": [
+            "22b758db338c3d45",
+            "b69a000000000023"
+        ],
+        "x": 354,
+        "y": 195,
+        "wires": [
+            [
+                "e4ad36101875cab7"
+            ]
+        ]
+    },
+    {
+        "id": "e4ad36101875cab7",
+        "type": "function",
+        "z": "d98386336564bf34",
+        "g": "4bb9228dc0546c5f",
+        "name": "Schakel DESS Auto / RESS (Blokken)",
+        "func": "const RESS = global.get(\"ress_hoofdschakelaar\");\nif (RESS && RESS.aan === false) { node.status({ fill: \"red\", shape: \"ring\", text: \"RESS staat uit (hoofdschakelaar)\" }); return null; }\nconst nieuwAuto = Boolean(msg.payload);\nglobal.set(\"ess_ingeschakeld\", nieuwAuto);\n// 10 s lang teruggelezen DESS Mode negeren, zodat een oude waarde de keuze niet terugdraait\nflow.set(\"negeer_sync_tot\", Date.now() + 10000);\n\nlet resetSignaal = null;\nif (!msg.behoudOverride) {\n    global.set(\"handmatige_override\", null);\n    resetSignaal = { topic: \"force_sync\", payload: \"reset_override\" };\n}\n\nconst dessMode = nieuwAuto ? 1 : 0;\nconst tekst = nieuwAuto ? \"ESS ingeschakeld (VRM Dynamic ESS Auto)\" : \"ESS uitgeschakeld (Eigen kwartierblokken actief)\";\n\n// DESS Minimum SoC uit de instellingen (standaard 10%)\nlet dessMinSocMsg = null;\nif (nieuwAuto) {\n    const v = global.get(\"victron_blok_instellingen\") || {};\n    let dessMinSoc = Number(v.dessMinSocPct);\n    if (v.dessMinSocPct === undefined || v.dessMinSocPct === null || v.dessMinSocPct === \"\" || !Number.isFinite(dessMinSoc)) {\n        dessMinSoc = 10;\n    }\n    dessMinSoc = Math.min(100, Math.max(5, Math.round(dessMinSoc)));\n    dessMinSocMsg = { payload: dessMinSoc };\n}\n\n// Fail-safe: bij overschakelen naar DESS het grid setpoint terug naar neutraal,\n// zodat een laatste RESS-waarde (bijv. -13500 W ontladen) niet blijft staan.\nlet neutraalMsg = null;\nif (nieuwAuto) {\n    const w = Number((global.get(\"victron_blok_instellingen\") || {}).neutraalDessSetpointW);\n    neutraalMsg = { payload: (Number.isFinite(w) && Math.abs(w) <= 2000) ? Math.round(w) : -50 };\n}\n\nnode.status({\n    fill: nieuwAuto ? \"green\" : \"yellow\",\n    shape: \"dot\",\n    text: tekst\n});\n\nreturn [\n    { payload: dessMode },\n    { payload: nieuwAuto },\n    nieuwAuto ? null : { payload: \"ess_uit\" },\n    nieuwAuto ? null : { payload: \"ess_uit\" },\n    resetSignaal,\n    dessMinSocMsg,\n    neutraalMsg\n];",
+        "outputs": 7,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "if (global.get(\"ess_ingeschakeld\") === undefined) {\n    global.set(\"ess_ingeschakeld\", true);\n}\nconst actief = Boolean(global.get(\"ess_ingeschakeld\"));\nnode.status({\n    fill: actief ? \"green\" : \"yellow\",\n    shape: \"dot\",\n    text: actief ? \"ESS ingeschakeld (VRM Dynamic ESS Auto)\" : \"ESS uitgeschakeld (Eigen kwartierblokken actief)\"\n});",
+        "finalize": "",
+        "libs": [],
+        "x": 678,
+        "y": 155,
+        "wires": [
+            [
+                "b69b7d2a4b358785"
+            ],
+            [
+                "c2cd0005d9ce7a66"
+            ],
+            [
+                "15c5fca603431f83"
+            ],
+            [
+                "a79b658d621c45fe"
+            ],
+            [
+                "65125f74ed49fdae"
+            ],
+            [
+                "b69bad33494ebd5a"
+            ],
+            [
+                "b69b9e2efde38710"
+            ]
+        ],
+        "info": ""
+    },
+    {
+        "id": "cdc2ab98f7df4ba8",
+        "type": "victron-output-custom",
+        "z": "d98386336564bf34",
+        "g": "4bb9228dc0546c5f",
+        "outputs": 0,
+        "service": "com.victronenergy.settings",
+        "path": "/Settings/DynamicEss/Mode",
+        "serviceObj": {
+            "service": "com.victronenergy.settings",
+            "name": "com.victronenergy.settings"
+        },
+        "pathObj": {
+            "path": "/Settings/DynamicEss/Mode",
+            "name": "/Settings/DynamicEss/Mode",
+            "type": "number",
+            "value": 1
+        },
+        "name": "Dynamic ESS Mode (1=Auto, 0=Off)",
+        "onlyChanges": false,
+        "roundValues": "no",
+        "rateLimit": 0,
+        "conditionalMode": false,
+        "condition1Operator": ">",
+        "condition1HysteresisEnabled": false,
+        "condition1HysteresisThreshold": "",
+        "condition2Enabled": false,
+        "condition2Service": "",
+        "condition2Path": "",
+        "condition2Operator": ">",
+        "logicOperator": "AND",
+        "outputTrue": "true",
+        "outputFalse": "false",
+        "outputOnChange": false,
+        "debounce": 500,
+        "x": 1098,
+        "y": 95,
+        "wires": []
+    },
+    {
+        "id": "15c5fca603431f83",
+        "type": "link out",
+        "z": "d98386336564bf34",
+        "g": "4bb9228dc0546c5f",
+        "name": "Naar Flow 2.0 (Prijzen Ophalen)",
+        "mode": "link",
+        "links": [
+            "3588e67d37c4d2fe"
+        ],
+        "x": 964,
+        "y": 195,
+        "wires": []
+    },
+    {
+        "id": "a79b658d621c45fe",
+        "type": "link out",
+        "z": "d98386336564bf34",
+        "g": "4bb9228dc0546c5f",
+        "name": "Naar Flow 2.0 (Direct bij ESS Uit)",
+        "mode": "link",
+        "links": [
+            "7b70822e9c9ba4a0"
+        ],
+        "x": 964,
+        "y": 235,
+        "wires": []
+    },
+    {
+        "id": "8204ab3ac5743ebb",
+        "type": "inject",
+        "z": "d98386336564bf34",
+        "g": "4bb9228dc0546c5f",
+        "name": "Handmatig: Laadblok (60 min)",
+        "props": [
+            {
+                "p": "payload",
+                "v": "laden",
+                "vt": "str"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "man_laden",
+        "payload": "laden",
+        "payloadType": "str",
+        "x": 208,
+        "y": 275,
+        "wires": [
+            [
+                "65125f74ed49fdae"
+            ]
+        ]
+    },
+    {
+        "id": "77cd3d3550778956",
+        "type": "inject",
+        "z": "d98386336564bf34",
+        "g": "4bb9228dc0546c5f",
+        "name": "Handmatig: Ontlaadblok (60 min)",
+        "props": [
+            {
+                "p": "payload",
+                "v": "ontladen",
+                "vt": "str"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "man_ontladen",
+        "payload": "ontladen",
+        "payloadType": "str",
+        "x": 218,
+        "y": 315,
+        "wires": [
+            [
+                "65125f74ed49fdae"
+            ]
+        ]
+    },
+    {
+        "id": "6879925b74d2a251",
+        "type": "inject",
+        "z": "d98386336564bf34",
+        "g": "4bb9228dc0546c5f",
+        "name": "Handmatig: Wachtblok (60 min)",
+        "props": [
+            {
+                "p": "payload",
+                "v": "wacht",
+                "vt": "str"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "man_wacht",
+        "payload": "wacht",
+        "payloadType": "str",
+        "x": 218,
+        "y": 355,
+        "wires": [
+            [
+                "65125f74ed49fdae"
+            ]
+        ]
+    },
+    {
+        "id": "5884595a727b365e",
+        "type": "link in",
+        "z": "d98386336564bf34",
+        "g": "4bb9228dc0546c5f",
+        "name": "Van Flow 4.0 (Handmatige Override)",
+        "links": [
+            "057d3c47a4a56866"
+        ],
+        "x": 354,
+        "y": 235,
+        "wires": [
+            [
+                "65125f74ed49fdae"
+            ]
+        ]
+    },
+    {
+        "id": "65125f74ed49fdae",
+        "type": "function",
+        "z": "d98386336564bf34",
+        "g": "4bb9228dc0546c5f",
+        "name": "Beheer Handmatige Override (centraal)",
+        "func": "const RESS = global.get(\"ress_hoofdschakelaar\");\nif (RESS && RESS.aan === false) { node.status({ fill: \"red\", shape: \"ring\", text: \"RESS staat uit (hoofdschakelaar)\" }); return null; }\n// Centrale eigenaar van global \"handmatige_override\".\n// Opdrachten: { actie: \"start\", modus: \"laden|ontladen|wacht\" }, { actie: \"stop\" },\n// { actie: \"plus_15\" }, { actie: \"min_15\" }, topic \"tick\" (elke 15 s) en\n// topic \"force_sync\" / payload \"reset_override\" (DESS handmatig omgeschakeld).\n// Uitgang 1: naar \"Schakel DESS Auto / RESS\" (DESS uit bij start, terug bij einde)\n// Uitgang 2: naar Flow 2.0 (direct nieuw setpoint berekenen)\n// Handmatig laden eindigt ook zodra de maximum SoC bij laden bereikt is (bij de tick).\nconst GELDIG = [\"laden\", \"ontladen\", \"wacht\"];\nconst NAAM = { laden: \"LADEN\", ontladen: \"ONTLADEN\", wacht: \"WACHTSTAND\" };\n// Grenzen uit Instellingen > 4. Accu & Veiligheid\nconst INST = global.get(\"victron_blok_instellingen\") || {};\nconst nGetal = (x, fb) => (x !== \"\" && x !== null && x !== undefined && Number.isFinite(Number(x))) ? Number(x) : fb;\nconst MIN_DUUR = nGetal(INST.handmatigMinDuurMin, 15), MAX_DUUR = nGetal(INST.handmatigMaxDuurMin, 240), STAP_MIN = nGetal(INST.handmatigStapMin, 15);\nconst nu = Date.now();\nconst fmt = (ts) => new Date(ts).toLocaleTimeString(\"nl-NL\", { timeZone: (global.get(\"ess_tijdzone\") || \"Europe/Amsterdam\"), hour: \"2-digit\", minute: \"2-digit\", hour12: false });\n\n// Actie bepalen (ook oude berichten van de inject-knoppen: payload \"laden\" enz.)\nlet actie = null, modus = null;\nif (msg.topic === \"tick\") actie = \"tick\";\nelse if (msg.topic === \"force_sync\" || msg.payload === \"reset_override\") actie = \"reset\";\nelse if (msg.actie) { actie = String(msg.actie).toLowerCase().trim(); modus = msg.modus; }\nelse if (typeof msg.payload === \"string\") {\n    const p = msg.payload.toLowerCase().trim();\n    if (GELDIG.includes(p)) { actie = \"start\"; modus = p; } else { actie = p; }\n}\n\nconst ov = global.get(\"handmatige_override\");\nconst actief = Boolean(ov && ov.actief);\nconst DESS_UIT = { payload: false, behoudOverride: true };\nconst DESS_AAN = { payload: true, behoudOverride: true };\nconst NAAR_FLOW2 = { payload: \"override_update\", topic: \"override\" };\n\nconst toonActief = (o) => node.status({ fill: \"blue\", shape: \"dot\", text: `Handmatig ${NAAM[o.modus] || o.modus} tot ${o.eindTijd}${o.essVoorOverride ? \" (daarna DESS aan)\" : \"\"}` });\nconst toonUit = (tekst) => node.status({ fill: \"grey\", shape: \"ring\", text: tekst });\n\nconst beeindig = (reden, herstelDess) => {\n    global.set(\"handmatige_override\", null);\n    const terug = herstelDess && ov && ov.essVoorOverride === true;\n    toonUit(`Handmatig ${reden} om ${fmt(nu)}${terug ? \", DESS weer aan\" : \"\"}`);\n    return [terug ? DESS_AAN : null, NAAR_FLOW2];\n};\n\nswitch (actie) {\n    case \"tick\": {\n        if (!actief) return null;\n        if (nu >= Number(ov.eindTimestamp)) return beeindig(\"verlopen\", true);\n        // Handmatig laden stopt definitief bij de maximum SoC (Instellingen > 4): de override vervalt,\n        // de planning (of DESS, als die vooraf aan stond) neemt het weer over. Geen herstart na 2% daling.\n        if (ov.modus === \"laden\") {\n            const maxSoc = Math.min(100, Math.max(20, Number(INST.laadDoelSocPct) || 100));\n            const soc = global.get(\"battery_soc\");\n            if (maxSoc < 100 && soc !== null && soc !== undefined && soc !== \"\" && Number.isFinite(Number(soc)) && Number(soc) >= maxSoc) {\n                return beeindig(`laden gestopt: max ${maxSoc}% bereikt`, true);\n            }\n        }\n        toonActief(ov);\n        return null;\n    }\n    case \"stop\": {\n        if (!actief) { toonUit(\"Geen actieve handmatige stand\"); return [null, NAAR_FLOW2]; }\n        return beeindig(\"gestopt\", true);\n    }\n    case \"reset\": {\n        // DESS is bewust omgeschakeld: override vervalt, DESS-stand niet terugzetten\n        if (actief) global.set(\"handmatige_override\", null);\n        toonUit(\"Handmatig uit (DESS/RESS omgeschakeld)\");\n        return null;\n    }\n    case \"plus_15\":\n    case \"min_15\": {\n        if (!actief || nu >= Number(ov.eindTimestamp)) {\n            node.warn(`${actie} genegeerd: geen actieve handmatige stand`);\n            return null;\n        }\n        const delta = (actie === \"plus_15\" ? 1 : -1) * STAP_MIN * 60000;  // knoppen heten +/-15, stap is instelbaar\n        const nieuwEind = Math.min(Number(ov.eindTimestamp) + delta, nu + MAX_DUUR * 60000);\n        if (nieuwEind <= nu) return beeindig(\"verkort tot 0 min\", true);\n        const bijgewerkt = Object.assign({}, ov, {\n            eindTimestamp: nieuwEind,\n            eindTijd: fmt(nieuwEind),\n            duurMin: Math.max(1, Math.round((nieuwEind - nu) / 60000))\n        });\n        global.set(\"handmatige_override\", bijgewerkt);\n        toonActief(bijgewerkt);\n        return [null, NAAR_FLOW2];\n    }\n    case \"start\": {\n        modus = String(modus || \"\").toLowerCase().trim();\n        if (!GELDIG.includes(modus)) {\n            node.warn(`Ongeldige modus genegeerd: ${JSON.stringify(msg.modus ?? msg.payload)}`);\n            return null;\n        }\n        // Duur van een handmatige stand: \"Handmatige stand: duur\" (standaard 60 minuten, binnen de grenzen uit Instellingen > 4)\n        const duurMin = Math.min(MAX_DUUR, Math.max(MIN_DUUR, Math.round(nGetal(INST.handmatigOverrideDuurMin, 60))));\n        const eindTimestamp = nu + duurMin * 60000;\n\n        // DESS-stand van vóór de eerste override bewaren, ook bij wisselen tussen modi\n        const dessNu = global.get(\"ess_ingeschakeld\") === true;\n        const essVoorOverride = (actief && typeof ov.essVoorOverride === \"boolean\") ? ov.essVoorOverride : dessNu;\n\n        const nieuw = {\n            actief: true,\n            modus,\n            duurMin,\n            startTimestamp: nu,\n            eindTimestamp,\n            eindTijd: fmt(eindTimestamp),\n            essVoorOverride,\n            bron: msg.bron || \"flow 1.0\"\n        };\n        global.set(\"handmatige_override\", nieuw);\n        toonActief(nieuw);\n        return [dessNu ? DESS_UIT : null, NAAR_FLOW2];\n    }\n    default:\n        node.warn(`Onbekende opdracht genegeerd: actie=${JSON.stringify(actie)} payload=${JSON.stringify(msg.payload)}`);\n        return null;\n}\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "// Bij herstart de override niet wissen: als de context persistent is, maakt de tick hem netjes af\n// (inclusief DESS terugzetten). Bij geheugencontext is hij na een herstart al leeg.\nconst ov = global.get(\"handmatige_override\");\nnode.status(ov && ov.actief\n    ? { fill: \"blue\", shape: \"ring\", text: `Handmatig ${ov.modus} hersteld (tot ${ov.eindTijd})` }\n    : { fill: \"grey\", shape: \"ring\", text: \"Handmatig uit\" });\n",
+        "finalize": "",
+        "libs": [],
+        "x": 578,
+        "y": 315,
+        "wires": [
+            [
+                "e4ad36101875cab7"
+            ],
+            [
+                "37c3e00b6cb99769"
+            ]
+        ],
+        "info": ""
+    },
+    {
+        "id": "37c3e00b6cb99769",
+        "type": "link out",
+        "z": "d98386336564bf34",
+        "g": "4bb9228dc0546c5f",
+        "name": "Naar Flow 2.0 (Direct Uitsturen)",
+        "mode": "link",
+        "links": [
+            "7b70822e9c9ba4a0"
+        ],
+        "x": 964,
+        "y": 375,
+        "wires": []
+    },
+    {
+        "id": "16896970bd70db31",
+        "type": "victron-output-custom",
+        "z": "d98386336564bf34",
+        "g": "4bb9228dc0546c5f",
+        "outputs": 0,
+        "service": "com.victronenergy.settings",
+        "path": "/Settings/CGwacs/BatteryLife/MinimumSocLimit",
+        "serviceObj": {
+            "service": "com.victronenergy.settings",
+            "name": "com.victronenergy.settings"
+        },
+        "pathObj": {
+            "path": "/Settings/CGwacs/BatteryLife/MinimumSocLimit",
+            "name": "/Settings/CGwacs/BatteryLife/MinimumSocLimit",
+            "type": "number"
+        },
+        "name": "ESS Minimum SoC (DESS)",
+        "onlyChanges": false,
+        "roundValues": "no",
+        "rateLimit": 0,
+        "conditionalMode": false,
+        "condition1Operator": ">",
+        "condition1HysteresisEnabled": false,
+        "condition2Enabled": false,
+        "condition2Service": "",
+        "condition2Path": "",
+        "condition2Operator": ">",
+        "logicOperator": "AND",
+        "outputTrue": "true",
+        "outputFalse": "false",
+        "outputOnChange": false,
+        "debounce": 2000,
+        "x": 1068,
+        "y": 315,
+        "wires": []
+    },
+    {
+        "id": "58584815a66ee1af",
+        "type": "link in",
+        "z": "d98386336564bf34",
+        "g": "49fec8cf322710cd",
+        "name": "Van Flow 4.0 (Formules, Zonnebonus & Locatie)",
+        "links": [
+            "356aa9b598e77963",
+            "3f7d2a9c6e1b5084",
+            "b70a000000000034",
+            "b74b000000000020",
+            "b75a000000000013",
+            "b75a000000000028"
+        ],
+        "x": 350,
+        "y": 530,
+        "wires": [
+            [
+                "c2cd0005d9ce7a66"
+            ]
+        ]
+    },
+    {
+        "id": "dac0dd151ebdaaa5",
+        "type": "inject",
+        "z": "d98386336564bf34",
+        "g": "49fec8cf322710cd",
+        "name": "Elke nacht 00:00",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "00 00 * * *",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "cron_0005",
+        "payload": "",
+        "payloadType": "date",
+        "x": 176,
+        "y": 590,
+        "wires": [
+            [
+                "c2cd0005d9ce7a66"
+            ]
+        ]
+    },
+    {
+        "id": "c0164780c232c3f9",
+        "type": "inject",
+        "z": "d98386336564bf34",
+        "g": "49fec8cf322710cd",
+        "name": "Bereken zonnetijden & formules nu",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "handmatig",
+        "payload": "",
+        "payloadType": "date",
+        "x": 226,
+        "y": 650,
+        "wires": [
+            [
+                "c2cd0005d9ce7a66"
+            ]
+        ]
+    },
+    {
+        "id": "c2cd0005d9ce7a66",
+        "type": "function",
+        "z": "d98386336564bf34",
+        "g": "49fec8cf322710cd",
+        "name": "Bereken Zonsopkomst, Zonsondergang & Formules",
+        "func": "// ---- tarief: begin (build 75, uit tools/tarieven/tarief.js, geplaatst met tools/tarieven/bouw.py) ----\n// Welke formules gelden op een dag (\"JJJJ-MM-DD\"). De gebruiker vult zelf een tweede setje in met een ingangsdatum (volgend...); vorige... is wat ervoor gold.\n// RESS wijzigt de ingevulde formules nooit: leeg of onvolledig = de gewone formules blijven gelden.\nconst TARIEF_VAN = (T, dag) => {\n    const set = (i, v, z) => Object.assign({}, T, { formulaInkoop: i, formulaVerkoop: v, formulaVerkoopZonnebonus: z });\n    if (T.volgendVanaf && T.volgendInkoop && T.volgendVerkoop && T.volgendVerkoopZon && dag >= T.volgendVanaf) return set(T.volgendInkoop, T.volgendVerkoop, T.volgendVerkoopZon);\n    if (T.vorigeTot && T.vorigeInkoop && T.vorigeVerkoop && T.vorigeVerkoopZon && dag < T.vorigeTot) return set(T.vorigeInkoop, T.vorigeVerkoop, T.vorigeVerkoopZon);\n    return T;\n};\n// Zonnebonus (build 78). De extra procenten gelden alleen over een positief bedrag: heeft de formule de vorm (...)*1.10 en is het deel tussen haakjes negatief, dan telt alleen dat deel.\nconst ZONWAARDE = (formule, reken, p) => {\n    const v = reken(formule, p); if (!(v < 0)) return v;\n    const m = /^\\((.*)\\)\\*(\\d*[.,]?\\d+)$/.exec(String(formule).replace(/\\s+/g, \"\")); if (!m || !(Number(m[2].replace(\",\", \".\")) > 1)) return v;\n    let d = 0; for (const c of m[1]) { if (c === \"(\") d++; if (c === \")\" && --d < 0) return v; }\n    return d === 0 ? reken(m[1], p) : v;\n};\n// Is het maximum aan zonnebonus van dat kalenderjaar op dit kwartier al bereikt? global zonnebonus_teller komt uit tools/tarieven/bonus.js; geen maximum ingevuld = nooit.\nconst BONUS_VOL = (ts, jaar) => { const z = global.get(\"zonnebonus_teller\"), j = z && Number((global.get(\"tarief_instellingen\") || {}).zonnebonusMaxKwh) > 0 && (z.jaren || {})[jaar]; return !!(j && j.vol && ts >= j.vol); };\n// ---- tarief: einde ----\nconst RESS = global.get(\"ress_hoofdschakelaar\");\nif (RESS && RESS.aan === false) { node.status({ fill: \"red\", shape: \"ring\", text: \"RESS staat uit (hoofdschakelaar)\" }); return null; }\nif (!global.get(\"ress_installatie\")) { node.status({ fill: \"yellow\", shape: \"ring\", text: \"Wacht op het instellingenbestand\" }); global.set(\"start_gemist\", Object.assign({}, global.get(\"start_gemist\") || {}, { zon: true })); return null; }   // build 75: eerst lezen wat de gebruiker invulde\nconst parseEnvNum = (name, fallback) => {\n    const raw = env.get(name);\n    return (raw !== undefined && raw !== \"\" && !isNaN(parseFloat(raw))) ? parseFloat(raw) : fallback;\n};\n\n// Tijdzone: automatisch bepaald uit de locatie (Instellingen > 3), anders de omgevingsvariabele\nconst locDb = global.get(\"locatie_instellingen\") || {};\nconst geldigeTz = (tz) => { try { new Date().toLocaleString(\"en\", { timeZone: tz }); return true; } catch (e) { return false; } };\nconst timeZone = (locDb.timeZone && geldigeTz(locDb.timeZone)) ? locDb.timeZone : String(env.get(\"TIMEZONE\") || \"Europe/Amsterdam\").trim();\nglobal.set(\"ess_tijdzone\", timeZone);\n// Locatie uit het dashboard (adres -> GPS) gaat voor; omgevingsvariabelen zijn de standaard.\nconst geldigeCoord = (v, max) => Number.isFinite(Number(v)) && v !== \"\" && v !== null && Math.abs(Number(v)) <= max;\nconst lat = geldigeCoord(locDb.lat, 90) ? Number(locDb.lat) : parseEnvNum(\"LATITUDE\", 53.2192);\nconst lng = geldigeCoord(locDb.lng, 180) ? Number(locDb.lng) : parseEnvNum(\"LONGITUDE\", 6.5680);\n\n// Environment variables zijn alleen de standaardwaarden; in het dashboard opgeslagen waarden gaan voor.\nconst oudT = global.get(\"tarief_instellingen\") || {};\n\nconst rawBonus = env.get(\"ZONNEBONUS_ACTIEF\");\nconst envZonnebonus = (rawBonus === undefined) ? true : (rawBonus === true || String(rawBonus).toLowerCase() === \"true\");\nconst zonnebonusActief = (oudT.zonnebonusActief !== undefined) ? Boolean(oudT.zonnebonusActief) : envZonnebonus;\n\nconst opgeslagenEss = global.get(\"ess_ingeschakeld\");\nconst essIngeschakeld = opgeslagenEss !== undefined ? Boolean(opgeslagenEss) : true;\n\nconst T72 = global.get(\"tarief_tot_72\") === true;   // bestaand instellingenbestand zonder formules: de standaard van build 72 en ouder blijft\nconst formulaInkoop = String(oudT.formulaInkoop || (T72 && \"p*1.21+0.02+0.11085\") || env.get(\"FORMULE_INKOOP\") || \"p*1.21+0.02+0.1065\").trim();\nconst formulaVerkoop = String(oudT.formulaVerkoop || (T72 && \"p*1.21+0.02+0.11085\") || env.get(\"FORMULE_VERKOOP\") || \"p\").trim();\nconst formulaVerkoopZonnebonus = String(oudT.formulaVerkoopZonnebonus || (T72 && \"(p*1.21+0.02)*1.10+0.11085\") || env.get(\"FORMULE_VERKOOP_ZONNEBONUS\") || \"(p+0.02)*1.10\").trim();\n\n// Bestaande velden (zoals BTW, energiebelasting en zonnebonusfactor uit het dashboard) blijven behouden.\nglobal.set(\"tarief_instellingen\", Object.assign({}, oudT, {\n    timeZone,\n    essIngeschakeld,\n    zonnebonusActief,\n    formulaInkoop,\n    formulaVerkoop,\n    formulaVerkoopZonnebonus,\n    lat,\n    lng\n}));\n\nconst now = new Date();\n// Welke formules vandaag gelden (build 75): de gewone, of die met een ingangsdatum\nconst nuT = TARIEF_VAN(global.get(\"tarief_instellingen\"), now.toLocaleDateString(\"sv-SE\", { timeZone }));\nconst rad = Math.PI / 180;\nconst J1970 = 2440588;\nconst J2000 = 2451545;\nconst dayMs = 86400000;\n\nconst toJulian = (d) => d.valueOf() / dayMs - 0.5 + J1970;\nconst fromJulian = (j) => new Date((j + 0.5 - J1970) * dayMs);\n\nconst lw = -lng * rad;\nconst phi = lat * rad;\nconst d = toJulian(now) - J2000;\n\nconst M = (357.5291 + 0.98560028 * d) * rad;\nconst C = (1.9148 * Math.sin(M) + 0.02 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M)) * rad;\nconst L = M + C + (102.9372 * rad) + Math.PI;\nconst dec = Math.asin(Math.sin(L) * Math.sin(23.4397 * rad));\n\nconst n = Math.round(d - 0.0009 - lw / (2 * Math.PI));\nconst Jtransit = J2000 + 0.0009 + lw / (2 * Math.PI) + n + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * L);\n\nconst h0 = -0.833 * rad;\nconst w0 = Math.acos((Math.sin(h0) - Math.sin(phi) * Math.sin(dec)) / (Math.cos(phi) * Math.cos(dec)));\n\nconst Jset = J2000 + 0.0009 + (w0 + lw) / (2 * Math.PI) + n + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * L);\nconst Jrise = Jtransit - (Jset - Jtransit);\n\nconst sunriseRaw = fromJulian(Jrise);\nconst sunsetRaw = fromJulian(Jset);\n\n// Afronden op kwartieren via de tijdstempel (alle tijdzones liggen op een veelvoud van 15 min van UTC):\n// zonsopkomst naar boven (eerste volle kwartier met zon), zonsondergang naar beneden.\nconst KWARTIER_MS = 15 * 60 * 1000;\nconst floorToQuarter = (date) => new Date(Math.floor(date.getTime() / KWARTIER_MS) * KWARTIER_MS);\nconst ceilToQuarter = (date) => new Date(Math.ceil(date.getTime() / KWARTIER_MS) * KWARTIER_MS);\n\nconst fmtTime = (dateObj) => dateObj.toLocaleTimeString('nl-NL', {\n    timeZone,\n    hour: '2-digit',\n    minute: '2-digit',\n    hour12: false\n});\n\nconst sunriseStr = fmtTime(ceilToQuarter(sunriseRaw));\nconst sunsetStr = fmtTime(floorToQuarter(sunsetRaw));\nconst nuTijdStr = fmtTime(now);\nconst isDaglichtNu = nuTijdStr >= sunriseStr && nuTijdStr < sunsetStr;\nconst bonusVol = BONUS_VOL(now.getTime(), now.toLocaleDateString(\"sv-SE\", { timeZone }).slice(0, 4));   // maximum van dit jaar bereikt (build 78)\nconst zonbonusNuActief = zonnebonusActief && !bonusVol && isDaglichtNu;\n\nconst schedule = zonnebonusActief && !bonusVol\n    ? [\n        { to: sunriseStr, from: \"00:00\", formula: nuT.formulaVerkoop },\n        { to: sunsetStr, from: sunriseStr, formula: nuT.formulaVerkoopZonnebonus },\n        { to: \"00:00\", from: sunsetStr, formula: nuT.formulaVerkoop }\n    ]\n    : [\n        { to: \"00:00\", from: \"00:00\", formula: nuT.formulaVerkoop }\n    ];\n\nconst payload = {\n    datum: now.toLocaleDateString('en-GB', { timeZone }).replaceAll('/', '-'),\n    timeZone,\n    sunrise: sunriseStr,\n    sunset: sunsetStr,\n    essIngeschakeld,\n    zonnebonusActief,\n    zonbonusNuActief,\n    bonusVol,\n    formulaInkoop: nuT.formulaInkoop,\n    formulaVerkoop: nuT.formulaVerkoop,\n    formulaVerkoopZonnebonus: nuT.formulaVerkoopZonnebonus,\n    actieveInkoopFormule: nuT.formulaInkoop,\n    actieveVerkoopFormule: zonbonusNuActief ? nuT.formulaVerkoopZonnebonus : nuT.formulaVerkoop,\n    schedule\n};\n\nglobal.set(\"sell_price_schedule\", payload);\n\nconst bonusTekst = zonnebonusActief ? \"Zonbonus AAN\" : \"Zonbonus UIT\";\nconst essTekst = essIngeschakeld ? \"ESS Auto\" : \"ESS Uit\";\nnode.status({ fill: essIngeschakeld ? \"green\" : \"yellow\", shape: \"dot\", text: `${essTekst} | Zon: ${sunriseStr}-${sunsetStr} (${bonusTekst})` });\n\nmsg.payload = payload;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "// Leeg (build 75): hier stonden standaardwaarden klaar en die konden over de ingevulde instellingen heen gaan. Ontbrekende velden vult de functie zelf aan, na het lezen van het bestand.\n",
+        "finalize": "",
+        "libs": [],
+        "x": 616,
+        "y": 590,
+        "wires": [
+            [
+                "4602c53cd78b1b55"
+            ]
+        ]
+    },
+    {
+        "id": "4602c53cd78b1b55",
+        "type": "function",
+        "z": "d98386336564bf34",
+        "g": "88ad2f0525f320b9",
+        "name": "Stuur DESS Verkoopprijs Schema naar VRM",
+        "func": "const opgeslagenEss = global.get(\"ess_ingeschakeld\");\nconst essIngeschakeld = opgeslagenEss !== undefined ? Boolean(opgeslagenEss) : true;\nconst data = msg.payload || {};\n\nif (!Array.isArray(data.schedule) || data.schedule.length === 0) {\n    node.status({ fill: \"yellow\", shape: \"ring\", text: \"Geen geldig zonneschema ontvangen\" });\n    return [\n        null,\n        {\n            payload: {\n                verzondenNaarVrm: false,\n                reden: \"Geen geldig zonneschema ontvangen\",\n                ontvangenSchema: data\n            }\n        }\n    ];\n}\n\nconst essLabel = essIngeschakeld ? \"ESS auto\" : \"ESS uit (voorbereid)\";\nnode.status({\n    fill: essIngeschakeld ? \"green\" : \"blue\",\n    shape: \"dot\",\n    text: `VRM bijgewerkt (${essLabel}) | Zon: ${data.sunrise}-${data.sunset}`\n});\n\nconst alleDagen = Array.from({ length: 7 }, (_, i) => i);\nconst completeSchedule = [\n    {\n        days: alleDagen,\n        schedule: data.schedule\n    }\n];\n\nconst jsonString = JSON.stringify(completeSchedule);\n\nreturn [\n    {\n        payload: {\n            sellPriceFormulaSchedule: jsonString\n        }\n    },\n    {\n        payload: {\n            verzondenNaarVrm: true,\n            essIngeschakeld,\n            sellPriceFormulaSchedule: jsonString\n        }\n    }\n];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "const opgeslagenEss = global.get(\"ess_ingeschakeld\");\nconst essActief = opgeslagenEss !== undefined ? Boolean(opgeslagenEss) : true;\nnode.status({\n    fill: essActief ? \"green\" : \"blue\",\n    shape: \"dot\",\n    text: essActief ? \"Gereed (ESS auto)\" : \"Gereed (ESS uit - schema synct mee)\"\n});",
+        "finalize": "",
+        "libs": [],
+        "x": 234,
+        "y": 845,
+        "wires": [
+            [
+                "9b2e4c71d0a85f13"
+            ],
+            [
+                "e5bfb690adebe9b0"
+            ]
+        ]
+    },
+    {
+        "id": "8a3d5f1c7e9b2064",
+        "type": "catch",
+        "z": "d98386336564bf34",
+        "name": "Fout in VRM-request",
+        "scope": [
+            "6f0d3a2b9c7e5148"
+        ],
+        "uncaught": false,
+        "x": 624,
+        "y": 865,
+        "wires": [
+            [
+                "0e6b4d2a9c7f3185"
+            ]
+        ],
+        "g": "88ad2f0525f320b9"
+    },
+    {
+        "id": "0e6b4d2a9c7f3185",
+        "type": "function",
+        "z": "d98386336564bf34",
+        "name": "VRM-fout melden",
+        "func": "const meld = (niveau, tekst) => {   // centrale meldingenlijst (global ess_meldingen, nieuwste eerst, max 50)\n    const lijst = global.get(\"ess_meldingen\") || [];\n    if (lijst[0] && lijst[0].tekst === tekst && Date.now() - lijst[0].ts < 600000) return;   // geen herhaling binnen 10 min\n    lijst.unshift({ ts: Date.now(), bron: node.name || \"flow\", niveau, tekst });\n    global.set(\"ess_meldingen\", lijst.slice(0, 50));\n};\nconst fout = (msg.error && msg.error.message) ? msg.error.message : \"onbekende fout\";\nconst tijd = new Date().toLocaleTimeString(\"nl-NL\", { timeZone: (global.get(\"ess_tijdzone\") || \"Europe/Amsterdam\"), hour: \"2-digit\", minute: \"2-digit\" });\nnode.status({ fill: \"red\", shape: \"ring\", text: `VRM-fout ${tijd}: ${fout.slice(0, 60)}` });\nmeld(\"fout\", `VRM-verkoopschema niet bijgewerkt: ${fout}`);\nglobal.set(\"vrm_laatste_fout\", { ts: Date.now(), fout });\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 844,
+        "y": 865,
+        "wires": [
+            []
+        ],
+        "g": "88ad2f0525f320b9"
+    },
+    {
+        "id": "e5bfb690adebe9b0",
+        "type": "debug",
+        "z": "d98386336564bf34",
+        "g": "88ad2f0525f320b9",
+        "name": "DESS Schema Debug",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 584,
+        "y": 885,
+        "wires": []
+    },
+    {
+        "id": "031368fd9056b648",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@victronenergy/node-red-contrib-victron": "1.7.29"
+        }
+    },
+    {
+        "id": "a1f3d5e0c2b49e71",
+        "type": "group",
+        "z": "d98386336564bf34",
+        "name": "1.4 DESS Mode Teruglezen",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "203cbcc5d879482a",
+            "7dca7b191362b2f8"
+        ],
+        "x": 40,
+        "y": 960,
+        "w": 620,
+        "h": 82
+    },
+    {
+        "id": "203cbcc5d879482a",
+        "type": "victron-input-custom",
+        "z": "d98386336564bf34",
+        "g": "a1f3d5e0c2b49e71",
+        "outputs": 1,
+        "service": "com.victronenergy.settings",
+        "path": "/Settings/DynamicEss/Mode",
+        "serviceObj": {
+            "service": "com.victronenergy.settings",
+            "name": "com.victronenergy.settings"
+        },
+        "pathObj": {
+            "path": "/Settings/DynamicEss/Mode",
+            "name": "/Settings/DynamicEss/Mode"
+        },
+        "name": "Lees DESS Mode (VRM)",
+        "onlyChanges": false,
+        "roundValues": "no",
+        "rateLimit": 0,
+        "conditionalMode": false,
+        "condition1Operator": ">",
+        "condition1HysteresisEnabled": false,
+        "condition1HysteresisThreshold": "",
+        "condition2Enabled": false,
+        "condition2Service": "",
+        "condition2Path": "",
+        "condition2Operator": ">",
+        "logicOperator": "AND",
+        "outputTrue": "",
+        "outputFalse": "",
+        "outputOnChange": false,
+        "debounce": "",
+        "x": 200,
+        "y": 1000,
+        "wires": [
+            [
+                "7dca7b191362b2f8"
+            ]
+        ]
+    },
+    {
+        "id": "7dca7b191362b2f8",
+        "type": "function",
+        "z": "d98386336564bf34",
+        "g": "a1f3d5e0c2b49e71",
+        "name": "Verwerk DESS Mode uit VRM",
+        "func": "const RESS = global.get(\"ress_hoofdschakelaar\");\nif (RESS && RESS.aan === false) { node.status({ fill: \"red\", shape: \"ring\", text: \"RESS staat uit (hoofdschakelaar)\" }); return null; }\nconst p = msg.payload;\nlet raw = (p !== null && typeof p === \"object\") ? (p.value ?? p[\"/Settings/DynamicEss/Mode\"]) : p;\n\nif (raw === null || raw === undefined || (typeof raw === \"string\" && raw.trim() === \"\")) {\n    node.status({ fill: \"red\", shape: \"ring\", text: \"Geen Mode-waarde\" });\n    return null;\n}\nconst mode = Number(raw);\nif (isNaN(mode)) {\n    node.status({ fill: \"red\", shape: \"ring\", text: \"Onbekende Mode: \" + JSON.stringify(p) });\n    return null;\n}\n\n// Kort na een omschakeling in Flow 1.1: Mode-meldingen negeren, zodat een oude waarde de keuze niet terugdraait\nconst blokTot = flow.get(\"negeer_sync_tot\") || 0;\nif (Date.now() < blokTot) {\n    node.status({ fill: \"grey\", shape: \"ring\", text: `Mode ${mode} genegeerd na omschakeling` });\n    return null;\n}\n\n// Alleen Mode 1 telt als Aan (DESS Auto), al het andere als Uit\nconst nieuwAuto = (mode === 1);\nconst huidig = global.get(\"ess_ingeschakeld\");\n\nif (huidig !== undefined && Boolean(huidig) === nieuwAuto) {\n    node.status({ fill: \"grey\", shape: \"ring\", text: `Mode ${mode} -> ongewijzigd (${nieuwAuto ? 'Auto' : 'Uit'})` });\n    return null;\n}\n\n// Doorsturen naar \"Schakel DESS Auto / RESS\": die zet MinSoC en setpoint goed en stopt een handmatige stand.\n// Geen lus: Schakel schrijft dezelfde Mode en negeert 10 s lang de teruggelezen waarde.\nglobal.set(\"ess_ingeschakeld\", nieuwAuto);\nnode.status({ fill: nieuwAuto ? \"green\" : \"yellow\", shape: \"dot\", text: `VRM Mode ${mode} -> ${nieuwAuto ? 'Auto' : 'Uit'}` });\nreturn { payload: nieuwAuto, mode: mode };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 1000,
+        "wires": [
+            [
+                "e4ad36101875cab7"
+            ]
+        ]
+    },
+    {
+        "id": "7c1e0a9d3b5f4e21",
+        "type": "inject",
+        "z": "d98386336564bf34",
+        "g": "4bb9228dc0546c5f",
+        "name": "Controleer einde override (15 s)",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "15",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "3",
+        "topic": "tick",
+        "payload": "",
+        "payloadType": "date",
+        "x": 318,
+        "y": 375,
+        "wires": [
+            [
+                "65125f74ed49fdae"
+            ]
+        ]
+    },
+    {
+        "id": "3d9a6f2e8c1b4705",
+        "type": "victron-output-custom",
+        "z": "d98386336564bf34",
+        "g": "4bb9228dc0546c5f",
+        "outputs": 0,
+        "service": "com.victronenergy.settings",
+        "path": "/Settings/CGwacs/AcPowerSetPoint",
+        "serviceObj": {
+            "service": "com.victronenergy.settings",
+            "name": "com.victronenergy.settings"
+        },
+        "pathObj": {
+            "path": "/Settings/CGwacs/AcPowerSetPoint",
+            "name": "/Settings/CGwacs/AcPowerSetPoint",
+            "type": "number",
+            "value": 0
+        },
+        "name": "ESS Grid Setpoint neutraal (bij DESS)",
+        "onlyChanges": false,
+        "roundValues": "no",
+        "rateLimit": 0,
+        "conditionalMode": false,
+        "condition1Operator": ">",
+        "condition1HysteresisEnabled": false,
+        "condition1HysteresisThreshold": "",
+        "condition2Enabled": false,
+        "condition2Service": "",
+        "condition2Path": "",
+        "condition2Operator": ">",
+        "logicOperator": "AND",
+        "outputTrue": "true",
+        "outputFalse": "false",
+        "outputOnChange": false,
+        "debounce": 500,
+        "x": 1008,
+        "y": 355,
+        "wires": []
+    },
+    {
+        "id": "9b2e4c71d0a85f13",
+        "type": "function",
+        "z": "d98386336564bf34",
+        "g": "88ad2f0525f320b9",
+        "name": "Kies VRM-route (wacht op token en site-id)",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "func": "// Stuurt het verkoopschema met het site-id en token uit het dashboard (Instellingen > VRM)\n// via een eigen HTTP-request naar de VRM API (header \"X-Authorization: Token ...\").\n// Net na het opstarten kunnen de opgeslagen instellingen nog niet terug zijn: dan tot 60 s wachten.\nconst meld = (niveau, tekst) => {   // centrale meldingenlijst (global ess_meldingen, nieuwste eerst, max 50)\n    const lijst = global.get(\"ess_meldingen\") || [];\n    if (lijst[0] && lijst[0].tekst === tekst && Date.now() - lijst[0].ts < 600000) return;\n    lijst.unshift({ ts: Date.now(), bron: node.name || \"flow\", niveau, tekst });\n    global.set(\"ess_meldingen\", lijst.slice(0, 50));\n};\nconst WACHT_MS = 5000, MAX_POGINGEN = 12;\nconst serie = Date.now();\ncontext.set(\"serie\", serie);   // een nieuwer schema vervangt een wachtend schema\n\nconst probeer = (poging) => {\n    if (context.get(\"serie\") !== serie) return;\n    const vrm = global.get(\"vrm_instellingen\") || {};\n    if (vrm.token && vrm.siteId) {\n        node.status({ fill: \"blue\", shape: \"dot\", text: `Via dashboard-token (site ${vrm.siteId})` });\n        node.send({\n            url: `https://vrmapi.victronenergy.com/v2/installations/${vrm.siteId}/dynamic-ess-settings`,\n            method: \"PATCH\",\n            headers: { \"X-Authorization\": `Token ${vrm.token}`, \"Content-Type\": \"application/json\" },\n            payload: msg.payload\n        });\n        return;\n    }\n    if (poging < MAX_POGINGEN) {\n        node.status({ fill: \"yellow\", shape: \"ring\", text: `Wacht op VRM-token en site-id (${poging + 1}/${MAX_POGINGEN})` });\n        setTimeout(() => probeer(poging + 1), WACHT_MS);\n        return;\n    }\n    node.status({ fill: \"red\", shape: \"ring\", text: \"Geen VRM-token of site-id: vul ze in bij Instellingen > VRM\" });\n    meld(\"waarschuwing\", \"Verkoopschema niet naar VRM gestuurd: VRM-token of site-id ontbreekt (Instellingen > VRM)\");\n};\nprobeer(0);\nreturn null;",
+        "x": 294,
+        "y": 915,
+        "wires": [
+            [
+                "b69b0a63e9962dbd"
+            ]
+        ]
+    },
+    {
+        "id": "6f0d3a2b9c7e5148",
+        "type": "http request",
+        "z": "d98386336564bf34",
+        "g": "88ad2f0525f320b9",
+        "name": "VRM API: Dynamic ESS instellingen (PATCH)",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 574,
+        "y": 955,
+        "wires": [
+            [
+                "2c8e7f1a4b6d9035"
+            ]
+        ]
+    },
+    {
+        "id": "2c8e7f1a4b6d9035",
+        "type": "function",
+        "z": "d98386336564bf34",
+        "g": "88ad2f0525f320b9",
+        "name": "Controleer VRM-antwoord",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "func": "const meld = (niveau, tekst) => {   // centrale meldingenlijst (global ess_meldingen, nieuwste eerst, max 50)\n    const lijst = global.get(\"ess_meldingen\") || [];\n    if (lijst[0] && lijst[0].tekst === tekst && Date.now() - lijst[0].ts < 600000) return;   // geen herhaling binnen 10 min\n    lijst.unshift({ ts: Date.now(), bron: node.name || \"flow\", niveau, tekst });\n    global.set(\"ess_meldingen\", lijst.slice(0, 50));\n};\nconst code = Number(msg.statusCode);\nconst tijd = new Date().toLocaleTimeString(\"nl-NL\", { timeZone: (global.get(\"ess_tijdzone\") || \"Europe/Amsterdam\"), hour: \"2-digit\", minute: \"2-digit\" });\nif (code >= 200 && code < 300) {\n    node.status({ fill: \"green\", shape: \"dot\", text: `VRM bijgewerkt (${tijd})` });\n} else {\n    const reden = code === 401 || code === 403 ? \"token of site-id ongeldig\" : \"VRM-fout\";\n    node.status({ fill: \"red\", shape: \"ring\", text: `HTTP ${code || \"?\"}: ${reden} (${tijd})` });\n    node.warn(`VRM-update mislukt: HTTP ${code} ${JSON.stringify(msg.payload).slice(0, 200)}`);\n    meld(\"fout\", `VRM-verkoopschema niet bijgewerkt: HTTP ${code || \"?\"} (${reden})`);\n}\nreturn msg;",
+        "x": 834,
+        "y": 955,
+        "wires": [
+            [
+                "e5bfb690adebe9b0"
+            ]
+        ]
+    },
+    {
+        "id": "victron-client-id",
+        "type": "victron-client",
+        "showValues": true,
+        "contextStore": true,
+        "enablePolling": false,
+        "name": "",
+        "connectionType": "auto",
+        "host": "",
+        "port": "",
+        "user": "",
+        "hostKeyFingerprint": "",
+        "gxId": "",
+        "contextPrefix": ""
+    },
+    {
+        "id": "a1f3d5e0c2b49e80",
+        "type": "group",
+        "z": "d98386336564bf34",
+        "name": "1.5 Zonvoorspelling (Meteoserver, instelbaar in 6. API's)",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "a1f3d5e0c2b49e81",
+            "a1f3d5e0c2b49e82",
+            "a1f3d5e0c2b49e83",
+            "a1f3d5e0c2b49e84",
+            "b69b36b25ef45eba"
+        ],
+        "x": 40,
+        "y": 1080,
+        "w": 1032,
+        "h": 82
+    },
+    {
+        "id": "a1f3d5e0c2b49e81",
+        "type": "inject",
+        "z": "d98386336564bf34",
+        "g": "a1f3d5e0c2b49e80",
+        "name": "Elke minuut",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "60",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "20",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 1121,
+        "wires": [
+            [
+                "a1f3d5e0c2b49e82"
+            ]
+        ]
+    },
+    {
+        "id": "a1f3d5e0c2b49e82",
+        "type": "function",
+        "z": "d98386336564bf34",
+        "g": "a1f3d5e0c2b49e80",
+        "name": "Zonvoorspelling ophalen?",
+        "func": "const RESS = global.get(\"ress_hoofdschakelaar\");\nif (RESS && RESS.aan === false) { node.status({ fill: \"red\", shape: \"ring\", text: \"RESS staat uit (hoofdschakelaar)\" }); return null; }\n// 1.5 Zonvoorspelling: elke minuut kijken of er (opnieuw) opgehaald moet worden.\n// Instellingen in Instellingen > 6. API's (global api_instellingen.zon). Na Opslaan daar direct (zon_ophalen_nu).\n// Bij een fout: na 10 minuten opnieuw (build 74, was een uur). De bewaker in 2.0 meldt het als er lang geen verwachting is.\n// ---- Zonvoorspelling omrekenen naar verwachte opbrengst (zelfde code in 1.0 en 4.0) ----\n// Per uurwaarde: zonnestand halverwege het uur (eigen berekening), instraling (W/m²) gesplitst in direct en diffuus\n// (diffuus deel 25% bij heldere lucht tot 100% bij volledige bewolking), omgerekend naar het vlak van de panelen\n// per richting, maal Wp en systeemrendement.\nconst ZON_RICHTING = { N: 0, O: 90, Z: 180, W: 270, P: 180 };\nfunction berekenZon(cfg, data, lat, lng, tz) {\n    const rad = Math.PI / 180;\n    const pak = (o, pad) => String(pad || \"\").split(\".\").filter(Boolean).reduce((a, k) => (a === null || a === undefined) ? undefined : a[k], o);\n    const fout = data && typeof data === \"object\" && !Array.isArray(data)\n        ? Object.keys(data).find(k => /invalid|error|fout/i.test(k)) : null;\n    if (fout) return { ok: false, fout: String(data[fout]).slice(0, 120) || fout };\n    const lijst = pak(data, cfg.pad || \"forecast\");\n    if (!Array.isArray(lijst) || !lijst.length) return { ok: false, fout: \"geen lijst gevonden op pad '\" + (cfg.pad || \"\") + \"'\" };\n    const plaats = (Array.isArray(data.plaatsnaam) && data.plaatsnaam[0] && data.plaatsnaam[0].plaats) || \"\";\n    const panelen = Object.entries(cfg.richtingen || {}).filter(([k, r]) => r && r.aan && Number(r.wp) > 0)\n        .map(([k, r]) => ({ az: ZON_RICHTING[k] ?? 180, hoek: (k === \"P\" ? Number(r.hoek || 0) : Number(r.hoek ?? 35)) * rad, wp: Number(r.wp) }));\n    const rend = Math.min(Math.max(Number(cfg.rendementPct ?? 85), 10), 100) / 100;\n    const zonPos = (ts) => {\n        const d = ts / 86400000 - 10957.5;                          // dagen sinds J2000\n        const g = (357.529 + 0.98560028 * d) * rad;\n        const q = 280.459 + 0.98564736 * d;\n        const L = (q + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * rad;\n        const e = (23.439 - 0.00000036 * d) * rad;\n        const ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L));\n        const dec = Math.asin(Math.sin(e) * Math.sin(L));\n        const gmst = ((18.697374558 + 24.06570982441908 * d) % 24 + 24) % 24;\n        const ha = (gmst * 15 + lng) * rad - ra;\n        const fi = lat * rad;\n        const elev = Math.asin(Math.sin(fi) * Math.sin(dec) + Math.cos(fi) * Math.cos(dec) * Math.cos(ha));\n        const az = Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(fi) - Math.tan(dec) * Math.cos(fi)) + Math.PI;\n        return { elev, az };\n    };\n    const uren = [];\n    for (const it of lijst) {\n        const t = Number(pak(it, cfg.veldTijd || \"time\"));\n        const ghi = Math.max(0, Number(pak(it, cfg.veldInstraling || \"gr_w\")) || 0);\n        if (!Number.isFinite(t)) continue;\n        const eind = (t < 1e12 ? t * 1000 : t) + (cfg.tijdIs === \"begin\" ? 3600000 : 0);\n        const { elev, az } = zonPos(eind - 1800000);\n        const tc = Number(it.tc);\n        const kd = Math.min(1, Number.isFinite(tc) ? 0.25 + 0.75 * tc / 100 : 0.5);\n        let w = 0;\n        if (ghi > 0 && panelen.length) {\n            const zonOp = elev > 2 * rad;\n            const dhi = zonOp ? ghi * kd : ghi;\n            const dni = zonOp ? Math.min((ghi - dhi) / Math.sin(elev), 1000) : 0;\n            for (const p of panelen) {\n                const cosT = Math.sin(elev) * Math.cos(p.hoek) + Math.cos(elev) * Math.sin(p.hoek) * Math.cos(az - p.az * rad);\n                const poa = dni * Math.max(0, cosT) + dhi * (1 + Math.cos(p.hoek)) / 2 + ghi * 0.2 * (1 - Math.cos(p.hoek)) / 2;\n                w += poa / 1000 * p.wp * rend;\n            }\n        }\n        uren.push({ eind, ghi, w: Math.round(w) });\n    }\n    if (!uren.length) return { ok: false, fout: \"geen tijden in veld '\" + (cfg.veldTijd || \"\") + \"'\" };\n    const dagVan = (ts) => new Date(ts - 1).toLocaleDateString(\"sv-SE\", { timeZone: tz });\n    const perDag = {};\n    uren.forEach(u => { const d = dagVan(u.eind); perDag[d] = (perDag[d] || 0) + u.w / 1000; });\n    Object.keys(perDag).forEach(d => perDag[d] = Math.round(perDag[d] * 10) / 10);\n    return { ok: true, plaats, uren, perDag, wp: panelen.reduce((s, p) => s + p.wp, 0),\n        van: uren[0].eind - 3600000, tot: uren[uren.length - 1].eind };\n}\nfunction zonUrl(cfg, loc) {\n    const m = /\\b(\\d{4})\\s?([A-Za-z]{2})\\b/.exec(String((loc && loc.adres) || \"\"));\n    const pc = m ? (m[1] + m[2]).toUpperCase() : \"\";\n    return String(cfg.url || \"\").split(\"{postcode}\").join(encodeURIComponent(pc))\n        .split(\"{lat}\").join(encodeURIComponent(loc && loc.lat != null ? loc.lat : \"\"))\n        .split(\"{lng}\").join(encodeURIComponent(loc && loc.lng != null ? loc.lng : \"\"))\n        .split(\"{key}\").join(encodeURIComponent(cfg.key || \"\"));\n}\nconst ZON_STD = { aan: false, naam: \"Meteoserver\", url: \"https://data.meteoserver.nl/api/solar.php?lat={lat}&long={lng}&key={key}\", key: \"\", elkeUur: 2,\n    pad: \"forecast\", veldTijd: \"time\", veldInstraling: \"gr_w\", tijdIs: \"einde\", rendementPct: 85,\n    richtingen: { N: { aan: false, wp: 0, hoek: 35 }, O: { aan: false, wp: 0, hoek: 35 }, Z: { aan: false, wp: 0, hoek: 35 }, W: { aan: false, wp: 0, hoek: 35 }, P: { aan: false, wp: 0, hoek: 0 } } };\n// ---- einde zonberekening ----\nconst zcfg = Object.assign({}, ZON_STD, (global.get(\"api_instellingen\") || {}).zon || {});\nconst st = global.get(\"zon_status\") || {};\nconst nu = Date.now();\nif (!zcfg.aan) { node.status({ fill: \"grey\", shape: \"ring\", text: \"uit (Instellingen > 6. API's)\" }); return null; }\nif (!zcfg.key && String(zcfg.url).includes(\"{key}\")) { node.status({ fill: \"yellow\", shape: \"ring\", text: \"API-key ontbreekt\" }); return null; }\nconst interval = ([1, 2, 3, 4, 6].includes(Number(zcfg.elkeUur)) ? Number(zcfg.elkeUur) : 2) * 3600000;\nconst wacht = st.ok === false ? 600000 : interval;\nconst nuOphalen = global.get(\"zon_ophalen_nu\");\nif (!nuOphalen && st.laatste && nu - st.laatste < wacht) return null;\nif (st.bezig && nu - st.bezig < 120000) return null;\nglobal.set(\"zon_ophalen_nu\", false);\nconst loc = global.get(\"locatie_instellingen\") || {};\nif (String(zcfg.url).includes(\"{postcode}\") && !/\\b\\d{4}\\s?[A-Za-z]{2}\\b/.test(String(loc.adres || \"\"))) {\n    global.set(\"zon_status\", { ok: false, naam: zcfg.naam, laatste: nu, fout: \"geen postcode in het adres (kolom 3)\" });\n    node.status({ fill: \"red\", shape: \"ring\", text: \"geen postcode in het adres (kolom 3)\" });\n    return null;\n}\nglobal.set(\"zon_status\", Object.assign({}, st, { bezig: nu }));\nnode.status({ fill: \"blue\", shape: \"dot\", text: `${zcfg.naam}: ophalen...` });\nreturn { url: zonUrl(zcfg, loc), method: \"GET\", headers: { \"Accept\": \"application/json\" } };\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 1121,
+        "wires": [
+            [
+                "b69b36b25ef45eba"
+            ]
+        ]
+    },
+    {
+        "id": "a1f3d5e0c2b49e83",
+        "type": "http request",
+        "z": "d98386336564bf34",
+        "g": "a1f3d5e0c2b49e80",
+        "name": "Zonvoorspelling API",
+        "method": "use",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 600,
+        "y": 1121,
+        "wires": [
+            [
+                "a1f3d5e0c2b49e84"
+            ]
+        ]
+    },
+    {
+        "id": "a1f3d5e0c2b49e84",
+        "type": "function",
+        "z": "d98386336564bf34",
+        "g": "a1f3d5e0c2b49e80",
+        "name": "Zonvoorspelling verwerken",
+        "func": "// 1.5 Zonvoorspelling verwerken: verwachte opbrengst per uur (W, gemiddeld over het uur) en per dag (kWh).\n// Resultaat in global zon_voorspelling { opgehaald, bron, plaats, wp, uren: [{ eind, ghi, w }], perDag: { \"jjjj-mm-dd\": kWh } }.\n// In deze build alleen tonen (6. API's); gebruiken in de planning komt later.\n// ---- Zonvoorspelling omrekenen naar verwachte opbrengst (zelfde code in 1.0 en 4.0) ----\n// Per uurwaarde: zonnestand halverwege het uur (eigen berekening), instraling (W/m²) gesplitst in direct en diffuus\n// (diffuus deel 25% bij heldere lucht tot 100% bij volledige bewolking), omgerekend naar het vlak van de panelen\n// per richting, maal Wp en systeemrendement.\nconst ZON_RICHTING = { N: 0, O: 90, Z: 180, W: 270, P: 180 };\nfunction berekenZon(cfg, data, lat, lng, tz) {\n    const rad = Math.PI / 180;\n    const pak = (o, pad) => String(pad || \"\").split(\".\").filter(Boolean).reduce((a, k) => (a === null || a === undefined) ? undefined : a[k], o);\n    const fout = data && typeof data === \"object\" && !Array.isArray(data)\n        ? Object.keys(data).find(k => /invalid|error|fout/i.test(k)) : null;\n    if (fout) return { ok: false, fout: String(data[fout]).slice(0, 120) || fout };\n    const lijst = pak(data, cfg.pad || \"forecast\");\n    if (!Array.isArray(lijst) || !lijst.length) return { ok: false, fout: \"geen lijst gevonden op pad '\" + (cfg.pad || \"\") + \"'\" };\n    const plaats = (Array.isArray(data.plaatsnaam) && data.plaatsnaam[0] && data.plaatsnaam[0].plaats) || \"\";\n    const panelen = Object.entries(cfg.richtingen || {}).filter(([k, r]) => r && r.aan && Number(r.wp) > 0)\n        .map(([k, r]) => ({ az: ZON_RICHTING[k] ?? 180, hoek: (k === \"P\" ? Number(r.hoek || 0) : Number(r.hoek ?? 35)) * rad, wp: Number(r.wp) }));\n    const rend = Math.min(Math.max(Number(cfg.rendementPct ?? 85), 10), 100) / 100;\n    const zonPos = (ts) => {\n        const d = ts / 86400000 - 10957.5;                          // dagen sinds J2000\n        const g = (357.529 + 0.98560028 * d) * rad;\n        const q = 280.459 + 0.98564736 * d;\n        const L = (q + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * rad;\n        const e = (23.439 - 0.00000036 * d) * rad;\n        const ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L));\n        const dec = Math.asin(Math.sin(e) * Math.sin(L));\n        const gmst = ((18.697374558 + 24.06570982441908 * d) % 24 + 24) % 24;\n        const ha = (gmst * 15 + lng) * rad - ra;\n        const fi = lat * rad;\n        const elev = Math.asin(Math.sin(fi) * Math.sin(dec) + Math.cos(fi) * Math.cos(dec) * Math.cos(ha));\n        const az = Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(fi) - Math.tan(dec) * Math.cos(fi)) + Math.PI;\n        return { elev, az };\n    };\n    const uren = [];\n    for (const it of lijst) {\n        const t = Number(pak(it, cfg.veldTijd || \"time\"));\n        const ghi = Math.max(0, Number(pak(it, cfg.veldInstraling || \"gr_w\")) || 0);\n        if (!Number.isFinite(t)) continue;\n        const eind = (t < 1e12 ? t * 1000 : t) + (cfg.tijdIs === \"begin\" ? 3600000 : 0);\n        const { elev, az } = zonPos(eind - 1800000);\n        const tc = Number(it.tc);\n        const kd = Math.min(1, Number.isFinite(tc) ? 0.25 + 0.75 * tc / 100 : 0.5);\n        let w = 0;\n        if (ghi > 0 && panelen.length) {\n            const zonOp = elev > 2 * rad;\n            const dhi = zonOp ? ghi * kd : ghi;\n            const dni = zonOp ? Math.min((ghi - dhi) / Math.sin(elev), 1000) : 0;\n            for (const p of panelen) {\n                const cosT = Math.sin(elev) * Math.cos(p.hoek) + Math.cos(elev) * Math.sin(p.hoek) * Math.cos(az - p.az * rad);\n                const poa = dni * Math.max(0, cosT) + dhi * (1 + Math.cos(p.hoek)) / 2 + ghi * 0.2 * (1 - Math.cos(p.hoek)) / 2;\n                w += poa / 1000 * p.wp * rend;\n            }\n        }\n        const tb = Number(it.temp);   // buitentemperatuur (build 69), wordt per kwartier bewaard bij de statistieken\n        uren.push({ eind, ghi, w: Math.round(w), t: it.temp === null || it.temp === undefined || it.temp === \"\" || !Number.isFinite(tb) ? null : tb });\n    }\n    if (!uren.length) return { ok: false, fout: \"geen tijden in veld '\" + (cfg.veldTijd || \"\") + \"'\" };\n    const dagVan = (ts) => new Date(ts - 1).toLocaleDateString(\"sv-SE\", { timeZone: tz });\n    const perDag = {};\n    uren.forEach(u => { const d = dagVan(u.eind); perDag[d] = (perDag[d] || 0) + u.w / 1000; });\n    Object.keys(perDag).forEach(d => perDag[d] = Math.round(perDag[d] * 10) / 10);\n    return { ok: true, plaats, uren, perDag, wp: panelen.reduce((s, p) => s + p.wp, 0),\n        van: uren[0].eind - 3600000, tot: uren[uren.length - 1].eind };\n}\nfunction zonUrl(cfg, loc) {\n    const m = /\\b(\\d{4})\\s?([A-Za-z]{2})\\b/.exec(String((loc && loc.adres) || \"\"));\n    const pc = m ? (m[1] + m[2]).toUpperCase() : \"\";\n    return String(cfg.url || \"\").split(\"{postcode}\").join(encodeURIComponent(pc))\n        .split(\"{lat}\").join(encodeURIComponent(loc && loc.lat != null ? loc.lat : \"\"))\n        .split(\"{lng}\").join(encodeURIComponent(loc && loc.lng != null ? loc.lng : \"\"))\n        .split(\"{key}\").join(encodeURIComponent(cfg.key || \"\"));\n}\nconst ZON_STD = { aan: false, naam: \"Meteoserver\", url: \"https://data.meteoserver.nl/api/solar.php?lat={lat}&long={lng}&key={key}\", key: \"\", elkeUur: 2,\n    pad: \"forecast\", veldTijd: \"time\", veldInstraling: \"gr_w\", tijdIs: \"einde\", rendementPct: 85,\n    richtingen: { N: { aan: false, wp: 0, hoek: 35 }, O: { aan: false, wp: 0, hoek: 35 }, Z: { aan: false, wp: 0, hoek: 35 }, W: { aan: false, wp: 0, hoek: 35 }, P: { aan: false, wp: 0, hoek: 0 } } };\n// ---- einde zonberekening ----\nconst meld = (niveau, tekst) => {   // centrale meldingenlijst (global ess_meldingen, nieuwste eerst, max 50)\n    const lijst = global.get(\"ess_meldingen\") || [];\n    if (lijst[0] && lijst[0].tekst === tekst && Date.now() - lijst[0].ts < 600000) return;\n    lijst.unshift({ ts: Date.now(), bron: node.name || \"flow\", niveau, tekst });\n    global.set(\"ess_meldingen\", lijst.slice(0, 50));\n};\nconst zcfg = Object.assign({}, ZON_STD, (global.get(\"api_instellingen\") || {}).zon || {});\nconst TZ = global.get(\"ess_tijdzone\") || \"Europe/Amsterdam\";\nconst loc = global.get(\"locatie_instellingen\") || {};\nconst nu = Date.now();\nconst tijd = new Date(nu).toLocaleTimeString(\"nl-NL\", { timeZone: TZ, hour: \"2-digit\", minute: \"2-digit\", hour12: false });\nconst code = Number(msg.statusCode);\nlet data = msg.payload;\nif (typeof data === \"string\") { try { data = JSON.parse(data); } catch (e) { /* tekst */ } }\nlet r;\nif (!(code >= 200 && code < 300)) r = { ok: false, fout: code === 401 || code === 403 ? `HTTP ${code} · key ongeldig of verlopen` : `HTTP ${code || \"?\"}` };\nelse r = berekenZon(zcfg, data, Number(loc.lat ?? 52.1), Number(loc.lng ?? 5.1), TZ);\nif (!r.ok) {\n    const oud = global.get(\"zon_status\") || {};\n    global.set(\"zon_status\", { ok: false, naam: zcfg.naam, laatste: nu, tijd, fout: r.fout, vorigeOk: oud.ok ? oud.tijd : oud.vorigeOk });\n    if (oud.ok !== false) meld(\"waarschuwing\", `Zonvoorspelling (${zcfg.naam}) ophalen mislukt: ${r.fout}`);\n    node.status({ fill: \"red\", shape: \"ring\", text: `${tijd}: ${r.fout}` });\n    return null;\n}\nglobal.set(\"zon_voorspelling\", { opgehaald: nu, bron: zcfg.naam, plaats: r.plaats, wp: r.wp, uren: r.uren, perDag: r.perDag, rend: Number(zcfg.rendementPct ?? 85) });\nglobal.set(\"zon_status\", { ok: true, naam: zcfg.naam, laatste: nu, tijd, plaats: r.plaats, aantal: r.uren.length });\nconst vandaag = new Date(nu).toLocaleDateString(\"sv-SE\", { timeZone: TZ });\nconst morgen = new Date(nu + 86400000).toLocaleDateString(\"sv-SE\", { timeZone: TZ });\nnode.status({ fill: \"green\", shape: \"dot\", text: `${tijd}: ${r.plaats || zcfg.naam}, ${r.uren.length} uur · vandaag ${r.perDag[vandaag] ?? 0} kWh, morgen ${r.perDag[morgen] ?? 0} kWh` });\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 870,
+        "y": 1121,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b70a000000000060",
+        "type": "inject",
+        "z": "d98386336564bf34",
+        "name": "Elke 10 minuten",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "600",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "90",
+        "topic": "tik",
+        "x": 150,
+        "y": 1252,
+        "wires": [
+            [
+                "b70a000000000061"
+            ]
+        ]
+    },
+    {
+        "id": "b70a000000000061",
+        "type": "function",
+        "z": "d98386336564bf34",
+        "name": "Systeemrendement bijstellen",
+        "func": "// Systeemrendement bijstellen (build 70), elke nacht rond 00:20. Schakelaar \"Automatisch bijstellen\" in Instellingen > 6 (standaard uit).\n// Per afgeronde dag: gemeten zon gedeeld door de verwachting van die ochtend bij 100% rendement. Daarvan de mediaan van de laatste 14 bruikbare\n// dagen (minstens 5). Niet bruikbaar: ontbrekende kwartieren, weinig zon, of begrensde zon (accu vol bij een negatieve prijs, of een leersessie).\n// Hooguit 2 procentpunt per dag, tussen 50 en 100%. De uitkomst staat ook in Instellingen als de schakelaar uit staat.\nconst TZ = global.get(\"ess_tijdzone\") || \"Europe/Amsterdam\", nu = Date.now(), DAG = 86400000;\nconst dagVan = (ts) => new Date(ts).toLocaleDateString(\"sv-SE\", { timeZone: TZ });\nconst vandaag = dagVan(nu), api = global.get(\"api_instellingen\") || {}, z = api.zon || {};\nif (!global.get(\"stat_geladen\")) return null;\nconst uur = Number(new Date(nu).toLocaleTimeString(\"nl-NL\", { timeZone: TZ, hour: \"2-digit\", hour12: false }).slice(0, 2)), min = new Date(nu).getMinutes();\nconst staat = global.get(\"zon_rendement\") || {};\nif (staat.dag === vandaag || (staat.dag && uur === 0 && min < 20)) return null;   // één keer per dag; na een herstart meteen de laatste stand uitrekenen\nconst dagen = global.get(\"stat_dagen\") || {}, data = global.get(\"stat_data\") || {}, perDag = {};\nconst vanaf = nu - 45 * DAG;\nObject.values(data).forEach(m => Object.entries(m || {}).forEach(([t, r]) => {\n    t = Number(t); if (t < vanaf || !Array.isArray(r)) return;\n    const d = dagVan(t), x = perDag[d] = perDag[d] || { n: 0, wh: 0 };\n    x.n++; x.wh += (Number(r[2]) || 0) + (Number(r[3]) || 0) + (Number(r[4]) || 0);\n}));\nconst goed = [];\nfor (let i = 1; i <= 45 && goed.length < 14; i++) {\n    const d = dagVan(nu - i * DAG), a = dagen[d], x = perDag[d];\n    if (d === vandaag || !a || !x || a.zonX || !(Number(a.zonR) > 0) || !(Number(a.zonV) > 0)) continue;\n    if (Number(a.zonWp || 0) !== Object.values(z.richtingen || {}).reduce((s, r) => s + (r && r.aan ? Number(r.wp) || 0 : 0), 0)) continue;   // andere panelen dan nu\n    const vol = Number(a.zonV) * 100 / Number(a.zonR), kwh = x.wh / 1000;\n    if (x.n < 90 || vol < Number(a.zonWp) / 1000 * 0.8) continue;   // kwartieren ontbreken, of te weinig zon voor een goede vergelijking\n    goed.push(kwh / vol * 100);\n}\nconst s = goed.slice().sort((p, q) => p - q), h = Math.floor(s.length / 2);\nconst berekend = s.length < 5 ? null : Math.min(100, Math.max(50, Math.round(s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2)));\nconst eerst = !staat.dag;   // na een herstart alleen laten zien, pas 's nachts bijstellen\nglobal.set(\"zon_rendement\", { dag: vandaag, ts: nu, berekend, dagen: s.length });\nconst ingesteld = Number(z.rendementPct ?? 85), H = global.get(\"ress_hoofdschakelaar\");\nnode.status({ fill: berekend === null ? \"yellow\" : \"green\", shape: \"dot\", text: berekend === null ? `${s.length} van 5 bruikbare dagen` : `berekend ${berekend}% uit ${s.length} dagen, ingesteld ${ingesteld}%` });\nif (eerst || z.rendAuto !== true || berekend === null || berekend === ingesteld || (H && H.aan === false)) return null;\nconst nieuw = ingesteld + Math.max(-2, Math.min(2, berekend - ingesteld));\nglobal.set(\"api_instellingen\", Object.assign({}, api, { zon: Object.assign({}, z, { rendementPct: nieuw }) }));\nnode.status({ fill: \"green\", shape: \"dot\", text: `bijgesteld van ${ingesteld}% naar ${nieuw}% (berekend ${berekend}% uit ${s.length} dagen)` });\nreturn { actie: \"opslaan\", payload: true };\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 1252,
+        "wires": [
+            [
+                "b70a000000000062"
+            ]
+        ]
+    },
+    {
+        "id": "b70a000000000062",
+        "type": "link out",
+        "z": "d98386336564bf34",
+        "name": "Naar Flow 2.0 (Instellingen Bewaren)",
+        "mode": "link",
+        "links": [
+            "dee3be063da03380"
+        ],
+        "x": 675,
+        "y": 1252,
+        "wires": []
+    },
+    {
+        "id": "b69b7d2a4b358785",
+        "type": "function",
+        "z": "d98386336564bf34",
+        "name": "Hoofdschakelaar",
+        "func": "// Hoofdschakelaar (build 69, gemaakt met tools/hoofdschakelaar/bouw.py): laatste controle vlak voor een uitgang.\n// Staat RESS uit of is de stand nog niet gelezen, dan gaat er niets naar buiten. Uitzonderingen: het loslaten zelf (msg.loslaten) en\n// opvragen bij de Cerbo (R/...), want het meten loopt door.\nconst H = global.get(\"ress_hoofdschakelaar\");\nif ((H && H.aan === true) || msg.loslaten === true || String(msg.topic || \"\").startsWith(\"R/\")) { if (context.get(\"dicht\")) { context.set(\"dicht\", false); node.status({}); }\n    // Logboek (build 74): elke wijziging die RESS stuurt, met de reden. Alleen de naam van de uitgang en de waarde, nooit een adres of heel bericht\n    const NAAM = \"Dynamic ESS Mode (1=Auto, 0=Off)\";\n    if (NAAM) {\n        const v = msg.payload, w = typeof v === \"number\" ? v : typeof v === \"string\" && /\"value\":(-?\\d+(\\.\\d+)?)\\}$/.test(v) ? Number(RegExp.$1) : null, pad = /^W\\/[^/]+\\/(\\w+)\\/\\d+\\/([\\w/]+)$/.exec(String(msg.topic || \"\")), oud = context.get(\"log\") || {}, k = pad ? pad[2] : \"\";\n        if (w !== null && oud[k] !== w) {\n            const L = global.get(\"ress_log\") || []; L.push({ t: Date.now(), s: \"opdracht\", naam: pad ? `${pad[1] === \"evcharger\" ? \"Laadpaal\" : NAAM} ${pad[2]}` : NAAM, van: oud[k] ?? null, naar: w, reden: pad ? \"\" : String((global.get(\"ess_huidige_status\") || {}).omschrijving || \"\").slice(0, 300) });\n            if (L.length > 200) L.splice(0, L.length - 200); global.set(\"ress_log\", L); oud[k] = w; context.set(\"log\", oud);\n        }\n    }\n    return msg;\n}\ncontext.set(\"dicht\", true);\nnode.status({ fill: \"red\", shape: \"ring\", text: \"tegengehouden: \" + (H ? \"RESS staat uit\" : \"stand hoofdschakelaar nog onbekend\") });\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 928,
+        "y": 95,
+        "wires": [
+            [
+                "cdc2ab98f7df4ba8"
+            ]
+        ],
+        "l": false,
+        "info": "voor uitgang",
+        "g": "4bb9228dc0546c5f"
+    },
+    {
+        "id": "b69bad33494ebd5a",
+        "type": "function",
+        "z": "d98386336564bf34",
+        "name": "Hoofdschakelaar",
+        "func": "// Hoofdschakelaar (build 69, gemaakt met tools/hoofdschakelaar/bouw.py): laatste controle vlak voor een uitgang.\n// Staat RESS uit of is de stand nog niet gelezen, dan gaat er niets naar buiten. Uitzonderingen: het loslaten zelf (msg.loslaten) en\n// opvragen bij de Cerbo (R/...), want het meten loopt door.\nconst H = global.get(\"ress_hoofdschakelaar\");\nif ((H && H.aan === true) || msg.loslaten === true || String(msg.topic || \"\").startsWith(\"R/\")) { if (context.get(\"dicht\")) { context.set(\"dicht\", false); node.status({}); }\n    // Logboek (build 74): elke wijziging die RESS stuurt, met de reden. Alleen de naam van de uitgang en de waarde, nooit een adres of heel bericht\n    const NAAM = \"ESS Minimum SoC (DESS)\";\n    if (NAAM) {\n        const v = msg.payload, w = typeof v === \"number\" ? v : typeof v === \"string\" && /\"value\":(-?\\d+(\\.\\d+)?)\\}$/.test(v) ? Number(RegExp.$1) : null, pad = /^W\\/[^/]+\\/(\\w+)\\/\\d+\\/([\\w/]+)$/.exec(String(msg.topic || \"\")), oud = context.get(\"log\") || {}, k = pad ? pad[2] : \"\";\n        if (w !== null && oud[k] !== w) {\n            const L = global.get(\"ress_log\") || []; L.push({ t: Date.now(), s: \"opdracht\", naam: pad ? `${pad[1] === \"evcharger\" ? \"Laadpaal\" : NAAM} ${pad[2]}` : NAAM, van: oud[k] ?? null, naar: w, reden: pad ? \"\" : String((global.get(\"ess_huidige_status\") || {}).omschrijving || \"\").slice(0, 300) });\n            if (L.length > 200) L.splice(0, L.length - 200); global.set(\"ress_log\", L); oud[k] = w; context.set(\"log\", oud);\n        }\n    }\n    return msg;\n}\ncontext.set(\"dicht\", true);\nnode.status({ fill: \"red\", shape: \"ring\", text: \"tegengehouden: \" + (H ? \"RESS staat uit\" : \"stand hoofdschakelaar nog onbekend\") });\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 934,
+        "y": 315,
+        "wires": [
+            [
+                "16896970bd70db31"
+            ]
+        ],
+        "l": false,
+        "info": "voor uitgang",
+        "g": "4bb9228dc0546c5f"
+    },
+    {
+        "id": "b69b9e2efde38710",
+        "type": "function",
+        "z": "d98386336564bf34",
+        "name": "Hoofdschakelaar",
+        "func": "// Hoofdschakelaar (build 69, gemaakt met tools/hoofdschakelaar/bouw.py): laatste controle vlak voor een uitgang.\n// Staat RESS uit of is de stand nog niet gelezen, dan gaat er niets naar buiten. Uitzonderingen: het loslaten zelf (msg.loslaten) en\n// opvragen bij de Cerbo (R/...), want het meten loopt door.\nconst H = global.get(\"ress_hoofdschakelaar\");\nif ((H && H.aan === true) || msg.loslaten === true || String(msg.topic || \"\").startsWith(\"R/\")) { if (context.get(\"dicht\")) { context.set(\"dicht\", false); node.status({}); }\n    // Logboek (build 74): elke wijziging die RESS stuurt, met de reden. Alleen de naam van de uitgang en de waarde, nooit een adres of heel bericht\n    const NAAM = \"ESS Grid Setpoint neutraal (bij DESS)\";\n    if (NAAM) {\n        const v = msg.payload, w = typeof v === \"number\" ? v : typeof v === \"string\" && /\"value\":(-?\\d+(\\.\\d+)?)\\}$/.test(v) ? Number(RegExp.$1) : null, pad = /^W\\/[^/]+\\/(\\w+)\\/\\d+\\/([\\w/]+)$/.exec(String(msg.topic || \"\")), oud = context.get(\"log\") || {}, k = pad ? pad[2] : \"\";\n        if (w !== null && oud[k] !== w) {\n            const L = global.get(\"ress_log\") || []; L.push({ t: Date.now(), s: \"opdracht\", naam: pad ? `${pad[1] === \"evcharger\" ? \"Laadpaal\" : NAAM} ${pad[2]}` : NAAM, van: oud[k] ?? null, naar: w, reden: pad ? \"\" : String((global.get(\"ess_huidige_status\") || {}).omschrijving || \"\").slice(0, 300) });\n            if (L.length > 200) L.splice(0, L.length - 200); global.set(\"ress_log\", L); oud[k] = w; context.set(\"log\", oud);\n        }\n    }\n    return msg;\n}\ncontext.set(\"dicht\", true);\nnode.status({ fill: \"red\", shape: \"ring\", text: \"tegengehouden: \" + (H ? \"RESS staat uit\" : \"stand hoofdschakelaar nog onbekend\") });\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 355,
+        "wires": [
+            [
+                "3d9a6f2e8c1b4705"
+            ]
+        ],
+        "l": false,
+        "info": "voor uitgang",
+        "g": "4bb9228dc0546c5f"
+    },
+    {
+        "id": "b69b0a63e9962dbd",
+        "type": "function",
+        "z": "d98386336564bf34",
+        "name": "Hoofdschakelaar",
+        "func": "// Hoofdschakelaar (build 69, gemaakt met tools/hoofdschakelaar/bouw.py): laatste controle vlak voor een uitgang.\n// Staat RESS uit of is de stand nog niet gelezen, dan gaat er niets naar buiten. Uitzonderingen: het loslaten zelf (msg.loslaten) en\n// opvragen bij de Cerbo (R/...), want het meten loopt door.\nconst H = global.get(\"ress_hoofdschakelaar\");\nif ((H && H.aan === true) || msg.loslaten === true || String(msg.topic || \"\").startsWith(\"R/\")) { if (context.get(\"dicht\")) { context.set(\"dicht\", false); node.status({}); }\n    // Logboek (build 74): elke wijziging die RESS stuurt, met de reden. Alleen de naam van de uitgang en de waarde, nooit een adres of heel bericht\n    const NAAM = null;\n    if (NAAM) {\n        const v = msg.payload, w = typeof v === \"number\" ? v : typeof v === \"string\" && /\"value\":(-?\\d+(\\.\\d+)?)\\}$/.test(v) ? Number(RegExp.$1) : null, pad = /^W\\/[^/]+\\/(\\w+)\\/\\d+\\/([\\w/]+)$/.exec(String(msg.topic || \"\")), oud = context.get(\"log\") || {}, k = pad ? pad[2] : \"\";\n        if (w !== null && oud[k] !== w) {\n            const L = global.get(\"ress_log\") || []; L.push({ t: Date.now(), s: \"opdracht\", naam: pad ? `${pad[1] === \"evcharger\" ? \"Laadpaal\" : NAAM} ${pad[2]}` : NAAM, van: oud[k] ?? null, naar: w, reden: pad ? \"\" : String((global.get(\"ess_huidige_status\") || {}).omschrijving || \"\").slice(0, 300) });\n            if (L.length > 200) L.splice(0, L.length - 200); global.set(\"ress_log\", L); oud[k] = w; context.set(\"log\", oud);\n        }\n    }\n    return msg;\n}\ncontext.set(\"dicht\", true);\nnode.status({ fill: \"red\", shape: \"ring\", text: \"tegengehouden: \" + (H ? \"RESS staat uit\" : \"stand hoofdschakelaar nog onbekend\") });\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 372,
+        "y": 955,
+        "wires": [
+            [
+                "6f0d3a2b9c7e5148"
+            ]
+        ],
+        "l": false,
+        "info": "voor uitgang",
+        "g": "88ad2f0525f320b9"
+    },
+    {
+        "id": "b69b36b25ef45eba",
+        "type": "function",
+        "z": "d98386336564bf34",
+        "name": "Hoofdschakelaar",
+        "func": "// Hoofdschakelaar (build 69, gemaakt met tools/hoofdschakelaar/bouw.py): laatste controle vlak voor een uitgang.\n// Staat RESS uit of is de stand nog niet gelezen, dan gaat er niets naar buiten. Uitzonderingen: het loslaten zelf (msg.loslaten) en\n// opvragen bij de Cerbo (R/...), want het meten loopt door.\nconst H = global.get(\"ress_hoofdschakelaar\");\nif ((H && H.aan === true) || msg.loslaten === true || String(msg.topic || \"\").startsWith(\"R/\")) { if (context.get(\"dicht\")) { context.set(\"dicht\", false); node.status({}); }\n    // Logboek (build 74): elke wijziging die RESS stuurt, met de reden. Alleen de naam van de uitgang en de waarde, nooit een adres of heel bericht\n    const NAAM = null;\n    if (NAAM) {\n        const v = msg.payload, w = typeof v === \"number\" ? v : typeof v === \"string\" && /\"value\":(-?\\d+(\\.\\d+)?)\\}$/.test(v) ? Number(RegExp.$1) : null, pad = /^W\\/[^/]+\\/(\\w+)\\/\\d+\\/([\\w/]+)$/.exec(String(msg.topic || \"\")), oud = context.get(\"log\") || {}, k = pad ? pad[2] : \"\";\n        if (w !== null && oud[k] !== w) {\n            const L = global.get(\"ress_log\") || []; L.push({ t: Date.now(), s: \"opdracht\", naam: pad ? `${pad[1] === \"evcharger\" ? \"Laadpaal\" : NAAM} ${pad[2]}` : NAAM, van: oud[k] ?? null, naar: w, reden: pad ? \"\" : String((global.get(\"ess_huidige_status\") || {}).omschrijving || \"\").slice(0, 300) });\n            if (L.length > 200) L.splice(0, L.length - 200); global.set(\"ress_log\", L); oud[k] = w; context.set(\"log\", oud);\n        }\n    }\n    return msg;\n}\ncontext.set(\"dicht\", true);\nnode.status({ fill: \"red\", shape: \"ring\", text: \"tegengehouden: \" + (H ? \"RESS staat uit\" : \"stand hoofdschakelaar nog onbekend\") });\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 476,
+        "y": 1121,
+        "wires": [
+            [
+                "a1f3d5e0c2b49e83"
+            ]
+        ],
+        "l": false,
+        "info": "voor uitgang",
+        "g": "a1f3d5e0c2b49e80"
+    }
+]

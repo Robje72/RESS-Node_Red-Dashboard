@@ -1,0 +1,251 @@
+[
+    {
+        "id": "b8a0000000000000",
+        "type": "tab",
+        "label": "8.0 Dashboard JK-BMS",
+        "disabled": false,
+        "env": [],
+        "info": "JK-BMS-pagina van het dashboard (menu 5, vóór Instellingen), in de stijl van de JK-app.\n\nLeest alle waarden van de accu via MQTT op de Cerbo (N/<portal>/battery/<instance>/...), dus ook de losse celspanningen en temperaturen die de Battery Monitor-node niet heeft. Toont alleen wat de driver doorgeeft.\nDe keepalive komt van tabblad 7.0 (Laadpaal); het portal-ID uit global cerbo_portal."
+    },
+    {
+        "id": "db2_page_jkbms",
+        "type": "ui-page",
+        "name": "JK-BMS",
+        "ui": "db2_base_config",
+        "path": "/jkbms",
+        "icon": "car-battery",
+        "layout": "grid",
+        "theme": "db2_theme_default",
+        "order": 5,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "db2_group_jkbms",
+        "type": "ui-group",
+        "name": "JK-BMS",
+        "page": "db2_page_jkbms",
+        "width": "12",
+        "height": "1",
+        "order": 1,
+        "showTitle": false,
+        "className": "jk-groep",
+        "visible": "true",
+        "disabled": false
+    },
+    {
+        "id": "b8a0000000000001",
+        "type": "mqtt in",
+        "z": "b8a0000000000000",
+        "name": "Accu (N/+/battery/#)",
+        "topic": "N/+/battery/#",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "a0e60000000b0001",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 80,
+        "wires": [
+            [
+                "b8a0000000000002"
+            ]
+        ]
+    },
+    {
+        "id": "b8a0000000000004",
+        "type": "inject",
+        "z": "b8a0000000000000",
+        "name": "Bij start en elk uur: alles opvragen",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "3600",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "15",
+        "topic": "vol",
+        "x": 180,
+        "y": 130,
+        "wires": [
+            [
+                "b8a0000000000002"
+            ]
+        ]
+    },
+    {
+        "id": "b8a0000000000002",
+        "type": "function",
+        "z": "b8a0000000000000",
+        "name": "JK-BMS: volg MQTT",
+        "func": "// JK-BMS volgen via MQTT op de Cerbo: N/<portal>/battery/<instance>/...\n// Alle waarden per accu-instance in flow-context jk_bat. De keepalive verstuurt tabblad 7.0 (Laadpaal);\n// deze flow vraagt bij de start en elk uur zelf één keer alles op (portal-ID uit global cerbo_portal).\nconst topic = String(msg.topic || \"\");\nif (topic === \"vol\") {\n    const portal = global.get(\"cerbo_portal\");\n    if (!portal) return null;\n    return { topic: \"R/\" + portal + \"/keepalive\", payload: \"\" };\n}\nif (!topic.startsWith(\"N/\")) return null;\nconst parts = topic.split(\"/\");\nif (parts[2] !== \"battery\" || parts.length < 5) return null;\nconst pad = parts.slice(4).join(\"/\");\n// Grote of niet gebruikte onderdelen overslaan\nif (pad === \"JsonData\" || pad.startsWith(\"Settings/\") || (pad.startsWith(\"Mgmt/\") && pad !== \"Mgmt/Connection\") || pad.startsWith(\"Diagnostics/\")) return null;\nlet p = msg.payload;\nif (typeof p !== \"object\" || p === null) { try { p = JSON.parse(String(p)); } catch (e) { p = null; } }\nconst alle = flow.get(\"jk_bat\") || {};\nconst inst = parts[3];\nconst a = alle[inst] || (alle[inst] = { waarden: {} });\na.waarden[pad] = p ? p.value : null;\na.gezien = Date.now();\nflow.set(\"jk_bat\", alle);\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 100,
+        "wires": [
+            [
+                "b69b9049dd844366"
+            ]
+        ]
+    },
+    {
+        "id": "b8a0000000000003",
+        "type": "mqtt out",
+        "z": "b8a0000000000000",
+        "name": "Naar Cerbo (keepalive)",
+        "topic": "",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "a0e60000000b0001",
+        "x": 690,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "b8a0000000000005",
+        "type": "inject",
+        "z": "b8a0000000000000",
+        "name": "Elke 5 s",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            },
+            {
+                "p": "_msgid",
+                "v": "tik",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "4",
+        "topic": "ververs",
+        "x": 140,
+        "y": 220,
+        "wires": [
+            [
+                "b8a0000000000006"
+            ]
+        ]
+    },
+    {
+        "id": "b8a0000000000006",
+        "type": "function",
+        "z": "b8a0000000000000",
+        "name": "JK-BMS: verzamel voor de pagina",
+        "func": "// Verzamelt de JK-BMS-waarden voor de pagina (JK-stijl). Toont alleen wat de driver op de Cerbo doorgeeft.\n// Kiest de accu met \"JK\" in de naam, anders de accu met losse celspanningen, anders de eerste.\nconst taal = global.get(\"ui_taal\") || \"nl\";\nconst map = (global.get(\"ui_vertalingen\") || {})[taal] || {};\nconst tr = (s) => map[s] || s;\nconst num = (v, d) => Number(v).toFixed(d).replace(\".\", \",\");\nconst alle = flow.get(\"jk_bat\") || {};\nconst now = Date.now();\nconst kandidaten = Object.entries(alle).filter(([, a]) => now - (a.gezien || 0) < 600000);\nconst naamVan = (w) => String(w.CustomName || w.ProductName || \"\");\nlet gekozen = kandidaten.find(([, a]) => /jk/i.test(naamVan(a.waarden)))\n    || kandidaten.find(([, a]) => a.waarden[\"Voltages/Cell1\"] != null)\n    || kandidaten.sort((x, y) => Number(x[0]) - Number(y[0]))[0];\nif (!gekozen) {\n    msg.payload = { leeg: tr(\"Geen accu gevonden. Staat de JK BMS in de apparatenlijst van de Cerbo?\") };\n    return msg;\n}\nconst w = gekozen[1].waarden;\nconst g = (k) => (w[k] === null || w[k] === undefined || w[k] === \"\" || isNaN(Number(w[k]))) ? null : Number(w[k]);\nconst met = (v, d, eenheid) => v == null ? null : num(v, d) + (eenheid ? \" \" + eenheid : \"\");\n\n// Cellen\nconst cellen = [];\nfor (let i = 1; i <= 32; i++) { const v = g(\"Voltages/Cell\" + i); if (v == null) break; cellen.push({ nr: String(i).padStart(2, \"0\"), v, bal: g(\"Balances/Cell\" + i) === 1 }); }\nconst vs = cellen.map(c => c.v);\nconst minV = vs.length ? Math.min(...vs) : g(\"System/MinCellVoltage\");\nconst maxV = vs.length ? Math.max(...vs) : g(\"System/MaxCellVoltage\");\nconst iMin = vs.length ? vs.indexOf(minV) : -1, iMax = vs.length ? vs.indexOf(maxV) : -1;\nconst diff = g(\"Voltages/Diff\") ?? (minV != null && maxV != null ? maxV - minV : null);\nconst gem = vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : null;\n// Cel-id van de driver: \"C5\" of (CAN-bus, meerdere pakketten) \"00::09\" = pakket 1, cel 9\nconst celTekst = (id) => {\n    if (id == null || id === \"\") return null;\n    const m = String(id).match(/^(\\d+)::(\\d+)$/);\n    if (m) return tr(\"pakket\") + \" \" + (Number(m[1]) + 1) + \", \" + tr(\"cel\") + \" \" + Number(m[2]);\n    return tr(\"cel\") + \" \" + String(id).replace(/^C/i, \"\");\n};\nconst celPlek = (id) => { const m = String(id ?? \"\").match(/^(?:(\\d+)::)?C?(\\d+)$/i); return m ? { pakket: m[1] === undefined ? null : Number(m[1]) + 1, cel: Number(m[2]) } : null; };\nconst minId = iMin >= 0 ? tr(\"cel\") + \" \" + cellen[iMin].nr : celTekst(w[\"System/MinVoltageCellId\"]);\nconst maxId = iMax >= 0 ? tr(\"cel\") + \" \" + cellen[iMax].nr : celTekst(w[\"System/MaxVoltageCellId\"]);\n\nconst soc = g(\"Soc\"), volt = g(\"Dc/0/Voltage\"), stroom = g(\"Dc/0/Current\"), verm = g(\"Dc/0/Power\") ?? (volt != null && stroom != null ? volt * stroom : null);\nconst nominaal = g(\"InstalledCapacity\"), rest = g(\"Capacity\") ?? (nominaal != null && g(\"ConsumedAmphours\") != null ? nominaal - g(\"ConsumedAmphours\") : null);\nconst ttg = g(\"TimeToGo\");\nconst status = w[\"Info/ChargeMode\"] ? String(w[\"Info/ChargeMode\"]).split(\" \")[0] :\n    stroom == null ? \"-\" : stroom > 0.5 ? tr(\"Laden\") : stroom < -0.5 ? tr(\"Ontladen\") : tr(\"Rust\");\nconst aanUit = (v) => v == null ? null : v === 1;\n\n// Alarmen: 1 = waarschuwing, 2 = alarm\nconst alarmNamen = { LowVoltage: \"Lage spanning\", HighVoltage: \"Hoge spanning\", LowCellVoltage: \"Lage celspanning\", HighCellVoltage: \"Hoge celspanning\",\n    LowSoc: \"Lage SoC\", HighChargeCurrent: \"Hoge laadstroom\", HighDischargeCurrent: \"Hoge ontlaadstroom\", HighCurrent: \"Hoge stroom\",\n    CellImbalance: \"Celonbalans\", HighChargeTemperature: \"Hoge laadtemperatuur\", LowChargeTemperature: \"Lage laadtemperatuur\",\n    HighTemperature: \"Hoge temperatuur\", LowTemperature: \"Lage temperatuur\", HighInternalTemperature: \"Hoge interne temperatuur\",\n    InternalFailure: \"Interne fout\", BmsCable: \"BMS-kabel\", FuseBlown: \"Zekering\", StateOfHealth: \"SoH\", Alarm: \"Alarm\" };\nconst alarmen = Object.keys(w).filter(k => k.startsWith(\"Alarms/\") && Number(w[k]) > 0)\n    .map(k => ({ tekst: tr(alarmNamen[k.slice(7)] || k.slice(7)), ernst: Number(w[k]) >= 2 ? \"alarm\" : \"waarschuwing\" }));\n\nconst rij = (l, v, kleur) => v == null ? null : { l: tr(l), v, kleur };\nconst tMin = g(\"System/MinCellTemperature\"), tMax = g(\"System/MaxCellTemperature\");\nconst ccl = g(\"Info/MaxChargeCurrent\"), cvl = g(\"Info/MaxChargeVoltage\"), dcl = g(\"Info/MaxDischargeCurrent\");\nconst limieten = [\n    rij(\"Hoogste cel\", maxV == null ? null : num(maxV, 3) + \" V\" + (maxId ? \" (\" + maxId + \")\" : \"\")),\n    rij(\"Laagste cel\", minV == null ? null : num(minV, 3) + \" V\" + (minId ? \" (\" + minId + \")\" : \"\"), \"#ff5252\"),\n    rij(\"Spanningsverschil\", met(diff, 3, \"V\")),\n    rij(\"Hoogste / laagste temp.\", tMax == null && tMin == null ? null : (tMax == null ? \"-\" : num(tMax, 1)) + \" / \" + (tMin == null ? \"-\" : num(tMin, 1)) + \" °C\"),\n    rij(\"Laadlimiet (CCL / CVL)\", ccl == null && cvl == null ? null : (ccl == null ? \"-\" : num(ccl, 0) + \" A\") + \" / \" + (cvl == null ? \"-\" : num(cvl, 2) + \" V\")),\n    rij(\"Ontlaadlimiet (DCL)\", met(dcl, 0, \"A\")),\n    rij(\"Gezondheid (SoH)\", met(g(\"Soh\"), 0, \"%\")),\n    rij(\"Alarmen\", alarmen.length ? alarmen.map(a => a.tekst).join(\", \") : tr(\"geen\"), alarmen.some(a => a.ernst === \"alarm\") ? \"#ff5252\" : alarmen.length ? \"#fb8c00\" : null),\n].filter(Boolean);\n\n// Real-time (Engelse labels zoals in de JK-app); alleen wat er is\nconst rt = (l, v, d, u) => v == null ? null : { l, v: num(v, d), u };\nconst temps = [1, 2, 3, 4].map(i => g(\"System/Temperature\" + i) == null ? null : { l: (w[\"System/Temperature\" + i + \"Name\"] ? String(w[\"System/Temperature\" + i + \"Name\"]) : \"Battery T\" + i) + \":\", v: num(g(\"System/Temperature\" + i), 1), u: \"°C\" });\nconst links = [rt(\"Bat. Power:\", verm, 1, \"W\"), rt(\"Capacity:\", nominaal, 1, \"Ah\"), rt(\"Remain. Cap.:\", rest, 1, \"Ah\"), rt(\"MOS Temp.:\", g(\"System/MOSTemperature\"), 1, \"°C\"), temps[0], temps[1]].filter(Boolean);\nconst rechts = [rt(\"Cell AVG:\", gem, 3, \"V\"), rt(\"Volt.-Diff:\", diff, 3, \"V\"), rt(\"Cycle Count:\", g(\"History/ChargeCycles\"), 0, \"\"),\n    rt(\"Total Ah Drawn:\", g(\"History/TotalAhDrawn\") == null ? null : Math.abs(g(\"History/TotalAhDrawn\")), 1, \"Ah\"), temps[2], temps[3],\n    g(\"Heating\") == null ? null : { l: \"Heater:\", v: g(\"Heating\") ? \"ON\" : \"OFF\", u: \"\" },\n    rt(\"Heater Curr.:\", g(\"Info/HeatingCurrent\"), 1, \"A\")].filter(Boolean);\n\nconst n = cellen.length || g(\"System/NrOfCellsPerBattery\");\n\n// Laadspanning (CVL) voor Instellingen en de laadsturing (flow 2.0): \"accu vol\" = de CVL in bulk/absorptie.\n// In float zakt de CVL; dan blijft de laatst gemeten bulkwaarde staan.\nconst modusTxt = String(w[\"Info/ChargeMode\"] || \"\");\nconst oudJk = global.get(\"jk_bms\") || {};\nlet cvlBulk = Number(oudJk.cvlBulk) || null;\nif (cvl != null && cvl > 0 && (!modusTxt || /bulk|absor/i.test(modusTxt))) cvlBulk = cvl;\n// Laagste/hoogste cel en temperatuur voor het dagbestand van Statistieken > History (3.0, build 64)\nconst tLijst = [1, 2, 3, 4].map(i => g(\"System/Temperature\" + i)).filter(v => v != null);\nconst tLaag = tMin ?? (tLijst.length ? Math.min(...tLijst) : null), tHoog = tMax ?? (tLijst.length ? Math.max(...tLijst) : null);\nglobal.set(\"jk_bms\", { spanning: volt, cvl, cvlBulk, laadmodus: modusTxt, soc, ts: now,\n    cel: minV != null && maxV != null ? [minV, maxV] : null, temp: tLaag != null && tHoog != null ? [tLaag, tHoog] : null,\n    // Voor Accugezondheid (9.0): gezien = laatste echte bericht van de driver\n    gezien: gekozen[1].gezien || 0, stroom, ccl, dcl, nominaalAh: nominaal,\n    celMinId: iMin >= 0 ? { cel: iMin + 1 } : celPlek(w[\"System/MinVoltageCellId\"]), celMaxId: iMax >= 0 ? { cel: iMax + 1 } : celPlek(w[\"System/MaxVoltageCellId\"]),\n    alarmen: Object.keys(w).filter(k => k.startsWith(\"Alarms/\") && Number(w[k]) > 0).map(k => ({ k: k.slice(7), s: Number(w[k]) })) });\n\n// Extra kaarten (alleen rijen die de driver doorgeeft)\nconst tijdGeleden = (s) => { if (s == null) return null; const u = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return (u ? u + \" u \" : \"\") + m + \" min \" + tr(\"geleden\"); };\nconst tekst = (k) => (w[k] === null || w[k] === undefined || w[k] === \"\") ? null : String(w[k]);\nconst jaNee = (v) => v == null ? null : (v ? tr(\"AAN\") : tr(\"UIT\"));\nconst balCellen = cellen.filter(c => c.bal).map(c => c.nr);\nconst paar = (a, b, d, u) => a == null && b == null ? null : (a == null ? \"-\" : num(a, d)) + \" / \" + (b == null ? \"-\" : num(b, d)) + (u ? \" \" + u : \"\");\nconst sturing = [\n    rij(\"Laadmodus\", modusTxt ? modusTxt.split(\" \")[0] : null),\n    rij(\"Laadspanning (CVL)\", met(cvl, 2, \"V\")),\n    rij(\"Accu vol bij (laatste bulk)\", met(cvlBulk, 2, \"V\")),\n    rij(\"Laadstroom (CCL)\", met(ccl, 0, \"A\")),\n    rij(\"Ontlaadstroom (DCL)\", met(dcl, 0, \"A\")),\n    rij(\"Laden beperkt door\", tekst(\"Info/ChargeLimitation\")),\n    rij(\"Ontladen beperkt door\", tekst(\"Info/DischargeLimitation\")),\n    rij(\"Onderspanning\", met(g(\"Info/BatteryLowVoltage\"), 2, \"V\")),\n    rij(\"Laatst volledig geladen\", tijdGeleden(g(\"History/TimeSinceLastFullCharge\"))),\n].filter(Boolean);\nconst statusRijen = [\n    rij(\"Laden toegestaan\", jaNee(aanUit(g(\"Io/AllowToCharge\")))),\n    rij(\"Ontladen toegestaan\", jaNee(aanUit(g(\"Io/AllowToDischarge\")))),\n    rij(\"Balanceren toegestaan\", jaNee(aanUit(g(\"Io/AllowToBalance\")))),\n    rij(\"Balanceert nu\", g(\"Balancing\") == null && !balCellen.length ? null : (balCellen.length ? tr(\"Ja\") + \" (\" + tr(\"cel\") + \" \" + balCellen.join(\", \") + \")\" : (g(\"Balancing\") ? tr(\"Ja\") : tr(\"Nee\"))), balCellen.length || g(\"Balancing\") ? \"#fb8c00\" : null),\n    rij(\"Verwarming\", jaNee(aanUit(g(\"Heating\"))), g(\"Heating\") ? null : \"#888\"),\n    rij(\"Verwarmingsstroom\", met(g(\"Info/HeatingCurrent\"), 1, \"A\")),\n    rij(\"Verbonden\", g(\"Connected\") == null ? null : (g(\"Connected\") ? tr(\"Ja\") : tr(\"Nee\")), g(\"Connected\") === 0 ? \"#ff5252\" : null),\n    rij(\"Modules online / offline\", g(\"System/NrOfModulesOnline\") == null ? null : paar(g(\"System/NrOfModulesOnline\"), g(\"System/NrOfModulesOffline\"), 0)),\n    rij(\"Modules blokkeren laden / ontladen\", g(\"System/NrOfModulesBlockingCharge\") == null ? null : paar(g(\"System/NrOfModulesBlockingCharge\"), g(\"System/NrOfModulesBlockingDischarge\"), 0)),\n].filter(Boolean);\nconst ALARMLIJST = [\"LowVoltage\", \"HighVoltage\", \"LowSoc\", \"HighChargeCurrent\", \"HighDischargeCurrent\", \"CellImbalance\", \"HighChargeTemperature\",\n    \"LowChargeTemperature\", \"HighTemperature\", \"LowTemperature\", \"HighInternalTemperature\", \"FuseBlown\", \"BmsCable\", \"HighCurrent\",\n    \"LowCellVoltage\", \"HighCellVoltage\", \"InternalFailure\"];\nconst alarmTegels = ALARMLIJST.filter(k => w[\"Alarms/\" + k] !== undefined && w[\"Alarms/\" + k] !== null).map(k => {\n    const s = Math.max(0, Math.min(2, Number(w[\"Alarms/\" + k]) || 0));\n    return { l: tr(alarmNamen[k] || k), s, tekst: [tr(\"OK\"), tr(\"Waarschuwing\"), tr(\"Alarm\")][s] };\n});\nconst h = (k) => g(\"History/\" + k);\nconst historie = [\n    [rt(tr(\"Laadcycli\") + \":\", h(\"ChargeCycles\"), 0, \"\"), rt(tr(\"Volledige ontladingen\") + \":\", h(\"FullDischarges\"), 0, \"\"), rt(tr(\"Diepste ontlading\") + \":\", h(\"DeepestDischarge\"), 1, \"Ah\"),\n     rt(tr(\"Laatste ontlading\") + \":\", h(\"LastDischarge\"), 1, \"Ah\"), rt(tr(\"Gem. ontlading\") + \":\", h(\"AverageDischarge\"), 1, \"Ah\")].filter(Boolean),\n    [rt(tr(\"Totaal ontladen\") + \":\", h(\"TotalAhDrawn\") == null ? null : Math.abs(h(\"TotalAhDrawn\")), 0, \"Ah\"), rt(tr(\"Energie geladen\") + \":\", h(\"ChargedEnergy\"), 0, \"kWh\"),\n     rt(tr(\"Energie ontladen\") + \":\", h(\"DischargedEnergy\"), 0, \"kWh\"), rt(tr(\"Onderspanningsalarmen\") + \":\", h(\"LowVoltageAlarms\"), 0, \"\"), rt(tr(\"Overspanningsalarmen\") + \":\", h(\"HighVoltageAlarms\"), 0, \"\")].filter(Boolean),\n    [h(\"MinimumVoltage\") == null && h(\"MaximumVoltage\") == null ? null : { l: tr(\"Min. / max. spanning\") + \":\", v: paar(h(\"MinimumVoltage\"), h(\"MaximumVoltage\"), 1), u: \"V\" },\n     h(\"MinimumCellVoltage\") == null && h(\"MaximumCellVoltage\") == null ? null : { l: tr(\"Min. / max. celspanning\") + \":\", v: paar(h(\"MinimumCellVoltage\"), h(\"MaximumCellVoltage\"), 3), u: \"V\" },\n     h(\"MinimumTemperature\") == null && h(\"MaximumTemperature\") == null ? null : { l: tr(\"Min. / max. temperatuur\") + \":\", v: paar(h(\"MinimumTemperature\"), h(\"MaximumTemperature\"), 1), u: \"°C\" },\n     tMax == null && tMin == null ? null : { l: tr(\"Hoogste / laagste celtemp.\") + \":\", v: paar(tMax, tMin, 1), u: \"°C\" },\n     rt(tr(\"Gemeten gezondheid (SoH)\") + \":\", g(\"Soh\"), 0, \"%\")].filter(Boolean),\n].filter(k => k.length);\nconst apparaat = [\n    rij(\"Product\", tekst(\"ProductName\")), rij(\"Product ID\", tekst(\"ProductId\")), rij(\"Serienummer\", tekst(\"Serial\")),\n    rij(\"Naam\", tekst(\"CustomName\")), rij(\"Firmware\", tekst(\"FirmwareVersion\")), rij(\"Hardware\", tekst(\"HardwareVersion\")),\n    rij(\"Aansluiting\", tekst(\"Mgmt/Connection\")), rij(\"Cellen per accu\", n ? String(n) : null), rij(\"Nominale capaciteit\", met(nominaal, 0, \"Ah\")),\n    rij(\"Instance\", String(gekozen[0])),\n].filter(Boolean);\nmsg.payload = {\n    naam: naamVan(w) || \"JK BMS\",\n    soc: soc == null ? null : Math.round(soc),\n    socTekst: rest != null && nominaal != null ? num(rest, 1) + \" \" + tr(\"van\") + \" \" + num(nominaal, 0) + \" Ah\" : \"\",\n    overzicht: [\n        rij(\"Spanning\", met(volt, 2, \"V\")), rij(\"Stroom\", met(stroom, 2, \"A\")), rij(\"Vermogen\", verm == null ? null : Math.round(verm) + \" W\"),\n        rij(\"Status\", status), rij(\"Resterende tijd\", ttg == null ? (stroom != null && stroom > 0.5 ? \"∞\" : null) : Math.floor(ttg / 3600) + \":\" + String(Math.floor((ttg % 3600) / 60)).padStart(2, \"0\") + \" u\"),\n        rij(\"Cellen\", n ? String(n) : null),\n        // Bij CAN-bus (geen Real-time-kaart) hier ook de resterende capaciteit en het spanningsverschil\n        cellen.length ? null : rij(\"Resterende capaciteit\", rest == null ? null : num(rest, 1) + \" Ah\" + (nominaal != null ? \" \" + tr(\"van\") + \" \" + num(nominaal, 0) + \" Ah\" : \"\")),\n        cellen.length ? null : rij(\"Spanningsverschil\", met(diff, 3, \"V\")),\n    ].filter(Boolean),\n    schakelaars: [[\"Charge\", aanUit(g(\"Io/AllowToCharge\"))], [\"Discharge\", aanUit(g(\"Io/AllowToDischarge\"))], [\"Balance\", aanUit(g(\"Balancing\") ?? g(\"Io/AllowToBalance\"))]]\n        .filter(([, v]) => v != null).map(([l, v]) => ({ tekst: l + \" \" + (v ? tr(\"AAN\") : tr(\"UIT\")), aan: v })),\n    limieten, links, rechts,\n    volt: volt == null ? \"-\" : num(volt, 2), stroom: stroom == null ? \"-\" : num(stroom, 2),\n    cellen: cellen.map((c, i) => ({ nr: c.nr, v: num(c.v, 3), bal: c.bal, kleur: i === iMin ? \"#ff5252\" : i === iMax ? \"#9aa4ad\" : \"#33e46a\" })),\n    sturing, status: statusRijen, alarmTegels, historie, apparaat,\n    // Zonder losse celspanningen (BMS via CAN-bus) een compacte indeling: geen Real-time-kaart (staat al in Overzicht en\n    // Cellen), Apparaat en status samen, Alarmen en Historie naast elkaar\n    compact: cellen.length === 0,\n    kop: { overzicht: tr(\"Overzicht\"), limieten: tr(\"Cellen en limieten\"), sturing: tr(\"Laadsturing\"), status: tr(\"Schakelaars en status\"),\n        alarmen: tr(\"Alarmen\"), historie: tr(\"Historie\"), apparaat: tr(\"Apparaat\"), apparaatStatus: tr(\"Apparaat en status\"), legenda: tr(\"Rood = laagste cel, grijs = hoogste cel, ⇄ = cel wordt gebalanceerd.\") },\n};\nnode.status({ fill: \"green\", shape: \"dot\", text: msg.payload.naam + \" · \" + (soc == null ? \"-\" : Math.round(soc) + \"%\") + \" · \" + cellen.length + \" cellen\" });\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 220,
+        "wires": [
+            [
+                "b68a000000000081"
+            ]
+        ]
+    },
+    {
+        "id": "b8a0000000000007",
+        "type": "ui-template",
+        "z": "b8a0000000000000",
+        "group": "db2_group_jkbms",
+        "page": "",
+        "ui": "",
+        "name": "JK-BMS (JK-stijl)",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <div class=\"jk-pag\">\n    <div v-if=\"!p\" class=\"ress-laad\"><i></i><span>Bezig met laden…</span><small>Nog geen gegevens ontvangen. RESS probeert het opnieuw.</small></div>\n    <div v-else-if=\"p.leeg\" class=\"jk-kaart jk-leeg\">{{ p.leeg }}</div>\n    <div v-else class=\"jk-raster\">\n      <div class=\"jk-kaart\" data-uitleg=\"jk-overzicht\">\n        <div class=\"jk-kop\">{{ p.kop.overzicht }}</div>\n        <div class=\"jk-top\">\n          <div class=\"jk-ring\" :style=\"{ background: 'conic-gradient(#33e46a 0 ' + (p.soc || 0) + '%, #1e2a24 ' + (p.soc || 0) + '% 100%)' }\">\n            <div><span class=\"jk-groot\">{{ p.soc == null ? '-' : p.soc }}<small>%</small></span><span class=\"jk-sub\">{{ p.socTekst }}</span></div>\n          </div>\n          <div style=\"flex:1;min-width:220px;\">\n            <div class=\"jk-kv\"><template v-for=\"r in p.overzicht\" :key=\"r.l\"><span class=\"l\">{{ r.l }}</span><span class=\"g\">{{ r.v }}</span></template></div>\n            <div class=\"jk-sw\"><span v-for=\"s in p.schakelaars\" :key=\"s.tekst\" :class=\"{ uit: !s.aan }\">{{ s.tekst }}</span></div>\n          </div>\n        </div>\n      </div>\n      <div class=\"jk-kaart\" data-uitleg=\"jk-limieten\">\n        <div class=\"jk-kop\">{{ p.kop.limieten }}</div>\n        <div class=\"jk-kv\"><template v-for=\"r in p.limieten\" :key=\"r.l\"><span class=\"l\">{{ r.l }}</span><span class=\"g\" :style=\"r.kleur ? { color: r.kleur } : null\">{{ r.v }}</span></template></div>\n      </div>\n      <div class=\"jk-kaart\" v-if=\"!p.compact\">\n        <div class=\"jk-kop\">Real-time</div>\n        <div class=\"jk-rt\">\n          <div class=\"jk-rtk\"><template v-for=\"r in p.links\" :key=\"r.l\"><span class=\"l\">{{ r.l }}</span><span class=\"g\">{{ r.v }}<sup>{{ r.u }}</sup></span></template></div>\n          <div class=\"jk-rtk\"><template v-for=\"r in p.rechts\" :key=\"r.l\"><span class=\"l\">{{ r.l }}</span><span class=\"g\">{{ r.v }}<sup>{{ r.u }}</sup></span></template></div>\n        </div>\n        <div class=\"jk-lijn\"></div>\n        <div class=\"jk-vi\">\n          <span><span class=\"jk-kop jk-in\">Volt. (V):</span> <span class=\"g\">{{ p.volt }}</span></span>\n          <span><span class=\"jk-kop jk-in\">Current (A):</span> <span class=\"g\">{{ p.stroom }}</span></span>\n        </div>\n        <template v-if=\"p.cellen.length\">\n          <div class=\"jk-lijn\"></div>\n          <div class=\"jk-kop\">Cell Voltages (V)</div>\n          <div class=\"jk-cellen\">\n            <div v-for=\"c in p.cellen\" :key=\"c.nr\"><span class=\"jk-nr\">{{ c.nr }}</span><span :style=\"{ color: c.kleur }\">{{ c.v }}</span><span v-if=\"c.bal\" class=\"jk-bal\" title=\"Balanceren\">⇄</span></div>\n          </div>\n          <div class=\"jk-noot\">{{ p.kop.legenda }}</div>\n        </template>\n      </div>\n      <div class=\"jk-kaart\" v-if=\"!p.compact && p.apparaat && p.apparaat.length\">\n        <div class=\"jk-kop\">{{ p.kop.apparaat }}</div>\n        <div class=\"jk-kv\"><template v-for=\"r in p.apparaat\" :key=\"r.l\"><span class=\"l\">{{ r.l }}</span><span class=\"g\">{{ r.v }}</span></template></div>\n      </div>\n      <div class=\"jk-kaart\" data-uitleg=\"jk-sturing\" v-if=\"p.sturing && p.sturing.length\">\n        <div class=\"jk-kop\">{{ p.kop.sturing }}</div>\n        <div class=\"jk-kv\"><template v-for=\"r in p.sturing\" :key=\"r.l\"><span class=\"l\">{{ r.l }}</span><span class=\"g\" :style=\"r.kleur ? { color: r.kleur } : null\">{{ r.v }}</span></template></div>\n      </div>\n      <div class=\"jk-kaart\" v-if=\"!p.compact && p.status && p.status.length\">\n        <div class=\"jk-kop\">{{ p.kop.status }}</div>\n        <div class=\"jk-kv\"><template v-for=\"r in p.status\" :key=\"r.l\"><span class=\"l\">{{ r.l }}</span><span class=\"g\" :style=\"r.kleur ? { color: r.kleur } : null\">{{ r.v }}</span></template></div>\n      </div>\n      <div class=\"jk-kaart\" v-if=\"p.compact && ((p.apparaat && p.apparaat.length) || (p.status && p.status.length))\">\n        <div class=\"jk-kop\">{{ p.kop.apparaatStatus }}</div>\n        <div class=\"jk-kv\"><template v-for=\"r in [...(p.apparaat || []), ...(p.status || [])]\" :key=\"r.l\"><span class=\"l\">{{ r.l }}</span><span class=\"g\" :style=\"r.kleur ? { color: r.kleur } : null\">{{ r.v }}</span></template></div>\n      </div>\n      <div class=\"jk-kaart\" data-uitleg=\"jk-alarmen\" :class=\"{ 'jk-breed': !p.compact }\" v-if=\"p.alarmTegels && p.alarmTegels.length\">\n        <div class=\"jk-kop\">{{ p.kop.alarmen }}</div>\n        <div class=\"jk-alarmen\" :class=\"{ half: p.compact }\">\n          <div v-for=\"a in p.alarmTegels\" :key=\"a.l\" :class=\"'s' + a.s\"><div class=\"l\">{{ a.l }}</div><div class=\"w\">{{ a.tekst }}</div></div>\n        </div>\n      </div>\n      <div class=\"jk-kaart\" data-uitleg=\"jk-historie\" :class=\"{ 'jk-breed': !p.compact }\" v-if=\"p.historie && p.historie.length\">\n        <div class=\"jk-kop\">{{ p.kop.historie }}</div>\n        <div v-if=\"p.compact\" class=\"jk-rtk jk-hist\"><template v-for=\"r in p.historie.flat()\" :key=\"r.l\"><span class=\"l\">{{ r.l }}</span><span class=\"g\">{{ r.v }}<sup>{{ r.u }}</sup></span></template></div>\n        <div v-else class=\"jk-rt\">\n          <div v-for=\"(k, i) in p.historie\" :key=\"i\" class=\"jk-rtk jk-hist\"><template v-for=\"r in k\" :key=\"r.l\"><span class=\"l\">{{ r.l }}</span><span class=\"g\">{{ r.v }}<sup>{{ r.u }}</sup></span></template></div>\n        </div>\n      </div>\n    </div>\n  </div>\n</template>\n<script>\nexport default {\n  computed: { p() { const m = this.msg && this.msg.payload; return m && (m.leeg || m.naam) ? m : null; } }\n};\n</script>\n<style>\n.nrdb-ui-group.jk-groep, .jk-groep .v-card, .jk-groep { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; }\n.jk-pag { font-family: Roboto, Arial, sans-serif; }\n.jk-raster { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }\n.jk-kaart { background: #000; border: 1px solid #1f2a30; border-radius: 6px; padding: 8px 14px 10px; color: #fff; }\n.jk-breed { grid-column: 1 / span 2; }\n@media (max-width: 900px) { .jk-raster { grid-template-columns: 1fr; } .jk-breed { grid-column: auto; } }\n.jk-leeg { font-size: 14px; opacity: 0.8; }\n.jk-kop { display: flex; align-items: center; gap: 8px; font-size: 16px; color: #fff; margin: 0 0 6px; }\n.jk-kop:before { content: \"\"; width: 8px; height: 8px; border-radius: 50%; background: #2ee56b; flex: 0 0 8px; }\n.jk-kop.jk-in { display: inline-flex; margin: 0; }\n.jk-naam { margin-left: auto; font-size: 12px; color: #8b95a5; }\n.jk-pag .g { color: #33e46a; }\n.jk-pag sup { font-size: 10px; margin-left: 1px; }\n.jk-top { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }\n.jk-ring { width: 130px; height: 130px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: 0 0 130px; }\n.jk-ring > div { width: 106px; height: 106px; border-radius: 50%; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; }\n.jk-groot { font-size: 32px; font-weight: 700; color: #33e46a; line-height: 1.1; }\n.jk-groot small { font-size: 16px; }\n.jk-sub { font-size: 11px; color: #aaa; }\n.jk-kv { display: grid; grid-template-columns: max-content max-content; gap: 2px 24px; font-size: 14px; line-height: 1.45; }\n.jk-kv .l { color: #bbb; }\n.jk-sw { display: flex; gap: 8px; margin-top: 8px; max-width: 420px; }\n.jk-sw span { flex: 1; text-align: center; border-radius: 14px; padding: 3px 0; font-size: 12px; border: 1px solid #33e46a; color: #33e46a; }\n.jk-sw span.uit { border-color: #555; color: #888; }\n.jk-rt { display: flex; justify-content: flex-start; gap: 60px; flex-wrap: wrap; }\n.jk-rtk { display: grid; grid-template-columns: 130px 110px; gap: 2px 12px; font-size: 14px; line-height: 1.45; align-items: baseline; }\n.jk-rtk .l { text-align: right; }\n.jk-lijn { height: 1px; background: #222; margin: 8px 0; }\n.jk-vi { display: flex; gap: 60px; font-size: 15px; flex-wrap: wrap; }\n.jk-cellen { display: grid; grid-template-columns: repeat(4, max-content); gap: 4px 56px; font-size: 15px; }\n@media (max-width: 700px) { .jk-cellen { grid-template-columns: repeat(2, 1fr); } }\n.jk-nr { display: inline-block; width: 24px; height: 18px; border-radius: 9px; background: #16495c; color: #cfe; font-size: 11px; text-align: center; line-height: 18px; margin-right: 8px; }\n.jk-bal { color: #fb8c00; margin-left: 6px; font-size: 14px; }\n.jk-noot { font-size: 11px; color: #777; margin-top: 6px; }\n.jk-alarmen { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }\n@media (max-width: 1100px) { .jk-alarmen { grid-template-columns: repeat(4, 1fr); } }\n@media (max-width: 600px) { .jk-alarmen { grid-template-columns: repeat(2, 1fr); } }\n.jk-alarmen > div { border: 1px solid #33e46a55; border-radius: 6px; padding: 4px 8px; font-size: 12px; }\n.jk-alarmen .l { color: #bbb; }\n.jk-alarmen .w { color: #33e46a; font-size: 14px; }\n.jk-alarmen .s1 { border-color: #fb8c0055; } .jk-alarmen .s1 .w { color: #fb8c00; }\n.jk-alarmen .s2 { border-color: #e5534b55; } .jk-alarmen .s2 .w { color: #e5534b; }\n.jk-rtk.jk-hist { grid-template-columns: 190px 120px; }\n.jk-alarmen.half { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }\n.jk-klik { cursor: pointer; user-select: none; }\n.jk-alles { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); column-gap: 24px; row-gap: 2px; margin-top: 6px; font-size: 13px; }\n.jk-alles > div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #1f2a30; padding: 1px 0; min-width: 0; }\n.jk-alles .l { color: #bbb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n.jk-alles .g { color: #33e46a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }\n</style>\n",
+        "storeOutMessages": false,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 690,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b68a000000000081",
+        "type": "function",
+        "z": "b8a0000000000000",
+        "name": "Poort: JK-BMS (JK-stijl)",
+        "func": "// Verversen (build 68): laat gegevens naar het scherm door op het tempo van Instellingen > 8. Verversen. Het verzamelen, meten en\n// sturen loopt gewoon door; alleen het versturen naar de browser wordt beperkt. Gemaakt met tools/verversen/bouw.py.\n// - Een antwoord op een knop of formulier (geen \"tik\" als _msgid) gaat altijd meteen door.\n// - Na een klik op de pagina 8 seconden lang alles, zodat een knop meteen zichtbaar effect heeft.\n// - Bij het openen van de pagina gaan de laatste gegevens meteen mee.\nconst PAGINA = \"jkbms\", RIJ = \"jkbms\", STD = 5, VELDEN = null;\nconst RESS = global.get(\"ress_hoofdschakelaar\"); if (RESS && RESS.aan === false) return null;   // RESS uit: de pagina's tonen alleen die melding (build 69)\nconst nu = Date.now(), inst = global.get(\"verversen\") || {}, sec = Number((inst.scherm || {})[RIJ]) || STD;\nconst open = global.get(\"ress_open\");   // uit 5.0; ontbreekt die, dan altijd versturen\nconst klop = msg.topic === \"ress-ververs\", geopend = klop && (msg.pagina === PAGINA || msg.pagina === \"*\");   // \"*\": een scherm laadt alle pagina's vooraf (build 70)\nlet m = msg;\n// Tellen hoe vaak er iets komt: sommige pagina's sturen alleen bij een wijziging. \"klop\" komt elke 5 s.\nconst tel = context.get(\"tel\") || { k: 0, n: 0 };\nif (klop && !geopend) tel.k++; else if (!klop && String(msg._msgid || \"\").startsWith(\"tik\")) tel.n++;\ncontext.set(\"tel\", tel);\nif (!klop) {\n    if (VELDEN && msg.payload && typeof msg.payload === \"object\") m = Object.assign({}, msg, { payload: Object.fromEntries(VELDEN.map(k => [k, msg.payload[k]])) });\n    if (!String(msg._msgid || \"\").startsWith(\"tik\")) { context.set(\"laatste\", null); context.set(\"wacht\", false); context.set(\"ts\", nu); return m; }\n    context.set(\"laatste\", m); context.set(\"wacht\", true);\n} else {\n    m = context.get(\"laatste\");\n    if (!m || (!geopend && !context.get(\"wacht\"))) return null;\n}\nif (!geopend) {\n    if (inst.alleenOpen !== false && open && !open.alles && !open.paginas.includes(PAGINA)) return null;\n    const vers = open && (open.vers || {})[PAGINA] > nu;\n    if (!vers && nu - (context.get(\"ts\") || 0) < sec * 1000 - 1500) return null;\n}\ncontext.set(\"ts\", nu); context.set(\"wacht\", false);\n// Gemiddelde grootte (b) en het deel van de verversingen dat echt iets oplevert (deel), voor het verwachte dataverbruik in kolom 8\n// De eerste berichten na een herstart kunnen nog bijna leeg zijn: de eerste 10 allemaal meten, en groter telt meteen mee.\nconst keer = (context.get(\"keer\") || 0) + 1;\nif (keer <= 10) context.set(\"keer\", keer);\nif (keer <= 10 || tel.k >= 24) {\n    const deel = tel.k >= 12 ? Math.min(1, tel.n / (tel.k * 5 / Math.min(sec, STD))) : null;\n    if (tel.k >= 24) context.set(\"tel\", { k: 0, n: 0 });\n    const maat = global.get(\"verversen_maat\") || {}, rij = maat[RIJ] = maat[RIJ] || {}, b = JSON.stringify(m.payload === undefined ? null : m.payload).length + 120;\n    const o = rij[node.id] || { b, deel: null }, gem = (x, y) => y === null ? x : x === null ? y : x * 0.8 + y * 0.2;\n    rij[node.id] = { b: Math.round(b > o.b ? b : gem(o.b, b)), n: Math.min(10, keer), deel: deel === null ? o.deel : Math.round(gem(o.deel, deel) * 1000) / 1000 };\n    global.set(\"verversen_maat\", maat);\n}\nreturn Object.assign({}, m);\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 200,
+        "wires": [
+            [
+                "b8a0000000000007"
+            ]
+        ]
+    },
+    {
+        "id": "b68a000000000080",
+        "type": "link in",
+        "z": "b8a0000000000000",
+        "name": "Van Flow 5.0 (8. Verversen)",
+        "links": [
+            "b68a000000000005"
+        ],
+        "x": 55,
+        "y": 30,
+        "wires": [
+            [
+                "b68a000000000081"
+            ]
+        ]
+    },
+    {
+        "id": "b69b9049dd844366",
+        "type": "function",
+        "z": "b8a0000000000000",
+        "name": "Hoofdschakelaar",
+        "func": "// Hoofdschakelaar (build 69, gemaakt met tools/hoofdschakelaar/bouw.py): laatste controle vlak voor een uitgang.\n// Staat RESS uit of is de stand nog niet gelezen, dan gaat er niets naar buiten. Uitzonderingen: het loslaten zelf (msg.loslaten) en\n// opvragen bij de Cerbo (R/...), want het meten loopt door.\nconst H = global.get(\"ress_hoofdschakelaar\");\nif ((H && H.aan === true) || msg.loslaten === true || String(msg.topic || \"\").startsWith(\"R/\")) { if (context.get(\"dicht\")) { context.set(\"dicht\", false); node.status({}); }\n    // Logboek (build 74): elke wijziging die RESS stuurt, met de reden. Alleen de naam van de uitgang en de waarde, nooit een adres of heel bericht\n    const NAAM = \"Naar Cerbo (keepalive)\";\n    if (NAAM) {\n        const v = msg.payload, w = typeof v === \"number\" ? v : typeof v === \"string\" && /\"value\":(-?\\d+(\\.\\d+)?)\\}$/.test(v) ? Number(RegExp.$1) : null, pad = /^W\\/[^/]+\\/(\\w+)\\/\\d+\\/([\\w/]+)$/.exec(String(msg.topic || \"\")), oud = context.get(\"log\") || {}, k = pad ? pad[2] : \"\";\n        if (w !== null && oud[k] !== w) {\n            const L = global.get(\"ress_log\") || []; L.push({ t: Date.now(), s: \"opdracht\", naam: pad ? `${pad[1] === \"evcharger\" ? \"Laadpaal\" : NAAM} ${pad[2]}` : NAAM, van: oud[k] ?? null, naar: w, reden: pad ? \"\" : String((global.get(\"ess_huidige_status\") || {}).omschrijving || \"\").slice(0, 300) });\n            if (L.length > 200) L.splice(0, L.length - 200); global.set(\"ress_log\", L); oud[k] = w; context.set(\"log\", oud);\n        }\n    }\n    return msg;\n}\ncontext.set(\"dicht\", true);\nnode.status({ fill: \"red\", shape: \"ring\", text: \"tegengehouden: \" + (H ? \"RESS staat uit\" : \"stand hoofdschakelaar nog onbekend\") });\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 556,
+        "y": 100,
+        "wires": [
+            [
+                "b8a0000000000003"
+            ]
+        ],
+        "l": false,
+        "info": "voor uitgang"
+    }
+]

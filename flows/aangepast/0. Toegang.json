@@ -1,0 +1,1106 @@
+[
+    {
+        "id": "0ac0000000000001",
+        "type": "tab",
+        "label": "0. Toegang",
+        "disabled": false,
+        "info": "Toegang tot het dashboard: accounts (Beheerder/Gast) met pincode, Authenticator voor beheerders, gasten alleen kijken.\n\nWerkt alleen als de toegangsmodule op de Cerbo staat (cerbo/ress-toegang.js, zie README, hoofdstuk Toegang). De hoofdschakelaar staat standaard UIT: dan is het dashboard zonder inloggen te gebruiken.\n\nNoodtoegang: zet hier de toegang uit als het dashboard niet meer bereikbaar is.",
+        "env": []
+    },
+    {
+        "id": "0ac00000000000c1",
+        "type": "comment",
+        "z": "0ac0000000000001",
+        "name": "Noodtoegang: zet hier de toegang aan of uit als het dashboard niet meer bereikbaar is. Klik op het knopje links van een node.",
+        "info": "",
+        "x": 520,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "0ac00000000000g1",
+        "type": "group",
+        "z": "0ac0000000000001",
+        "name": "0.1 Toegang aan of uit (inloggen)",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "0ac00000000000f1",
+            "0ac00000000000i1",
+            "0ac00000000000i2",
+            "0ac00000000000s1"
+        ],
+        "x": 34,
+        "y": 519,
+        "w": 1092,
+        "h": 142
+    },
+    {
+        "id": "0ac00000000000g2",
+        "type": "group",
+        "z": "0ac0000000000001",
+        "name": "0.2 Schakelaars en vergrendelen (zelfde als Instellingen > 5. Toegang)",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "0ac00000000000f2",
+            "0ac0000000000i2a",
+            "0ac0000000000i2b",
+            "0ac00000000000f3",
+            "0ac0000000000i3a",
+            "0ac0000000000i3b",
+            "0ac00000000000f4",
+            "0ac0000000000i4a",
+            "0ac0000000000i4b",
+            "0ac00000000000s2",
+            "0ac00000000000f5",
+            "0ac0000000000i5a",
+            "0ac0000000000i5b"
+        ],
+        "x": 34,
+        "y": 699,
+        "w": 1092,
+        "h": 482
+    },
+    {
+        "id": "0ac00000000000g3",
+        "type": "group",
+        "z": "0ac0000000000001",
+        "name": "0.3 Koppeling met de flows (taal startscherm, kijken voor gasten, meldingen)",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "0ac00000000000k0",
+            "0ac00000000000k1"
+        ],
+        "x": 34,
+        "y": 1219,
+        "w": 1092,
+        "h": 102
+    },
+    {
+        "id": "0ac00000000000f1",
+        "type": "function",
+        "z": "0ac0000000000001",
+        "g": "0ac00000000000g1",
+        "name": "Hoofdschakelaar Toegang",
+        "func": "// Hoofdschakelaar Toegang: AAN/UIT via de knoppen links, de stand staat in de node-status.\n// Dezelfde regels als Instellingen > 5. Toegang (de toegangsmodule op de Cerbo controleert ze).\nconst T = global.get(\"ressToegang\");\nif (!T) { node.status({ fill: \"grey\", shape: \"ring\", text: \"toegangsmodule niet geïnstalleerd (zie README, Toegang)\" }); return null; }\nif (msg.payload === true || msg.payload === false) {\n    const r = T.zet(\"hoofd\", msg.payload, \"Node-RED\");\n    if (!r.ok) { node.warn(r.fout); node.status({ fill: \"red\", shape: \"ring\", text: r.fout }); return null; }\n}\nconst s = T.status();\nnode.status(s.hoofd ? { fill: \"green\", shape: \"dot\", text: \"AAN · inloggen verplicht\" + (s.pincode ? \"\" : \" (zonder pincode)\") }\n                    : { fill: \"red\", shape: \"dot\", text: \"UIT (standaard) · inloggen uitgeschakeld\" + (s.actieveBeheerders ? \"\" : \" · nog geen beheerder\") });\nreturn { payload: s, topic: \"hoofd\" };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "// Stand bijwerken bij elke wijziging (ook vanuit het dashboard of de app)\nconst T = global.get(\"ressToegang\");\nif (!T) { node.status({ fill: \"grey\", shape: \"ring\", text: \"toegangsmodule niet geïnstalleerd (zie README, Toegang)\" }); } else {\n    const toon = () => { const s = T.status(); node.status(s.hoofd ? { fill: \"green\", shape: \"dot\", text: \"AAN · inloggen verplicht\" + (s.pincode ? \"\" : \" (zonder pincode)\") }                     : { fill: \"red\", shape: \"dot\", text: \"UIT (standaard) · inloggen uitgeschakeld\" + (s.actieveBeheerders ? \"\" : \" · nog geen beheerder\") }); };\n    context.set(\"toon\", toon);\n    T.on(\"wijziging\", toon);\n    toon();\n}",
+        "finalize": "const T = global.get(\"ressToegang\"); const f = context.get(\"toon\");\nif (T && f) T.off(\"wijziging\", f);",
+        "libs": [],
+        "x": 560,
+        "y": 580,
+        "wires": [
+            [
+                "0ac00000000000s1"
+            ]
+        ]
+    },
+    {
+        "id": "0ac00000000000i1",
+        "type": "inject",
+        "z": "0ac0000000000001",
+        "g": "0ac00000000000g1",
+        "name": "Toegang AAN",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 180,
+        "y": 560,
+        "wires": [
+            [
+                "0ac00000000000f1"
+            ]
+        ]
+    },
+    {
+        "id": "0ac00000000000i2",
+        "type": "inject",
+        "z": "0ac0000000000001",
+        "g": "0ac00000000000g1",
+        "name": "Toegang UIT",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "false",
+        "payloadType": "bool",
+        "x": 180,
+        "y": 620,
+        "wires": [
+            [
+                "0ac00000000000f1"
+            ]
+        ]
+    },
+    {
+        "id": "0ac00000000000s1",
+        "type": "function",
+        "z": "0ac0000000000001",
+        "g": "0ac00000000000g1",
+        "name": "Opslaan ress-toegang.json",
+        "func": "// De toegangsmodule bewaart de standen zelf in ress-toegang.json op de Cerbo (naast settings-user.js).\n// Deze node laat zien wanneer dat voor het laatst gebeurde.\nconst tz = global.get(\"ess_tijdzone\") || \"Europe/Amsterdam\";\nconst t = new Date().toLocaleTimeString(\"nl-NL\", { timeZone: tz, hour: \"2-digit\", minute: \"2-digit\" });\nnode.status({ fill: \"green\", shape: \"dot\", text: \"opgeslagen \" + t });\nreturn null;",
+        "outputs": 0,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "0ac00000000000f2",
+        "type": "function",
+        "z": "0ac0000000000001",
+        "g": "0ac00000000000g2",
+        "name": "Pincode vragen",
+        "func": "// Pincode vragen: AAN/UIT via de knoppen links, de stand staat in de node-status.\n// Dezelfde regels als Instellingen > 5. Toegang (de toegangsmodule op de Cerbo controleert ze).\nconst T = global.get(\"ressToegang\");\nif (!T) { node.status({ fill: \"grey\", shape: \"ring\", text: \"toegangsmodule niet geïnstalleerd (zie README, Toegang)\" }); return null; }\nif (msg.payload === true || msg.payload === false) {\n    const r = T.zet(\"pincode\", msg.payload, \"Node-RED\");\n    if (!r.ok) { node.warn(r.fout); node.status({ fill: \"red\", shape: \"ring\", text: r.fout }); return null; }\n}\nconst s = T.status();\nnode.status(s.pincode ? { fill: \"green\", shape: \"dot\", text: `AAN · ${s.accounts} account(s)` } : { fill: \"yellow\", shape: \"ring\", text: `UIT · ${s.accounts} account(s)` });\nreturn { payload: s, topic: \"pincode\" };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "// Stand bijwerken bij elke wijziging (ook vanuit het dashboard of de app)\nconst T = global.get(\"ressToegang\");\nif (!T) { node.status({ fill: \"grey\", shape: \"ring\", text: \"toegangsmodule niet geïnstalleerd (zie README, Toegang)\" }); } else {\n    const toon = () => { const s = T.status(); node.status(s.pincode ? { fill: \"green\", shape: \"dot\", text: `AAN · ${s.accounts} account(s)` } : { fill: \"yellow\", shape: \"ring\", text: `UIT · ${s.accounts} account(s)` }); };\n    context.set(\"toon\", toon);\n    T.on(\"wijziging\", toon);\n    toon();\n}",
+        "finalize": "const T = global.get(\"ressToegang\"); const f = context.get(\"toon\");\nif (T && f) T.off(\"wijziging\", f);",
+        "libs": [],
+        "x": 560,
+        "y": 760,
+        "wires": [
+            [
+                "0ac00000000000s2"
+            ]
+        ]
+    },
+    {
+        "id": "0ac0000000000i2a",
+        "type": "inject",
+        "z": "0ac0000000000001",
+        "g": "0ac00000000000g2",
+        "name": "Pincode vragen AAN",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 190,
+        "y": 740,
+        "wires": [
+            [
+                "0ac00000000000f2"
+            ]
+        ]
+    },
+    {
+        "id": "0ac0000000000i2b",
+        "type": "inject",
+        "z": "0ac0000000000001",
+        "g": "0ac00000000000g2",
+        "name": "Pincode vragen UIT",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "false",
+        "payloadType": "bool",
+        "x": 190,
+        "y": 780,
+        "wires": [
+            [
+                "0ac00000000000f2"
+            ]
+        ]
+    },
+    {
+        "id": "0ac00000000000f3",
+        "type": "function",
+        "z": "0ac0000000000001",
+        "g": "0ac00000000000g2",
+        "name": "Authenticator",
+        "func": "// Authenticator: AAN/UIT via de knoppen links, de stand staat in de node-status.\n// Dezelfde regels als Instellingen > 5. Toegang (de toegangsmodule op de Cerbo controleert ze).\nconst T = global.get(\"ressToegang\");\nif (!T) { node.status({ fill: \"grey\", shape: \"ring\", text: \"toegangsmodule niet geïnstalleerd (zie README, Toegang)\" }); return null; }\nif (msg.payload === true || msg.payload === false) {\n    const r = T.zet(\"auth\", msg.payload, \"Node-RED\");\n    if (!r.ok) { node.warn(r.fout); node.status({ fill: \"red\", shape: \"ring\", text: r.fout }); return null; }\n}\nconst s = T.status();\nnode.status(s.auth ? { fill: \"green\", shape: \"dot\", text: `AAN · ${s.authenticators} code(s) actief` } : { fill: \"yellow\", shape: \"ring\", text: `UIT · ${s.authenticators} code(s) actief` });\nreturn { payload: s, topic: \"auth\" };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "// Stand bijwerken bij elke wijziging (ook vanuit het dashboard of de app)\nconst T = global.get(\"ressToegang\");\nif (!T) { node.status({ fill: \"grey\", shape: \"ring\", text: \"toegangsmodule niet geïnstalleerd (zie README, Toegang)\" }); } else {\n    const toon = () => { const s = T.status(); node.status(s.auth ? { fill: \"green\", shape: \"dot\", text: `AAN · ${s.authenticators} code(s) actief` } : { fill: \"yellow\", shape: \"ring\", text: `UIT · ${s.authenticators} code(s) actief` }); };\n    context.set(\"toon\", toon);\n    T.on(\"wijziging\", toon);\n    toon();\n}",
+        "finalize": "const T = global.get(\"ressToegang\"); const f = context.get(\"toon\");\nif (T && f) T.off(\"wijziging\", f);",
+        "libs": [],
+        "x": 560,
+        "y": 880,
+        "wires": [
+            [
+                "0ac00000000000s2"
+            ]
+        ]
+    },
+    {
+        "id": "0ac0000000000i3a",
+        "type": "inject",
+        "z": "0ac0000000000001",
+        "g": "0ac00000000000g2",
+        "name": "Authenticator AAN",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 190,
+        "y": 860,
+        "wires": [
+            [
+                "0ac00000000000f3"
+            ]
+        ]
+    },
+    {
+        "id": "0ac0000000000i3b",
+        "type": "inject",
+        "z": "0ac0000000000001",
+        "g": "0ac00000000000g2",
+        "name": "Authenticator UIT",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "false",
+        "payloadType": "bool",
+        "x": 190,
+        "y": 900,
+        "wires": [
+            [
+                "0ac00000000000f3"
+            ]
+        ]
+    },
+    {
+        "id": "0ac00000000000f4",
+        "type": "function",
+        "z": "0ac0000000000001",
+        "g": "0ac00000000000g2",
+        "name": "Gastaccounts toestaan",
+        "func": "// Gastaccounts toestaan: AAN/UIT via de knoppen links, de stand staat in de node-status.\n// Dezelfde regels als Instellingen > 5. Toegang (de toegangsmodule op de Cerbo controleert ze).\nconst T = global.get(\"ressToegang\");\nif (!T) { node.status({ fill: \"grey\", shape: \"ring\", text: \"toegangsmodule niet geïnstalleerd (zie README, Toegang)\" }); return null; }\nif (msg.payload === true || msg.payload === false) {\n    const r = T.zet(\"gast\", msg.payload, \"Node-RED\");\n    if (!r.ok) { node.warn(r.fout); node.status({ fill: \"red\", shape: \"ring\", text: r.fout }); return null; }\n}\nconst s = T.status();\nnode.status(s.gast ? { fill: \"green\", shape: \"dot\", text: `AAN · ${s.gasten} gast(en)` } : { fill: \"yellow\", shape: \"ring\", text: `UIT · ${s.gasten} gast(en)` });\nreturn { payload: s, topic: \"gast\" };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "// Stand bijwerken bij elke wijziging (ook vanuit het dashboard of de app)\nconst T = global.get(\"ressToegang\");\nif (!T) { node.status({ fill: \"grey\", shape: \"ring\", text: \"toegangsmodule niet geïnstalleerd (zie README, Toegang)\" }); } else {\n    const toon = () => { const s = T.status(); node.status(s.gast ? { fill: \"green\", shape: \"dot\", text: `AAN · ${s.gasten} gast(en)` } : { fill: \"yellow\", shape: \"ring\", text: `UIT · ${s.gasten} gast(en)` }); };\n    context.set(\"toon\", toon);\n    T.on(\"wijziging\", toon);\n    toon();\n}",
+        "finalize": "const T = global.get(\"ressToegang\"); const f = context.get(\"toon\");\nif (T && f) T.off(\"wijziging\", f);",
+        "libs": [],
+        "x": 560,
+        "y": 1000,
+        "wires": [
+            [
+                "0ac00000000000s2"
+            ]
+        ]
+    },
+    {
+        "id": "0ac0000000000i4a",
+        "type": "inject",
+        "z": "0ac0000000000001",
+        "g": "0ac00000000000g2",
+        "name": "Gastaccounts AAN",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 190,
+        "y": 980,
+        "wires": [
+            [
+                "0ac00000000000f4"
+            ]
+        ]
+    },
+    {
+        "id": "0ac0000000000i4b",
+        "type": "inject",
+        "z": "0ac0000000000001",
+        "g": "0ac00000000000g2",
+        "name": "Gastaccounts UIT",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "false",
+        "payloadType": "bool",
+        "x": 190,
+        "y": 1020,
+        "wires": [
+            [
+                "0ac00000000000f4"
+            ]
+        ]
+    },
+    {
+        "id": "0ac00000000000f5",
+        "type": "function",
+        "z": "0ac0000000000001",
+        "g": "0ac00000000000g2",
+        "name": "Automatisch vergrendelen",
+        "func": "// Automatisch vergrendelen na 5, 10, 15, 30 of 60 minuten zonder activiteit, of nooit (0).\n// Kiezen kan in Instellingen > 5. Toegang; de knoppen links zijn voor noodgevallen. De stand staat in de node-status.\n// Langer dan 1 uur vergrendeld = bij ontgrendelen ook de Authenticator-code (als die aan staat).\nconst T = global.get(\"ressToegang\");\nif (!T) { node.status({ fill: \"grey\", shape: \"ring\", text: \"toegangsmodule niet ge\\u00efnstalleerd (zie README, Toegang)\" }); return null; }\nif (typeof T.zetVergrendelMin !== \"function\") { node.status({ fill: \"red\", shape: \"ring\", text: \"ress-toegang.js is te oud, zet versie 1.1.0 (build 55) op de Cerbo\" }); return null; }\nif (typeof msg.payload === \"number\") {\n    const r = T.zetVergrendelMin(msg.payload, \"Node-RED\");\n    if (!r.ok) { node.warn(r.fout); node.status({ fill: \"red\", shape: \"ring\", text: r.fout }); return null; }\n}\nconst s = T.status(); const vg = s.vergrendeld ? ` · ${s.vergrendeld} vergrendeld` : \"\";\nnode.status(!s.pincode ? { fill: \"grey\", shape: \"ring\", text: `${s.vergrendelMin ? \"na \" + s.vergrendelMin + \" min\" : \"nooit\"} (werkt alleen met Pincode vragen AAN)` }\n    : s.vergrendelMin ? { fill: \"green\", shape: \"dot\", text: `na ${s.vergrendelMin} min zonder activiteit${vg}` } : { fill: \"yellow\", shape: \"ring\", text: `nooit (alleen met de knop Vergrendelen)${vg}` });\nreturn { payload: s, topic: \"vergrendelMin\" };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "// Stand bijwerken bij elke wijziging (ook vanuit het dashboard of de app) en elke minuut (vergrendelde sessies)\nconst T = global.get(\"ressToegang\");\nif (!T || typeof T.zetVergrendelMin !== \"function\") { node.status({ fill: \"grey\", shape: \"ring\", text: T ? \"ress-toegang.js is te oud (build 55 nodig)\" : \"toegangsmodule niet ge\\u00efnstalleerd (zie README, Toegang)\" }); } else {\n    const toon = () => { const s = T.status(); const vg = s.vergrendeld ? ` · ${s.vergrendeld} vergrendeld` : \"\"; node.status(!s.pincode ? { fill: \"grey\", shape: \"ring\", text: `${s.vergrendelMin ? \"na \" + s.vergrendelMin + \" min\" : \"nooit\"} (werkt alleen met Pincode vragen AAN)` }     : s.vergrendelMin ? { fill: \"green\", shape: \"dot\", text: `na ${s.vergrendelMin} min zonder activiteit${vg}` } : { fill: \"yellow\", shape: \"ring\", text: `nooit (alleen met de knop Vergrendelen)${vg}` }); };\n    context.set(\"toon\", toon);\n    context.set(\"klok\", setInterval(toon, 60000));\n    T.on(\"wijziging\", toon);\n    toon();\n}",
+        "finalize": "const T = global.get(\"ressToegang\"); const f = context.get(\"toon\");\nif (T && f) T.off(\"wijziging\", f);\nclearInterval(context.get(\"klok\"));",
+        "libs": [],
+        "x": 560,
+        "y": 1120,
+        "wires": [
+            [
+                "0ac00000000000s2"
+            ]
+        ]
+    },
+    {
+        "id": "0ac0000000000i5a",
+        "type": "inject",
+        "z": "0ac0000000000001",
+        "g": "0ac00000000000g2",
+        "name": "Vergrendelen na 15 min",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "15",
+        "payloadType": "num",
+        "x": 190,
+        "y": 1100,
+        "wires": [
+            [
+                "0ac00000000000f5"
+            ]
+        ]
+    },
+    {
+        "id": "0ac0000000000i5b",
+        "type": "inject",
+        "z": "0ac0000000000001",
+        "g": "0ac00000000000g2",
+        "name": "Vergrendelen nooit",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "0",
+        "payloadType": "num",
+        "x": 190,
+        "y": 1140,
+        "wires": [
+            [
+                "0ac00000000000f5"
+            ]
+        ]
+    },
+    {
+        "id": "0ac00000000000s2",
+        "type": "function",
+        "z": "0ac0000000000001",
+        "g": "0ac00000000000g2",
+        "name": "Opslaan ress-toegang.json",
+        "func": "// De toegangsmodule bewaart de standen zelf in ress-toegang.json op de Cerbo (naast settings-user.js).\n// Deze node laat zien wanneer dat voor het laatst gebeurde.\nconst tz = global.get(\"ess_tijdzone\") || \"Europe/Amsterdam\";\nconst t = new Date().toLocaleTimeString(\"nl-NL\", { timeZone: tz, hour: \"2-digit\", minute: \"2-digit\" });\nnode.status({ fill: \"green\", shape: \"dot\", text: \"opgeslagen \" + t });\nreturn null;",
+        "outputs": 0,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 880,
+        "wires": []
+    },
+    {
+        "id": "0ac00000000000k0",
+        "type": "inject",
+        "z": "0ac0000000000001",
+        "g": "0ac00000000000g3",
+        "name": "Start en elke minuut",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "60",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "3",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 200,
+        "y": 1270,
+        "wires": [
+            [
+                "0ac00000000000k1"
+            ]
+        ]
+    },
+    {
+        "id": "0ac00000000000k1",
+        "type": "function",
+        "z": "0ac0000000000001",
+        "g": "0ac00000000000g3",
+        "name": "Toegang: taal, kijken en meldingen",
+        "func": "// Startscherm in de taal van het dashboard (ui_taal), de widgets die gasten wel mogen gebruiken en wat gebruikers niet mogen:\n// taalkeuze (5.0), periode in Statistieken (3.0) en de paginadetectie (4.0). Al het andere van gasten gooit de server weg.\nconst T = global.get(\"ressToegang\");\nif (!T) { node.status({ fill: \"grey\", shape: \"ring\", text: \"toegangsmodule niet geïnstalleerd (zie README, Toegang)\" }); return null; }\nT.zetTaal(global.get(\"ui_taal\") || \"nl\");\n// Buildnummer onderin het startscherm (build 64, toegangsmodule 1.2.4 of nieuwer). De regel hieronder zet tools/alle-flows.py bij elke build.\nconst ESS_BUILD = \"Pre-release 1.0.0 · Build 78 · Release 31-12-2026\"; // ESS_BUILD\nglobal.set(\"ess_build\", ESS_BUILD);\nif (typeof T.zetBuild === \"function\") T.zetBuild(ESS_BUILD);\nT.kijkWidgets([\"adf10dd5393ec239\", \"b3a0000000000001\", \"081d29e402eb30bc\", \"b50a000000000002\"]);   // laatste: teksten van de handleiding opvragen\n// Rol Gebruiker (build 56): mag bedienen, maar niet de widgets van Instellingen (formulieren, locatie/VRM, 5. Toegang).\n// Nieuwe widget in Instellingen? Zet zijn id hier bij.\nif (typeof T.beheerWidgets === \"function\") T.beheerWidgets([\"4e879b16b665a085\", \"9c9d6a914c38fbdf\", \"c699a41c7d7d1d5b\", \"4e8b2d6a1f9c7053\", \"2a6c8e0f4b1d3957\", \"6d0f2b4a8c1e3975\", \"a7c1e5f90b3d2301\", \"a7c1e5f90b3d2304\", \"a7c1e5f90b3d2320\", \"b78b000000000003\", \"b75a000000000022\", \"b75a000000000011\", \"b74c000000000011\", \"b68a000000000061\",\n    \"b9a0000000000009\", \"b70a000000000013\"]);   // Accugezondheid (9.0): leersessie en overnemen alleen voor beheerders, kijken mag iedereen; b70a: Snel instellen en de toegangsmodule (build 73)\nconst s = T.status();\nnode.status({ fill: s.hoofd ? \"green\" : \"grey\", shape: \"dot\", text: `module ${s.versie}${typeof T.zetBuild === \"function\" ? \"\" : \" (buildnummer op het startscherm vanaf 1.2.4)\"} · ${s.sessies} ingelogd${s.openAanvragen ? \" · \" + s.openAanvragen + \" aanvraag/aanvragen\" : \"\"} · taal ${global.get(\"ui_taal\") || \"nl\"}` });\nreturn null;",
+        "outputs": 0,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "// Meldingen van de toegangsmodule (accounts, Authenticator, schakelaars, blokkades) in de centrale meldingenlijst\nconst T = global.get(\"ressToegang\");\nif (T) {\n    const f = (m) => {\n        const lijst = global.get(\"ess_meldingen\") || [];\n        lijst.unshift({ ts: Date.now(), bron: \"Toegang\", niveau: m.niveau || \"info\", tekst: m.tekst });\n        global.set(\"ess_meldingen\", lijst.slice(0, 50));\n    };\n    context.set(\"melding\", f);\n    T.on(\"melding\", f);\n}",
+        "finalize": "const T = global.get(\"ressToegang\"); const f = context.get(\"melding\");\nif (T && f) T.off(\"melding\", f);",
+        "libs": [],
+        "x": 560,
+        "y": 1270,
+        "wires": []
+    },
+    {
+        "id": "b69a000000000001",
+        "type": "group",
+        "z": "0ac0000000000001",
+        "name": "0.0 HOOFDSCHAKELAAR RESS: hele dashboard en alle functies",
+        "style": {
+            "label": true,
+            "stroke": "#d32f2f",
+            "fill": "#ffcdd2",
+            "fill-opacity": "0.3",
+            "color": "#b71c1c"
+        },
+        "nodes": [
+            "b69a000000000010",
+            "b69a000000000011",
+            "b69a000000000012",
+            "b69a000000000013",
+            "b69a000000000014",
+            "b69a000000000020",
+            "b69a000000000021",
+            "b69a000000000022",
+            "b69a000000000023",
+            "b69a000000000024",
+            "b69a000000000015",
+            "b69a000000000016",
+            "b69a000000000025",
+            "b69a000000000017",
+            "b69a000000000026",
+            "b69a000000000031",
+            "b69a000000000032",
+            "b69a000000000033",
+            "b69a000000000034",
+            "b69a000000000035"
+        ],
+        "x": 34,
+        "y": 79,
+        "w": 1452,
+        "h": 382
+    },
+    {
+        "id": "b69a000000000010",
+        "type": "inject",
+        "z": "0ac0000000000001",
+        "name": "RESS AAN",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "0.1",
+        "topic": "aan",
+        "x": 160,
+        "y": 140,
+        "wires": [
+            [
+                "b69a000000000020"
+            ]
+        ],
+        "g": "b69a000000000001"
+    },
+    {
+        "id": "b69a000000000011",
+        "type": "inject",
+        "z": "0ac0000000000001",
+        "name": "RESS UIT",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "0.1",
+        "topic": "uit",
+        "x": 160,
+        "y": 200,
+        "wires": [
+            [
+                "b69a000000000020"
+            ]
+        ],
+        "g": "b69a000000000001"
+    },
+    {
+        "id": "b69a000000000012",
+        "type": "inject",
+        "z": "0ac0000000000001",
+        "name": "Bij start: stand lezen",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0",
+        "topic": "bestand",
+        "x": 180,
+        "y": 260,
+        "wires": [
+            [
+                "b69a000000000013"
+            ]
+        ],
+        "g": "b69a000000000001"
+    },
+    {
+        "id": "b69a000000000013",
+        "type": "file in",
+        "z": "0ac0000000000001",
+        "name": "ress_hoofdschakelaar.json",
+        "filename": "/data/home/nodered/.node-red/ress_hoofdschakelaar.json",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": true,
+        "encoding": "utf8",
+        "allProps": false,
+        "x": 440,
+        "y": 260,
+        "wires": [
+            [
+                "b69a000000000020"
+            ]
+        ],
+        "g": "b69a000000000001"
+    },
+    {
+        "id": "b69a000000000014",
+        "type": "catch",
+        "z": "0ac0000000000001",
+        "name": "Bestand is er nog niet (eerste keer)",
+        "scope": [
+            "b69a000000000013"
+        ],
+        "uncaught": false,
+        "x": 250,
+        "y": 300,
+        "wires": [
+            []
+        ],
+        "g": "b69a000000000001"
+    },
+    {
+        "id": "b69a000000000020",
+        "type": "function",
+        "z": "0ac0000000000001",
+        "name": "Hoofdschakelaar RESS",
+        "func": "// Hoofdschakelaar RESS (build 69). UIT = RESS stuurt, plant en haalt niets meer op; Victron regelt de accu zelf en de statistieken meten door.\n// Knoppen: topic \"aan\" of \"uit\". Bij het starten van Node-RED: topic \"bestand\" met de bewaarde stand.\n// Stand in global ress_hoofdschakelaar { aan, uitSinds }. Ontbreekt die (nog niet gelezen), dan stuurt RESS ook niets.\n// Geen bestand = AAN (de eerste keer). Een onleesbaar bestand = UIT, met een melding.\n// Uitgangen: 1 bestand bewaren  2 loslaten en controleren  3 RESS / Dynamic ESS terug zoals het was (1.0)  4 prijzen ophalen (2.0)\nconst nu = Date.now(), H = global.get(\"ress_hoofdschakelaar\") || null;\nconst TZ = global.get(\"ess_tijdzone\") || \"Europe/Amsterdam\";\nconst meld = (niveau, tekst) => { const l = global.get(\"ess_meldingen\") || []; l.unshift({ ts: nu, bron: \"Hoofdschakelaar\", niveau, tekst }); global.set(\"ess_meldingen\", l.slice(0, 50)); };\nconst bewaar = (o) => ({ payload: JSON.stringify(o) });\nconst toon = (h, extra) => node.status(h.aan ? { fill: \"green\", shape: \"dot\", text: \"AAN · RESS stuurt\" }\n    : { fill: \"red\", shape: \"dot\", text: `UIT sinds ${new Date(h.uitSinds).toLocaleString(\"nl-NL\", { timeZone: TZ, day: \"2-digit\", month: \"2-digit\", hour: \"2-digit\", minute: \"2-digit\", hour12: false }).replace(\",\", \"\")} · Victron regelt zelf${extra || \"\"}` });\nconst zetUit = (sinds, losgelaten) => { const h = { aan: false, uitSinds: sinds }; global.set(\"ress_hoofdschakelaar\", h); global.set(\"ress_losgelaten\", losgelaten ? { klaar: true, ts: losgelaten, waarden: [] } : { klaar: false, ts: null, waarden: [] }); return h; };\n\nif (msg.topic === \"bestand\") {\n    if (H) { toon(H); return null; }   // deploy zonder herstart: de stand is al bekend\n    let b = null, fout = \"\";\n    if (msg.error) { if (!/ENOENT|no such file/i.test(String(msg.error.code || \"\") + \" \" + String(msg.error.message || msg.error))) fout = \"niet te lezen\"; }\n    else { try { b = JSON.parse(msg.payload); if (!b || typeof b.aan !== \"boolean\") throw 0; } catch (e) { b = null; fout = \"beschadigd\"; } }\n    if (fout) {\n        const h = zetUit(nu, null); toon(h, ` · bestand ${fout}`);\n        meld(\"fout\", `Het bestand van de hoofdschakelaar is ${fout}: RESS staat voor de zekerheid uit. Zet hem aan in Node-RED, tabblad 0. Toegang`);\n        return [null, { topic: \"loslaten\" }, null, null];\n    }\n    if (!b || b.aan) { const h = { aan: true, uitSinds: null }; global.set(\"ress_hoofdschakelaar\", h); toon(h); return null; }\n    if (typeof b.dess === \"boolean\") global.set(\"ess_ingeschakeld\", b.dess);   // keuze van vóór het uitzetten, voor RESS AAN\n    toon(zetUit(Number(b.uitSinds) || nu, Number(b.losgelaten) || null));\n    return [null, { topic: \"loslaten\" }, null, null];\n}\nif (msg.topic === \"uit\") {\n    if (H && H.aan === false) { toon(H); return [null, { topic: \"loslaten\" }, null, null]; }\n    const ov = global.get(\"handmatige_override\");\n    // Stond Dynamic ESS vóór een handmatige stand aan, dan is dat de keuze die bij RESS AAN terugkomt\n    if (ov && ov.actief && typeof ov.essVoorOverride === \"boolean\") global.set(\"ess_ingeschakeld\", ov.essVoorOverride);\n    const h = zetUit(nu, null);          // eerst alle sturing dicht, dan pas loslaten\n    global.set(\"handmatige_override\", null);\n    global.set(\"ress_uit_timer\", null);\n    meld(\"waarschuwing\", \"RESS is uitgezet met de hoofdschakelaar: Victron regelt de accu zelf\");\n    toon(h);\n    return [bewaar({ aan: false, uitSinds: h.uitSinds, dess: global.get(\"ess_ingeschakeld\"), losgelaten: null }), { topic: \"loslaten\" }, null, null];\n}\nif (msg.topic === \"aan\") {\n    if (H && H.aan) { toon(H); return null; }\n    const h = { aan: true, uitSinds: null };\n    // De sturing wacht nog 20 s (2.0), zodat prijzen en planning er eerst zijn\n    global.set(\"ress_aan_sinds\", nu); global.set(\"ress_hoofdschakelaar\", h); global.set(\"ress_losgelaten\", null); global.set(\"ress_uit_timer\", null);\n    meld(\"info\", \"RESS is aangezet met de hoofdschakelaar\");\n    toon(h);\n    return [bewaar({ aan: true, uitSinds: null }), { topic: \"stop\" }, { payload: global.get(\"ess_ingeschakeld\") === true }, { topic: \"handmatig\" }];\n}\nreturn null;\n",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 170,
+        "wires": [
+            [
+                "b69a000000000021"
+            ],
+            [
+                "b69a000000000022"
+            ],
+            [
+                "b69a000000000023"
+            ],
+            [
+                "b69a000000000024"
+            ]
+        ],
+        "g": "b69a000000000001"
+    },
+    {
+        "id": "b69a000000000021",
+        "type": "file",
+        "z": "0ac0000000000001",
+        "name": "Bewaar ress_hoofdschakelaar.json",
+        "filename": "/data/home/nodered/.node-red/ress_hoofdschakelaar.json",
+        "filenameType": "str",
+        "appendNewline": false,
+        "createDir": true,
+        "overwriteFile": "true",
+        "encoding": "utf8",
+        "x": 870,
+        "y": 120,
+        "wires": [
+            []
+        ],
+        "g": "b69a000000000001"
+    },
+    {
+        "id": "b69a000000000022",
+        "type": "function",
+        "z": "0ac0000000000001",
+        "name": "Veilig loslaten en controleren",
+        "func": "// Veilig loslaten (build 69): na RESS UIT de waarden die RESS op de Cerbo zet één keer terug naar rust, en teruglezen tot ze kloppen.\n// Daarna schrijft RESS niets meer, zodat je ze zelf op de Cerbo kunt wijzigen. Staat Dynamic ESS aan, dan schrijft RESS niets.\n// Uitgangen: 1 grid setpoint  2 Min SoC  3 max laadvermogen  4 max omvormervermogen  5 DVCC max laadstroom  6 bewaren\nconst nu = Date.now(), H = global.get(\"ress_hoofdschakelaar\"), uit = [null, null, null, null, null, null];\nif (!H || H.aan !== false) { context.set(\"w\", null); node.status(H ? { fill: \"grey\", shape: \"ring\", text: \"RESS staat aan\" } : { fill: \"yellow\", shape: \"ring\", text: \"wacht op de stand\" }); return null; }\nconst klaarTot = global.get(\"ress_losgelaten\") || {};\nif (klaarTot.klaar) { context.set(\"w\", null); node.status({ fill: \"green\", shape: \"dot\", text: klaarTot.dess ? \"Dynamic ESS staat aan: niets geschreven\" : \"losgelaten\" + (klaarTot.waarden && klaarTot.waarden.length ? `: ${klaarTot.waarden.filter(x => x.ok).length} van ${klaarTot.waarden.length} waarden bevestigd` : \"\") }); return null; }\nconst D = global.get(\"dess_cerbo\"), w = context.get(\"w\") || { sinds: nu, ts: {}, gemeld: false };\nconst klaar = (o) => {\n    global.set(\"ress_losgelaten\", Object.assign({ klaar: true, ts: nu, waarden: [] }, o)); context.set(\"w\", null);\n    uit[5] = { payload: JSON.stringify({ aan: false, uitSinds: H.uitSinds, dess: global.get(\"ess_ingeschakeld\"), losgelaten: nu }) };\n};\nif (!D && nu - w.sinds < 30000) { context.set(\"w\", w); node.status({ fill: \"yellow\", shape: \"ring\", text: \"wacht op de stand van Dynamic ESS\" }); return null; }\nif (D && D.mode !== 0) { klaar({ dess: true }); node.status({ fill: \"green\", shape: \"dot\", text: \"Dynamic ESS staat aan: niets geschreven\" }); return uit; }\n\nconst vi = global.get(\"victron_blok_instellingen\") || {}, gx = global.get(\"gx_limieten\") || {}, terug = global.get(\"gx_teruglezen\") || {};\nconst g = (x) => x === null || x === undefined || x === \"\" || !Number.isFinite(Number(x)) ? null : Number(x);\nconst sp = g(vi.neutraalDessSetpointW), ms = g(vi.dessMinSocPct);\nconst lijst = [\n    { k: \"setpoint\", naam: \"Grid setpoint\", doel: sp !== null && Math.abs(sp) <= 2000 ? Math.round(sp) : -50, nu: g(terug.setpoint) },\n    { k: \"minSoc\", naam: \"Min SoC\", doel: Math.min(100, Math.max(5, Math.round(ms === null ? 10 : ms))), nu: g(terug.minSoc) },\n    { k: \"laadW\", naam: \"Max laadvermogen\", doel: g(vi.gxPlafondLaadW), nu: g(gx.maxChargePower) },\n    { k: \"omvW\", naam: \"Max omvormervermogen\", doel: g(vi.gxPlafondOmvormerW), nu: g(gx.maxDischargePower) },\n    { k: \"dvccA\", naam: \"DVCC max laadstroom\", doel: g(vi.gxPlafondDvccA), nu: g(gx.dvccMaxChargeCurrent) },\n];\nconst waarden = lijst.map((x, i) => {\n    if (x.doel === null) return { naam: x.naam, ok: false, onbekend: true };   // plafond onbekend: niet schrijven, wel tonen\n    // Pas goed als er geschreven is en de waarde daarna minstens 10 s klopt; anders elke 15 s opnieuw\n    const ok = w.ts[x.k] && nu - w.ts[x.k] > 10000 && x.nu !== null && Math.abs(x.nu - x.doel) < 0.6;\n    if (!ok && (!w.ts[x.k] || nu - w.ts[x.k] > 14000)) { uit[i] = { payload: x.doel }; w.ts[x.k] = nu; }\n    return { naam: x.naam, ok: !!ok };\n});\nconst open = waarden.filter(x => !x.ok && !x.onbekend), onb = waarden.filter(x => x.onbekend);\nif (!open.length) {\n    klaar({ waarden });\n    if (onb.length) { const l = global.get(\"ess_meldingen\") || []; l.unshift({ ts: nu, bron: \"Hoofdschakelaar\", niveau: \"waarschuwing\", tekst: `Niet teruggezet, want de gewone waarde is onbekend: ${onb.map(x => x.naam).join(\", \")}. Controleer dit op de Cerbo` }); global.set(\"ess_meldingen\", l.slice(0, 50)); }\n    node.status({ fill: onb.length ? \"yellow\" : \"green\", shape: \"dot\", text: `losgelaten: ${waarden.length - onb.length} van ${waarden.length} waarden bevestigd${onb.length ? \" · onbekend: \" + onb.map(x => x.naam).join(\", \") : \"\"}` });\n    return uit;\n}\nconst traag = nu - w.sinds > 120000, tekst = open.map(x => x.naam).join(\", \");\nif (traag && !w.gemeld) { w.gemeld = true; const l = global.get(\"ess_meldingen\") || []; l.unshift({ ts: nu, bron: \"Hoofdschakelaar\", niveau: \"fout\", tekst: `RESS staat uit, maar deze waarden zijn nog niet teruggezet: ${tekst}. RESS blijft het proberen` }); global.set(\"ess_meldingen\", l.slice(0, 50)); }\nglobal.set(\"ress_losgelaten\", { klaar: false, ts: null, traag, waarden }); context.set(\"w\", w);\nnode.status({ fill: traag ? \"red\" : \"yellow\", shape: traag ? \"dot\" : \"ring\", text: `${traag ? \"NIET GELUKT, probeert opnieuw\" : \"bezig\"}: ${tekst}` });\nreturn uit;\n",
+        "outputs": 6,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 870,
+        "y": 200,
+        "wires": [
+            [
+                "b69a000000000031"
+            ],
+            [
+                "b69a000000000032"
+            ],
+            [
+                "b69a000000000033"
+            ],
+            [
+                "b69a000000000034"
+            ],
+            [
+                "b69a000000000035"
+            ],
+            [
+                "b69a000000000021"
+            ]
+        ],
+        "g": "b69a000000000001"
+    },
+    {
+        "id": "b69a000000000023",
+        "type": "link out",
+        "z": "0ac0000000000001",
+        "name": "Naar Flow 1.0 (RESS / Dynamic ESS zoals het was)",
+        "mode": "link",
+        "links": [
+            "acb168d659c34e78"
+        ],
+        "x": 755,
+        "y": 260,
+        "wires": [],
+        "g": "b69a000000000001"
+    },
+    {
+        "id": "b69a000000000024",
+        "type": "link out",
+        "z": "0ac0000000000001",
+        "name": "Naar Flow 2.0 (Prijzen ophalen)",
+        "mode": "link",
+        "links": [
+            "3588e67d37c4d2fe"
+        ],
+        "x": 755,
+        "y": 300,
+        "wires": [],
+        "g": "b69a000000000001"
+    },
+    {
+        "id": "b69a000000000015",
+        "type": "inject",
+        "z": "0ac0000000000001",
+        "name": "Elke 15 s",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "15",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "4",
+        "topic": "loslaten",
+        "x": 860,
+        "y": 260,
+        "wires": [
+            [
+                "b69a000000000022"
+            ]
+        ],
+        "g": "b69a000000000001"
+    },
+    {
+        "id": "b69a000000000016",
+        "type": "victron-input-custom",
+        "z": "0ac0000000000001",
+        "outputs": 1,
+        "service": "com.victronenergy.settings",
+        "path": "/Settings/DynamicEss/Mode",
+        "serviceObj": {
+            "service": "com.victronenergy.settings",
+            "name": "com.victronenergy.settings"
+        },
+        "pathObj": {
+            "path": "/Settings/DynamicEss/Mode",
+            "name": "/Settings/DynamicEss/Mode"
+        },
+        "name": "Dynamic ESS Mode (Cerbo)",
+        "onlyChanges": false,
+        "roundValues": "no",
+        "rateLimit": 0,
+        "conditionalMode": false,
+        "condition1Operator": ">",
+        "condition1HysteresisEnabled": false,
+        "condition1HysteresisThreshold": "",
+        "condition2Enabled": false,
+        "condition2Service": "",
+        "condition2Path": "",
+        "condition2Operator": ">",
+        "logicOperator": "AND",
+        "outputTrue": "",
+        "outputFalse": "",
+        "outputOnChange": false,
+        "debounce": "",
+        "x": 200,
+        "y": 360,
+        "wires": [
+            [
+                "b69a000000000025"
+            ]
+        ],
+        "g": "b69a000000000001"
+    },
+    {
+        "id": "b69a000000000025",
+        "type": "function",
+        "z": "0ac0000000000001",
+        "name": "Stand van Dynamic ESS",
+        "func": "// Echte stand van Dynamic ESS, gelezen van de Cerbo (0 = uit, 1 = aan). Alleen lezen; ook als RESS uit staat.\nconst p = msg.payload, raw = p !== null && typeof p === \"object\" ? (p.value ?? p[\"/Settings/DynamicEss/Mode\"]) : p, TZ = global.get(\"ess_tijdzone\") || \"Europe/Amsterdam\";\nif (raw === null || raw === undefined || String(raw).trim() === \"\" || !Number.isFinite(Number(raw))) { global.set(\"dess_cerbo\", null); node.status({ fill: \"grey\", shape: \"ring\", text: \"Dynamic ESS: onbekend\" }); return null; }\nconst mode = Number(raw);\nglobal.set(\"dess_cerbo\", { mode, ts: Date.now() });\nnode.status({ fill: mode === 0 ? \"red\" : \"green\", shape: \"dot\", text: `Dynamic ESS: ${mode === 0 ? \"UIT\" : mode === 1 ? \"AAN\" : `AAN (stand ${mode})`} · gelezen ${new Date().toLocaleTimeString(\"nl-NL\", { timeZone: TZ, hour: \"2-digit\", minute: \"2-digit\", hour12: false })}` });\nreturn null;\n",
+        "outputs": 0,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 550,
+        "y": 360,
+        "wires": [],
+        "g": "b69a000000000001"
+    },
+    {
+        "id": "b69a000000000017",
+        "type": "inject",
+        "z": "0ac0000000000001",
+        "name": "Elke 5 s",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "6",
+        "topic": "tick",
+        "x": 150,
+        "y": 420,
+        "wires": [
+            [
+                "b69a000000000026"
+            ]
+        ],
+        "g": "b69a000000000001"
+    },
+    {
+        "id": "b69a000000000026",
+        "type": "function",
+        "z": "0ac0000000000001",
+        "name": "Statistieken",
+        "func": "// Cijfers van vandaag uit de eigen metingen van 3.0 (stat_data en stat_lopend), ook als RESS uit staat. Resultaat in global stat_vandaag\n// { ts: laatste meting, zon, verbruik, vanNet, naarNet, geladen, ontladen, auto } in kWh (auto null zonder laadpaal).\nconst TZ = (global.get(\"tarief_instellingen\") || {}).timeZone || global.get(\"ess_tijdzone\") || \"Europe/Amsterdam\", nu = Date.now();\nconst dag = (ts) => new Date(ts).toLocaleDateString(\"sv-SE\", { timeZone: TZ }), vandaag = dag(nu);\nlet c = context.get(\"som\");\nconst L = global.get(\"stat_lopend\"), q = L && Array.isArray(L.rec) ? Number(L.q) : null, kw = Math.floor(nu / 900000);\nif (!c || c.dag !== vandaag || c.kw !== kw || c.q !== q || nu - c.ts > 60000) {   // afgeronde kwartieren: alleen opnieuw optellen als er iets bij kan zijn\n    const m = (global.get(\"stat_data\") || {})[vandaag.slice(0, 7)] || {}, som = [0, 0, 0, 0, 0, 0, 0]; let auto = null;\n    for (let t = kw * 900000; t > nu - 25 * 3600000 && dag(t) === vandaag; t -= 900000) {\n        const r = m[t]; if (!Array.isArray(r) || t === q) continue;   // het lopende kwartier niet dubbel tellen\n        for (let i = 0; i < 7; i++) som[i] += Number(r[i]) || 0;\n        if (r[7] !== null && r[7] !== undefined) auto = (auto || 0) + Number(r[7]);\n    }\n    c = { dag: vandaag, kw, q, ts: nu, som, auto }; context.set(\"som\", c);\n}\nconst s = c.som.slice(); let auto = c.auto;\nif (q !== null && dag(q) === vandaag) { for (let i = 0; i < 7; i++) s[i] += Number(L.rec[i]) || 0; if (L.rec[7] !== null && L.rec[7] !== undefined) auto = (auto || 0) + Number(L.rec[7]); }\nconst k = (...i) => Math.round(i.reduce((a, x) => a + s[x], 0) / 100) / 10, ts = Number(L && L.ts) || null;\nconst v = { ts, zon: k(2, 3, 4), verbruik: k(0, 2, 5), vanNet: k(0, 1), naarNet: k(4, 6), geladen: k(1, 3), ontladen: k(5, 6), auto: auto === null ? null : Math.round(auto / 100) / 10 };\nglobal.set(\"stat_vandaag\", v);\nconst n = (x) => x.toFixed(1).replace(\".\", \",\"), oud = !ts || nu - ts > 60000;\nnode.status({ fill: oud ? \"yellow\" : \"green\", shape: \"dot\", text: `${oud ? \"geen verse meting\" : \"meet door\"} · laatste meting ${ts ? new Date(ts).toLocaleTimeString(\"nl-NL\", { timeZone: TZ, hour12: false }) : \"-\"} · vandaag zon ${n(v.zon)}, verbruik ${n(v.verbruik)}, teruglevering ${n(v.naarNet)} kWh` });\nreturn null;\n",
+        "outputs": 0,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 420,
+        "wires": [],
+        "g": "b69a000000000001"
+    },
+    {
+        "id": "b69a000000000031",
+        "type": "victron-output-custom",
+        "z": "0ac0000000000001",
+        "outputs": 0,
+        "service": "com.victronenergy.settings",
+        "path": "/Settings/CGwacs/AcPowerSetPoint",
+        "serviceObj": {
+            "service": "com.victronenergy.settings",
+            "name": "com.victronenergy.settings"
+        },
+        "pathObj": {
+            "path": "/Settings/CGwacs/AcPowerSetPoint",
+            "name": "/Settings/CGwacs/AcPowerSetPoint",
+            "type": "number",
+            "value": -50
+        },
+        "name": "Loslaten: grid setpoint (W)",
+        "onlyChanges": false,
+        "roundValues": "no",
+        "rateLimit": 0,
+        "conditionalMode": false,
+        "condition1Operator": ">",
+        "condition1HysteresisEnabled": false,
+        "condition1HysteresisThreshold": "",
+        "condition2Enabled": false,
+        "condition2Service": "",
+        "condition2Path": "",
+        "condition2Operator": ">",
+        "logicOperator": "AND",
+        "outputTrue": "true",
+        "outputFalse": "false",
+        "outputOnChange": false,
+        "debounce": 500,
+        "x": 1290,
+        "y": 120,
+        "wires": [],
+        "g": "b69a000000000001"
+    },
+    {
+        "id": "b69a000000000032",
+        "type": "victron-output-custom",
+        "z": "0ac0000000000001",
+        "outputs": 0,
+        "service": "com.victronenergy.settings",
+        "path": "/Settings/CGwacs/BatteryLife/MinimumSocLimit",
+        "serviceObj": {
+            "service": "com.victronenergy.settings",
+            "name": "com.victronenergy.settings"
+        },
+        "pathObj": {
+            "path": "/Settings/CGwacs/BatteryLife/MinimumSocLimit",
+            "name": "/Settings/CGwacs/BatteryLife/MinimumSocLimit",
+            "type": "number",
+            "value": 10
+        },
+        "name": "Loslaten: Min SoC (%)",
+        "onlyChanges": false,
+        "roundValues": "no",
+        "rateLimit": 0,
+        "conditionalMode": false,
+        "condition1Operator": ">",
+        "condition1HysteresisEnabled": false,
+        "condition1HysteresisThreshold": "",
+        "condition2Enabled": false,
+        "condition2Service": "",
+        "condition2Path": "",
+        "condition2Operator": ">",
+        "logicOperator": "AND",
+        "outputTrue": "true",
+        "outputFalse": "false",
+        "outputOnChange": false,
+        "debounce": 500,
+        "x": 1290,
+        "y": 170,
+        "wires": [],
+        "g": "b69a000000000001"
+    },
+    {
+        "id": "b69a000000000033",
+        "type": "victron-output-custom",
+        "z": "0ac0000000000001",
+        "outputs": 0,
+        "service": "com.victronenergy.settings",
+        "path": "/Settings/CGwacs/MaxChargePower",
+        "serviceObj": {
+            "service": "com.victronenergy.settings",
+            "name": "com.victronenergy.settings"
+        },
+        "pathObj": {
+            "path": "/Settings/CGwacs/MaxChargePower",
+            "name": "/Settings/CGwacs/MaxChargePower",
+            "type": "integer"
+        },
+        "name": "Loslaten: max laadvermogen (W)",
+        "onlyChanges": false,
+        "roundValues": "no",
+        "rateLimit": 0,
+        "conditionalMode": false,
+        "condition1Operator": ">",
+        "condition1HysteresisEnabled": false,
+        "condition1HysteresisThreshold": "",
+        "condition2Enabled": false,
+        "condition2Service": "",
+        "condition2Path": "",
+        "condition2Operator": ">",
+        "logicOperator": "AND",
+        "outputTrue": "true",
+        "outputFalse": "false",
+        "outputOnChange": false,
+        "debounce": 500,
+        "x": 1290,
+        "y": 220,
+        "wires": [],
+        "g": "b69a000000000001"
+    },
+    {
+        "id": "b69a000000000034",
+        "type": "victron-output-custom",
+        "z": "0ac0000000000001",
+        "outputs": 0,
+        "service": "com.victronenergy.settings",
+        "path": "/Settings/CGwacs/MaxDischargePower",
+        "serviceObj": {
+            "service": "com.victronenergy.settings",
+            "name": "com.victronenergy.settings"
+        },
+        "pathObj": {
+            "path": "/Settings/CGwacs/MaxDischargePower",
+            "name": "/Settings/CGwacs/MaxDischargePower",
+            "type": "integer"
+        },
+        "name": "Loslaten: max omvormervermogen (W)",
+        "onlyChanges": false,
+        "roundValues": "no",
+        "rateLimit": 0,
+        "conditionalMode": false,
+        "condition1Operator": ">",
+        "condition1HysteresisEnabled": false,
+        "condition1HysteresisThreshold": "",
+        "condition2Enabled": false,
+        "condition2Service": "",
+        "condition2Path": "",
+        "condition2Operator": ">",
+        "logicOperator": "AND",
+        "outputTrue": "true",
+        "outputFalse": "false",
+        "outputOnChange": false,
+        "debounce": 500,
+        "x": 1290,
+        "y": 270,
+        "wires": [],
+        "g": "b69a000000000001"
+    },
+    {
+        "id": "b69a000000000035",
+        "type": "victron-output-custom",
+        "z": "0ac0000000000001",
+        "outputs": 0,
+        "service": "com.victronenergy.settings",
+        "path": "/Settings/SystemSetup/MaxChargeCurrent",
+        "serviceObj": {
+            "service": "com.victronenergy.settings",
+            "name": "com.victronenergy.settings"
+        },
+        "pathObj": {
+            "path": "/Settings/SystemSetup/MaxChargeCurrent",
+            "name": "/Settings/SystemSetup/MaxChargeCurrent",
+            "type": "integer"
+        },
+        "name": "Loslaten: DVCC max laadstroom (A)",
+        "onlyChanges": false,
+        "roundValues": "no",
+        "rateLimit": 0,
+        "conditionalMode": false,
+        "condition1Operator": ">",
+        "condition1HysteresisEnabled": false,
+        "condition1HysteresisThreshold": "",
+        "condition2Enabled": false,
+        "condition2Service": "",
+        "condition2Path": "",
+        "condition2Operator": ">",
+        "logicOperator": "AND",
+        "outputTrue": "true",
+        "outputFalse": "false",
+        "outputOnChange": false,
+        "debounce": 500,
+        "x": 1290,
+        "y": 320,
+        "wires": [],
+        "g": "b69a000000000001"
+    }
+]

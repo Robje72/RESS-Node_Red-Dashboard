@@ -1,0 +1,1161 @@
+{
+"scherm": [
+[
+"Accustand van de auto (OBD2)",
+"Battery level of the car (OBD2)",
+"Akkustand des Autos (OBD2)",
+"Niveau de batterie de la voiture (OBD2)",
+"Nivel de batería del coche (OBD2)"
+],
+[
+"Alles tonen",
+"Show all",
+"Alles anzeigen",
+"Tout afficher",
+"Mostrar todo"
+],
+[
+"Apparaat koppelen",
+"Link a device",
+"Gerät koppeln",
+"Associer un appareil",
+"Vincular un dispositivo"
+],
+[
+"Apparaat ontkoppelen?",
+"Unlink this device?",
+"Gerät entkoppeln?",
+"Dissocier cet appareil ?",
+"¿Desvincular el dispositivo?"
+],
+[
+"De oude sleutel werkt daarna niet meer. Zet de nieuwe sleutel in de ESP32 en koppel daarna alle dongles opnieuw.",
+"The old key will no longer work. Put the new key in the ESP32 and then link all dongles again.",
+"Der alte Schlüssel funktioniert danach nicht mehr. Trage den neuen Schlüssel im ESP32 ein und koppele danach alle Dongles neu.",
+"L'ancienne clé ne fonctionnera plus. Mettez la nouvelle clé dans l'ESP32, puis associez à nouveau tous les dongles.",
+"La clave antigua dejará de funcionar. Pon la nueva clave en el ESP32 y vuelve a vincular todos los dongles."
+],
+[
+"Dit apparaat vraagt een nieuwere versie van RESS.",
+"This device needs a newer version of RESS.",
+"Dieses Gerät braucht eine neuere Version von RESS.",
+"Cet appareil demande une version plus récente de RESS.",
+"Este dispositivo necesita una versión más reciente de RESS."
+],
+[
+"vraagt een nieuwere versie van RESS",
+"needs a newer version of RESS",
+"braucht eine neuere Version von RESS",
+"demande une version plus récente de RESS",
+"necesita una versión más reciente de RESS"
+],
+[
+"Een extern apparaat, zoals een ESP32, vertelt RESS zelf wat het kan tonen. Wat het meldt, stuurt niets aan.",
+"An external device, such as an ESP32, tells RESS itself what it can show. What it reports does not control anything.",
+"Ein externes Gerät, etwa ein ESP32, sagt RESS selbst, was es anzeigen kann. Was es meldet, steuert nichts.",
+"Un appareil externe, par exemple un ESP32, indique lui-même à RESS ce qu'il peut afficher. Ce qu'il envoie ne commande rien.",
+"Un dispositivo externo, como un ESP32, le dice a RESS qué puede mostrar. Lo que envía no controla nada."
+],
+[
+"Er is een nieuwe dongle gemeld. Koppel hem bij Laadpaal.",
+"A new dongle has been reported. Link it on the EV Charger page.",
+"Ein neuer Dongle wurde gemeldet. Koppele ihn auf der Seite Ladestation.",
+"Un nouveau dongle est signalé. Associez-le sur la page Borne de recharge.",
+"Se ha detectado un dongle nuevo. Vincúlalo en la página Cargador VE."
+],
+[
+"Geen nieuw apparaat gevonden. Sluit het aan en verbind het met de Cerbo, dan verschijnt het hier vanzelf.",
+"No new device found. Plug it in and connect it to the Cerbo, and it will appear here by itself.",
+"Kein neues Gerät gefunden. Schließe es an und verbinde es mit dem Cerbo, dann erscheint es hier von selbst.",
+"Aucun nouvel appareil trouvé. Branchez-le et connectez-le au Cerbo, il apparaîtra ici de lui-même.",
+"No se ha encontrado ningún dispositivo nuevo. Enchúfalo y conéctalo al Cerbo, y aparecerá aquí solo."
+],
+[
+"Gekopieerd",
+"Copied",
+"Kopiert",
+"Copié",
+"Copiado"
+],
+[
+"Kopiëren",
+"Copy",
+"Kopieren",
+"Copier",
+"Copiar"
+],
+[
+"Gemeten op {d}",
+"Measured on {d}",
+"Gemessen am {d}",
+"Mesuré le {d}",
+"Medido el {d}"
+],
+[
+"gemeten op {d}",
+"measured on {d}",
+"gemessen am {d}",
+"mesuré le {d}",
+"medido el {d}"
+],
+[
+"Gelezen op {d}",
+"Read on {d}",
+"Gelesen am {d}",
+"Lu le {d}",
+"Leído el {d}"
+],
+[
+"gemaakt op {d}",
+"created on {d}",
+"erstellt am {d}",
+"créée le {d}",
+"creada el {d}"
+],
+[
+"Nog geen meting",
+"No measurement yet",
+"Noch keine Messung",
+"Pas encore de mesure",
+"Aún sin medición"
+],
+[
+"nog geen meting",
+"no measurement yet",
+"noch keine Messung",
+"pas encore de mesure",
+"aún sin medición"
+],
+[
+"nog geen sleutel",
+"no key yet",
+"noch kein Schlüssel",
+"pas encore de clé",
+"aún sin clave"
+],
+[
+"nog niets ontvangen",
+"nothing received yet",
+"noch nichts empfangen",
+"rien reçu pour l'instant",
+"aún no se ha recibido nada"
+],
+[
+"niet ingesteld",
+"not set up",
+"nicht eingerichtet",
+"non configuré",
+"sin configurar"
+],
+[
+"geen waarden",
+"no values",
+"keine Werte",
+"aucune valeur",
+"sin valores"
+],
+[
+"let op",
+"attention",
+"Achtung",
+"attention",
+"atención"
+],
+[
+"verouderd",
+"outdated",
+"veraltet",
+"périmé",
+"desactualizado"
+],
+[
+"online",
+"online",
+"online",
+"en ligne",
+"en línea"
+],
+[
+"offline",
+"offline",
+"offline",
+"hors ligne",
+"sin conexión"
+],
+[
+"tussenschakel offline",
+"gateway offline",
+"Zwischengerät offline",
+"passerelle hors ligne",
+"pasarela sin conexión"
+],
+[
+"Het maken van de sleutel is mislukt.",
+"Creating the key failed.",
+"Der Schlüssel konnte nicht erstellt werden.",
+"La création de la clé a échoué.",
+"No se ha podido crear la clave."
+],
+[
+"Hiervoor is toegangsmodule 1.5.0 of nieuwer nodig, zie kolom 5.",
+"This needs access module 1.5.0 or newer, see column 5.",
+"Dafür ist das Zugangsmodul 1.5.0 oder neuer nötig, siehe Spalte 5.",
+"Il faut le module d'accès 1.5.0 ou plus récent, voir la colonne 5.",
+"Para esto hace falta el módulo de acceso 1.5.0 o posterior, consulta la columna 5."
+],
+[
+"Ik heb hem overgenomen",
+"I have copied it",
+"Ich habe ihn übernommen",
+"Je l'ai recopiée",
+"Ya la he copiado"
+],
+[
+"Lezersleutel",
+"Reader key",
+"Leserschlüssel",
+"Clé du lecteur",
+"Clave del lector"
+],
+[
+"Nieuwe lezersleutel maken?",
+"Create a new reader key?",
+"Neuen Leserschlüssel erstellen?",
+"Créer une nouvelle clé du lecteur ?",
+"¿Crear una nueva clave del lector?"
+],
+[
+"Nieuwe sleutel",
+"New key",
+"Neuer Schlüssel",
+"Nouvelle clé",
+"Nueva clave"
+],
+[
+"Sleutel maken",
+"Create key",
+"Schlüssel erstellen",
+"Créer une clé",
+"Crear clave"
+],
+[
+"Naam wijzigen",
+"Change name",
+"Name ändern",
+"Modifier le nom",
+"Cambiar nombre"
+],
+[
+"Neem deze sleutel nu over in de instellingen van de ESP32 (config.h). Hij komt maar één keer in beeld.",
+"Copy this key now into the settings of the ESP32 (config.h). It is shown only once.",
+"Übernimm diesen Schlüssel jetzt in die Einstellungen des ESP32 (config.h). Er wird nur einmal angezeigt.",
+"Recopiez maintenant cette clé dans les réglages de l'ESP32 (config.h). Elle n'est affichée qu'une seule fois.",
+"Copia ahora esta clave en los ajustes del ESP32 (config.h). Solo se muestra una vez."
+],
+[
+"Koppelen",
+"Link",
+"Koppeln",
+"Associer",
+"Vincular"
+],
+[
+"Ontkoppelen",
+"Unlink",
+"Entkoppeln",
+"Dissocier",
+"Desvincular"
+],
+[
+"Dongle",
+"Dongle",
+"Dongle",
+"Dongle",
+"Dongle"
+],
+[
+"RESS gebruikt de accustand voor Slim laden. Dongles koppel je bij Laadpaal, in het autoprofiel.",
+"RESS uses the battery level for Smart charging. You link dongles on the EV Charger page, in the car profile.",
+"RESS nutzt den Akkustand für Intelligentes Laden. Dongles koppelst du auf der Seite Ladestation, im Autoprofil.",
+"RESS utilise le niveau de batterie pour la Recharge intelligente. Les dongles s'associent sur la page Borne de recharge, dans le profil de voiture.",
+"RESS usa el nivel de batería para la Carga inteligente. Los dongles se vinculan en la página Cargador VE, en el perfil del coche."
+],
+[
+"RESS toont daarna geen waarden meer van {n}. Je kunt het altijd opnieuw koppelen.",
+"RESS will no longer show values from {n}. You can always link it again.",
+"RESS zeigt danach keine Werte mehr von {n}. Du kannst es jederzeit wieder koppeln.",
+"RESS n'affichera plus les valeurs de {n}. Vous pouvez toujours l'associer à nouveau.",
+"RESS dejará de mostrar valores de {n}. Siempre puedes volver a vincularlo."
+],
+[
+"Meting geldig",
+"Measurement valid",
+"Messung gültig",
+"Mesure valable",
+"Medición válida"
+],
+[
+"daarna vul je de accustand zelf in",
+"after that you enter the battery level yourself",
+"danach trägst du den Akkustand selbst ein",
+"ensuite, vous saisissez vous-même le niveau de batterie",
+"después introduces tú el nivel de batería"
+],
+[
+"{m} · {n} waarden",
+"{m} · {n} values",
+"{m} · {n} Werte",
+"{m} · {n} valeurs",
+"{m} · {n} valores"
+],
+[
+"Gegevens uit de auto",
+"Data from the car",
+"Daten aus dem Auto",
+"Données de la voiture",
+"Datos del coche"
+],
+[
+"Dongle gekoppeld",
+"Dongle linked",
+"Dongle gekoppelt",
+"Dongle associé",
+"Dongle vinculado"
+],
+[
+"Nieuwe dongle",
+"New dongle",
+"Neuer Dongle",
+"Nouveau dongle",
+"Dongle nuevo"
+],
+[
+"Nog geen nieuwe dongle gemeld. Steek hem in de auto en zet de auto aan.",
+"No new dongle reported yet. Plug it into the car and switch the car on.",
+"Noch kein neuer Dongle gemeldet. Stecke ihn ins Auto und schalte das Auto ein.",
+"Aucun nouveau dongle signalé. Branchez-le dans la voiture et allumez-la.",
+"Aún no se ha detectado ningún dongle nuevo. Conéctalo al coche y enciéndelo."
+],
+[
+"Type auto",
+"Car type",
+"Autotyp",
+"Type de voiture",
+"Tipo de coche"
+],
+[
+"De dongle meldt een ander VIN: {v}",
+"The dongle reports a different VIN: {v}",
+"Der Dongle meldet eine andere FIN: {v}",
+"Le dongle signale un autre VIN : {v}",
+"El dongle indica otro VIN: {v}"
+],
+[
+"Vervangen",
+"Replace",
+"Ersetzen",
+"Remplacer",
+"Sustituir"
+],
+[
+"Oude houden",
+"Keep the old one",
+"Alte behalten",
+"Garder l'ancien",
+"Mantener el anterior"
+],
+[
+"Accustand volgen tijdens het laden",
+"Follow the battery level while charging",
+"Akkustand beim Laden verfolgen",
+"Suivre le niveau de batterie pendant la charge",
+"Seguir el nivel de batería durante la carga"
+],
+[
+"RESS stopt dan op het gemeten percentage",
+"RESS then stops at the measured percentage",
+"RESS stoppt dann beim gemessenen Prozentwert",
+"RESS s'arrête alors au pourcentage mesuré",
+"RESS se detiene entonces en el porcentaje medido"
+],
+[
+"Laadverlies bijstellen met de meting",
+"Adjust charging loss with the measurement",
+"Ladeverlust mit der Messung anpassen",
+"Ajuster la perte de charge avec la mesure",
+"Ajustar la pérdida de carga con la medición"
+],
+[
+"zonder meting vraagt RESS het na het laden",
+"without a measurement, RESS asks after charging",
+"ohne Messung fragt RESS nach dem Laden",
+"sans mesure, RESS le demande après la charge",
+"sin medición, RESS lo pregunta después de cargar"
+],
+[
+"De lezer bij de oprit is niet bereikbaar.",
+"The reader at the driveway cannot be reached.",
+"Der Leser an der Einfahrt ist nicht erreichbar.",
+"Le lecteur près de l'allée est injoignable.",
+"No se puede acceder al lector de la entrada."
+],
+[
+"Er is een nieuwe lezersleutel. Koppel de dongle opnieuw.",
+"There is a new reader key. Link the dongle again.",
+"Es gibt einen neuen Leserschlüssel. Koppele den Dongle neu.",
+"Il y a une nouvelle clé du lecteur. Associez à nouveau le dongle.",
+"Hay una nueva clave del lector. Vuelve a vincular el dongle."
+],
+[
+"Accustand",
+"Battery level",
+"Akkustand",
+"Niveau de batterie",
+"Nivel de batería"
+],
+[
+"Gezondheid",
+"Health",
+"Gesundheit",
+"État de santé",
+"Salud"
+],
+[
+"Capaciteit nu",
+"Capacity now",
+"Kapazität jetzt",
+"Capacité actuelle",
+"Capacidad actual"
+],
+[
+"Capaciteit nieuw",
+"Capacity when new",
+"Kapazität neu",
+"Capacité à neuf",
+"Capacidad de nueva"
+],
+[
+"Verschil",
+"Difference",
+"Differenz",
+"Écart",
+"Diferencia"
+],
+[
+"Koudste",
+"Coldest",
+"Kälteste",
+"La plus froide",
+"Más fría"
+],
+[
+"Warmste",
+"Warmest",
+"Wärmste",
+"La plus chaude",
+"Más caliente"
+],
+[
+"Laadcycli",
+"Charge cycles",
+"Ladezyklen",
+"Cycles de charge",
+"Ciclos de carga"
+],
+[
+"Vol geladen",
+"Fully charged",
+"Voll geladen",
+"Charges complètes",
+"Cargas completas"
+],
+[
+"Laadsessies",
+"Charging sessions",
+"Ladevorgänge",
+"Sessions de charge",
+"Sesiones de carga"
+],
+[
+"Totaal geladen",
+"Total charged",
+"Insgesamt geladen",
+"Total chargé",
+"Total cargado"
+],
+[
+"Totaal ontladen",
+"Total discharged",
+"Insgesamt entladen",
+"Total déchargé",
+"Total descargado"
+],
+[
+"Kilometerstand",
+"Odometer",
+"Kilometerstand",
+"Kilométrage",
+"Kilometraje"
+],
+[
+"12V-accu",
+"12 V battery",
+"12-V-Batterie",
+"Batterie 12 V",
+"Batería de 12 V"
+],
+[
+"Foutcodes",
+"Fault codes",
+"Fehlercodes",
+"Codes d'erreur",
+"Códigos de error"
+],
+[
+"{v} V (cel {n})",
+"{v} V (cell {n})",
+"{v} V (Zelle {n})",
+"{v} V (cellule {n})",
+"{v} V (celda {n})"
+],
+[
+"Cellen",
+"Cells",
+"Zellen",
+"Cellules",
+"Celdas"
+],
+[
+"Laagste cel",
+"Lowest cell",
+"Niedrigste Zelle",
+"Cellule la plus basse",
+"Celda más baja"
+],
+[
+"Hoogste cel",
+"Highest cell",
+"Höchste Zelle",
+"Cellule la plus haute",
+"Celda más alta"
+],
+[
+"De gemeten accustand is niet meer geldig. Vul de accu bij aanvang in.",
+"The measured battery level is no longer valid. Enter the battery level at the start.",
+"Der gemessene Akkustand gilt nicht mehr. Trage den Akkustand bei Beginn ein.",
+"Le niveau de batterie mesuré n'est plus valable. Saisissez la batterie au départ.",
+"El nivel de batería medido ya no es válido. Introduce la batería al inicio."
+],
+[
+"Er is net een nieuwe accustand gemeten. Controleer hem en start opnieuw.",
+"A new battery level has just been measured. Check it and start again.",
+"Gerade wurde ein neuer Akkustand gemessen. Prüfe ihn und starte erneut.",
+"Un nouveau niveau de batterie vient d'être mesuré. Vérifiez-le et redémarrez.",
+"Se acaba de medir un nuevo nivel de batería. Compruébalo y vuelve a empezar."
+],
+[
+"Dit autoprofiel bestaat niet meer.",
+"This car profile no longer exists.",
+"Dieses Autoprofil existiert nicht mehr.",
+"Ce profil de voiture n'existe plus.",
+"Este perfil de coche ya no existe."
+],
+[
+"De toegangsmodule is te oud (versie 1.5.0 of nieuwer nodig).",
+"The access module is too old (version 1.5.0 or newer needed).",
+"Das Zugangsmodul ist zu alt (Version 1.5.0 oder neuer nötig).",
+"Le module d'accès est trop ancien (version 1.5.0 ou plus récente requise).",
+"El módulo de acceso es demasiado antiguo (se necesita la versión 1.5.0 o posterior)."
+],
+[
+"Er is nog geen lezer ingesteld. Maak eerst een lezersleutel bij Instellingen.",
+"No reader has been set up yet. First create a reader key in Settings.",
+"Es ist noch kein Leser eingerichtet. Erstelle zuerst einen Leserschlüssel in den Einstellungen.",
+"Aucun lecteur n'est encore configuré. Créez d'abord une clé du lecteur dans Paramètres.",
+"Aún no hay ningún lector configurado. Crea primero una clave del lector en Ajustes."
+],
+[
+"Dit type auto kent de lezer niet.",
+"The reader does not know this car type.",
+"Der Leser kennt diesen Autotyp nicht.",
+"Le lecteur ne connaît pas ce type de voiture.",
+"El lector no conoce este tipo de coche."
+],
+[
+"Deze dongle hoort al bij {n}.",
+"This dongle already belongs to {n}.",
+"Dieser Dongle gehört schon zu {n}.",
+"Ce dongle appartient déjà à {n}.",
+"Este dongle ya pertenece a {n}."
+],
+[
+"Deze dongle is niet (meer) gemeld. Zet de auto aan en probeer het opnieuw.",
+"This dongle is not (or no longer) reported. Switch the car on and try again.",
+"Dieser Dongle wird nicht (mehr) gemeldet. Schalte das Auto ein und versuche es erneut.",
+"Ce dongle n'est pas (ou plus) signalé. Allumez la voiture et réessayez.",
+"Este dongle no se detecta (o ya no). Enciende el coche y vuelve a intentarlo."
+],
+[
+"Het VIN van deze auto is anders dan in het autoprofiel.",
+"The VIN of this car differs from the one in the car profile.",
+"Die FIN dieses Autos ist anders als im Autoprofil.",
+"Le VIN de cette voiture diffère de celui du profil de voiture.",
+"El VIN de este coche es distinto del que figura en el perfil."
+],
+[
+"De dongle van {n} meldt een ander VIN dan in het autoprofiel. Bevestig het nieuwe VIN of controleer de koppeling",
+"The dongle of {n} reports a different VIN than in the car profile. Confirm the new VIN or check the link",
+"Der Dongle von {n} meldet eine andere FIN als im Autoprofil. Bestätige die neue FIN oder prüfe die Kopplung",
+"Le dongle de {n} signale un autre VIN que celui du profil de voiture. Confirmez le nouveau VIN ou vérifiez l'association",
+"El dongle de {n} indica un VIN distinto del que figura en el perfil. Confirma el nuevo VIN o revisa la vinculación"
+],
+[
+"Er is al een sleutel. Met een nieuwe sleutel moet je alle dongles opnieuw koppelen.",
+"There is already a key. With a new key you must link all dongles again.",
+"Es gibt schon einen Schlüssel. Mit einem neuen Schlüssel musst du alle Dongles neu koppeln.",
+"Il existe déjà une clé. Avec une nouvelle clé, il faut associer à nouveau tous les dongles.",
+"Ya hay una clave. Con una nueva clave tienes que volver a vincular todos los dongles."
+],
+[
+"De sleutel kon niet worden bewaard.",
+"The key could not be saved.",
+"Der Schlüssel konnte nicht gespeichert werden.",
+"La clé n'a pas pu être enregistrée.",
+"No se ha podido guardar la clave."
+],
+[
+"Het maximum van de zonnebonus is bereikt ({n} kWh). Tot 1 januari rekent RESS met de gewone verkoopformule",
+"The maximum of the solar bonus has been reached ({n} kWh). Until 1 January RESS uses the regular export formula",
+"Das Maximum des Solarbonus ist erreicht ({n} kWh). Bis zum 1. Januar rechnet RESS mit der normalen Verkaufsformel",
+"Le maximum du bonus solaire est atteint ({n} kWh). Jusqu'au 1er janvier, RESS calcule avec la formule de vente normale",
+"Se ha alcanzado el máximo del bono solar ({n} kWh). Hasta el 1 de enero, RESS calcula con la fórmula de venta normal"
+],
+[
+"Op de Cerbo ontbreekt het bestand voor QR-codes. Een Authenticator koppelen kan nu alleen met de sleutel.",
+"The file for QR codes is missing on the Cerbo. For now, you can only link an Authenticator with the key.",
+"Auf dem Cerbo fehlt die Datei für QR-Codes. Ein Authenticator lässt sich jetzt nur mit dem Schlüssel koppeln.",
+"Le fichier pour les codes QR manque sur le Cerbo. Un Authenticator ne peut être associé qu'avec la clé.",
+"Falta en el Cerbo el archivo de los códigos QR. De momento, un Authenticator solo se puede vincular con la clave."
+],
+[
+"QR-bestand plaatsen",
+"Install the QR file",
+"QR-Datei installieren",
+"Installer le fichier QR",
+"Instalar el archivo QR"
+],
+[
+"RESS zet het ontbrekende bestand voor QR-codes terug. De toegangsmodule zelf blijft zoals hij is.",
+"RESS puts back the missing file for QR codes. The access module itself stays as it is.",
+"RESS stellt die fehlende Datei für QR-Codes wieder her. Das Zugangsmodul selbst bleibt unverändert.",
+"RESS remet en place le fichier manquant pour les codes QR. Le module d'accès lui-même ne change pas.",
+"RESS repone el archivo de los códigos QR que falta. El módulo de acceso no cambia."
+],
+[
+"Gekoppelde apparaten",
+"Linked devices",
+"Gekoppelte Geräte",
+"Appareils associés",
+"Dispositivos vinculados"
+],
+[
+"Accustand van de auto geldig",
+"Battery level of the car valid for",
+"Akkustand des Autos gültig",
+"Validité du niveau de batterie de la voiture",
+"Validez del nivel de batería del coche"
+],
+[
+"9. Externe apparaten",
+"9. External devices",
+"9. Externe Geräte",
+"9. Appareils externes",
+"9. Dispositivos externos"
+],
+[
+"Huisverbruik",
+"House consumption",
+"Hausverbrauch",
+"Consommation de la maison",
+"Consumo de la casa"
+],
+[
+"Minder tonen",
+"Show less",
+"Weniger anzeigen",
+"Afficher moins",
+"Mostrar menos"
+],
+[
+"Accu van de auto",
+"Car battery",
+"Autobatterie",
+"Batterie de la voiture",
+"Batería del coche"
+],
+[
+"Accuspanning",
+"Battery voltage",
+"Batteriespannung",
+"Tension de la batterie",
+"Tensión de la batería"
+],
+[
+"Accustroom",
+"Battery current",
+"Batteriestrom",
+"Courant de la batterie",
+"Corriente de la batería"
+],
+[
+"Overige gegevens",
+"Other data",
+"Weitere Daten",
+"Autres données",
+"Otros datos"
+],
+[
+"geen storingen",
+"no faults",
+"keine Störungen",
+"aucun défaut",
+"sin averías"
+]
+],
+"woorden": [
+[
+"Dit apparaat is al gekoppeld.",
+"This device is already linked.",
+"Dieses Gerät ist schon gekoppelt.",
+"Cet appareil est déjà associé.",
+"Este dispositivo ya está vinculado."
+],
+[
+"Dit apparaat is niet gevonden.",
+"This device was not found.",
+"Dieses Gerät wurde nicht gefunden.",
+"Cet appareil est introuvable.",
+"No se ha encontrado este dispositivo."
+],
+[
+"Er kunnen tien apparaten gekoppeld zijn.",
+"Ten devices can be linked.",
+"Es können zehn Geräte gekoppelt sein.",
+"Dix appareils au maximum peuvent être associés.",
+"Se pueden vincular diez dispositivos como máximo."
+],
+[
+"{n} is gekoppeld.",
+"{n} has been linked.",
+"{n} ist gekoppelt.",
+"{n} est associé.",
+"{n} se ha vinculado."
+],
+[
+"{n} is ontkoppeld.",
+"{n} has been unlinked.",
+"{n} ist entkoppelt.",
+"{n} est dissocié.",
+"{n} se ha desvinculado."
+],
+[
+"Vul een naam in van 1 tot en met 40 tekens.",
+"Enter a name of 1 to 40 characters.",
+"Gib einen Namen mit 1 bis 40 Zeichen ein.",
+"Saisissez un nom de 1 à 40 caractères.",
+"Introduce un nombre de 1 a 40 caracteres."
+],
+[
+"De geldigheid van een meting is 1 tot en met 48 uur.",
+"A measurement can be valid for 1 to 48 hours.",
+"Eine Messung kann 1 bis 48 Stunden gültig sein.",
+"Une mesure est valable de 1 à 48 heures.",
+"Una medición puede ser válida de 1 a 48 horas."
+],
+[
+"gemeten in de auto om {t}",
+"measured in the car at {t}",
+"im Auto gemessen um {t}",
+"mesuré dans la voiture à {t}",
+"medido en el coche a las {t}"
+],
+[
+"zelf ingevuld",
+"entered yourself",
+"selbst eingetragen",
+"saisi par vous",
+"introducido por ti"
+],
+[
+"zelf ingevuld, gemeten: {p}% om {t}",
+"entered yourself, measured: {p}% at {t}",
+"selbst eingetragen, gemessen: {p}% um {t}",
+"saisi par vous, mesuré : {p}% à {t}",
+"introducido por ti, medido: {p}% a las {t}"
+],
+[
+"De auto is bijna vol: {p}% om {t}.",
+"The car is almost full: {p}% at {t}.",
+"Das Auto ist fast voll: {p}% um {t}.",
+"La voiture est presque pleine : {p}% à {t}.",
+"El coche está casi lleno: {p}% a las {t}."
+],
+[
+"geen geldige meting, vul zelf in",
+"no valid measurement, enter it yourself",
+"keine gültige Messung, selbst eintragen",
+"pas de mesure valable, saisissez-le vous-même",
+"sin medición válida, introdúcelo tú"
+],
+[
+"Gemeten in de auto: {p}% om {t}",
+"Measured in the car: {p}% at {t}",
+"Im Auto gemessen: {p}% um {t}",
+"Mesuré dans la voiture : {p}% à {t}",
+"Medido en el coche: {p}% a las {t}"
+],
+[
+"Laatste meting: {p}% om {t}. RESS rekent verder met de geladen kWh.",
+"Last measurement: {p}% at {t}. RESS continues with the charged kWh.",
+"Letzte Messung: {p}% um {t}. RESS rechnet mit den geladenen kWh weiter.",
+"Dernière mesure : {p}% à {t}. RESS continue le calcul avec les kWh chargés.",
+"Última medición: {p}% a las {t}. RESS sigue calculando con los kWh cargados."
+],
+[
+"Warmtepomp",
+"Heat pump",
+"Wärmepumpe",
+"Pompe à chaleur",
+"Bomba de calor"
+],
+[
+"Daikin Altherma, met ESPAltherma",
+"Daikin Altherma, with ESPAltherma",
+"Daikin Altherma, mit ESPAltherma",
+"Daikin Altherma, avec ESPAltherma",
+"Daikin Altherma, con ESPAltherma"
+],
+[
+"Uit",
+"Off",
+"Aus",
+"Arrêt",
+"Apagado"
+],
+[
+"Verwarmen",
+"Heating",
+"Heizen",
+"Chauffage",
+"Calefacción"
+],
+[
+"Verwarming",
+"Heating",
+"Heizung",
+"Chauffage",
+"Calefacción"
+],
+[
+"Koelen",
+"Cooling",
+"Kühlen",
+"Refroidissement",
+"Refrigeración"
+],
+[
+"Warm water",
+"Hot water",
+"Warmwasser",
+"Eau chaude",
+"Agua caliente"
+],
+[
+"Verwarmen en warm water",
+"Heating and hot water",
+"Heizen und Warmwasser",
+"Chauffage et eau chaude",
+"Calefacción y agua caliente"
+],
+[
+"Koelen en warm water",
+"Cooling and hot water",
+"Kühlen und Warmwasser",
+"Refroidissement et eau chaude",
+"Refrigeración y agua caliente"
+],
+[
+"Stand",
+"Mode",
+"Betriebsart",
+"Mode",
+"Modo"
+],
+[
+"Driewegklep",
+"Three-way valve",
+"Dreiwegeventil",
+"Vanne trois voies",
+"Válvula de tres vías"
+],
+[
+"Compressor",
+"Compressor",
+"Verdichter",
+"Compresseur",
+"Compresor"
+],
+[
+"Waterpomp",
+"Water pump",
+"Wasserpumpe",
+"Pompe à eau",
+"Bomba de agua"
+],
+[
+"Ontdooien",
+"Defrost",
+"Abtauen",
+"Dégivrage",
+"Desescarche"
+],
+[
+"Stille stand",
+"Silent mode",
+"Leiser Betrieb",
+"Mode silencieux",
+"Modo silencioso"
+],
+[
+"Elektrische bijverwarming",
+"Electric backup heater",
+"Elektrischer Heizstab",
+"Appoint électrique",
+"Resistencia de apoyo"
+],
+[
+"Aanvoer",
+"Flow",
+"Vorlauf",
+"Départ",
+"Impulsión"
+],
+[
+"Retour",
+"Return",
+"Rücklauf",
+"Retour",
+"Retorno"
+],
+[
+"Boiler",
+"Hot water tank",
+"Warmwasserspeicher",
+"Ballon d'eau chaude",
+"Acumulador"
+],
+[
+"Binnen",
+"Indoor",
+"Innen",
+"Intérieur",
+"Interior"
+],
+[
+"Buiten",
+"Outdoor",
+"Außen",
+"Extérieur",
+"Exterior"
+],
+[
+"Doel aanvoer",
+"Flow target",
+"Vorlauf Soll",
+"Consigne départ",
+"Consigna de impulsión"
+],
+[
+"Doel boiler",
+"Tank target",
+"Speicher Soll",
+"Consigne ballon",
+"Consigna del acumulador"
+],
+[
+"Doorstroming",
+"Flow rate",
+"Durchfluss",
+"Débit",
+"Caudal"
+],
+[
+"Waterdruk",
+"Water pressure",
+"Wasserdruck",
+"Pression d'eau",
+"Presión del agua"
+],
+[
+"Warmte nu",
+"Heat now",
+"Wärme jetzt",
+"Chaleur actuelle",
+"Calor ahora"
+],
+[
+"Stroom nu (geschat)",
+"Electricity now (estimated)",
+"Strom jetzt (geschätzt)",
+"Électricité actuelle (estimée)",
+"Electricidad ahora (estimada)"
+],
+[
+"Rendement nu (geschat)",
+"Efficiency now (estimated)",
+"Effizienz jetzt (geschätzt)",
+"Rendement actuel (estimé)",
+"Rendimiento ahora (estimado)"
+],
+[
+"Warmte verwarmen vandaag",
+"Heat for heating today",
+"Wärme Heizen heute",
+"Chaleur chauffage aujourd'hui",
+"Calor calefacción hoy"
+],
+[
+"Warmte warm water vandaag",
+"Heat for hot water today",
+"Wärme Warmwasser heute",
+"Chaleur eau chaude aujourd'hui",
+"Calor agua caliente hoy"
+],
+[
+"Stroom verwarmen vandaag (geschat)",
+"Electricity for heating today (estimated)",
+"Strom Heizen heute (geschätzt)",
+"Électricité chauffage aujourd'hui (estimée)",
+"Electricidad calefacción hoy (estimada)"
+],
+[
+"Stroom warm water vandaag (geschat)",
+"Electricity for hot water today (estimated)",
+"Strom Warmwasser heute (geschätzt)",
+"Électricité eau chaude aujourd'hui (estimée)",
+"Electricidad agua caliente hoy (estimada)"
+],
+[
+"Starts vandaag",
+"Starts today",
+"Starts heute",
+"Démarrages aujourd'hui",
+"Arranques hoy"
+],
+[
+"Storing buitendeel",
+"Fault outdoor unit",
+"Störung Außengerät",
+"Défaut unité extérieure",
+"Avería unidad exterior"
+],
+[
+"Storing binnendeel",
+"Fault indoor unit",
+"Störung Innengerät",
+"Défaut unité intérieure",
+"Avería unidad interior"
+],
+[
+"Storing",
+"Fault",
+"Störung",
+"Défaut",
+"Avería"
+],
+[
+"Bedrijf",
+"Operation",
+"Betrieb",
+"Fonctionnement",
+"Funcionamiento"
+],
+[
+"Temperaturen",
+"Temperatures",
+"Temperaturen",
+"Températures",
+"Temperaturas"
+],
+[
+"Water",
+"Water",
+"Wasser",
+"Eau",
+"Agua"
+],
+[
+"Energie",
+"Energy",
+"Energie",
+"Énergie",
+"Energía"
+],
+[
+"Toevoer",
+"Supply air",
+"Zuluft",
+"Air soufflé",
+"Impulsión de aire"
+],
+[
+"Afvoer",
+"Extract air",
+"Abluft",
+"Air extrait",
+"Extracción de aire"
+],
+[
+"Filter",
+"Filter",
+"Filter",
+"Filtre",
+"Filtro"
+],
+[
+"Goed",
+"Good",
+"Gut",
+"Bon",
+"Bien"
+],
+[
+"Lucht",
+"Air",
+"Luft",
+"Air",
+"Aire"
+],
+[
+"Demo-warmtepomp",
+"Demo heat pump",
+"Demo-Wärmepumpe",
+"Pompe à chaleur de démo",
+"Bomba de calor de demostración"
+],
+[
+"Demo-ventilatie",
+"Demo ventilation",
+"Demo-Lüftung",
+"Ventilation de démo",
+"Ventilación de demostración"
+],
+[
+"Demo-sensor",
+"Demo sensor",
+"Demo-Sensor",
+"Capteur de démo",
+"Sensor de demostración"
+]
+]
+}

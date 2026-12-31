@@ -1,0 +1,244 @@
+ui.uitleg | Ayuda
+ui.handleiding | Guía
+ui.zoek | Buscar en la guía
+ui.sluit | Cerrar
+ui.pagina | Esta página
+ui.stappen | Cómo se hace
+ui.meldingen | Mensajes
+ui.toetsen | Teclas
+ui.toon | Mostrar en pantalla
+ui.terug | Volver a la ayuda
+ui.loop | Guíame paso a paso
+ui.nstappen | {n} pasos
+ui.stap | paso {n} de {m}
+ui.vorige | Anterior
+ui.volgende | Siguiente
+ui.klaar | Listo
+ui.stop | Parar
+ui.ganaar | Ir a {p}
+ui.velden | Campos en Ajustes
+ui.niets | No hay resultados para "{q}". Prueba una palabra más corta, por ejemplo carga, precio o token.
+ui.nietzichtbaar | Esta parte no está ahora en la pantalla.
+ui.nu | Actual
+ui.std | Predeterminado
+ui.mag | Permitido
+ui.leeg | sin rellenar
+ui.aan | activado
+ui.uit | desactivado
+ui.pijltjes | Las flechas no hacen nada mientras estás en un campo de texto.
+ui.laden | Cargando la guía...
+ui.tm | a
+ui.of | o
+ui.grens | límite de la conexión
+ui.gemeten | medido
+ui.formule | fórmula válida
+ui.uumm | HH:MM
+ui.aanofuit | activado o desactivado
+p.ess | Gestión de energía | La página de inicio: qué hace la batería doméstica, qué está previsto y los botones para intervenir tú mismo.
+p.ess.accu | Batería y nivel de carga | Las 20 barras muestran lo llena que está la batería, un 5 % por barra. Rojo hasta el 25 %, naranja hasta el 50 %, verde por encima. Al cargar se llena la barra siguiente; al descargar se vacía la de arriba. // Al lado ves cuándo la batería llega a su objetivo o a su mínimo a este ritmo. Es una estimación que se recalcula cada 5 minutos.
+p.ess.status | Estado actual | Los valores en directo del Cerbo. **Modo Activo** tiene una línea por aparato: la batería doméstica, el cargador VE y los paneles solares, aunque no hagan nada. Debajo ves qué hace RESS y por qué, y en espera cuándo empieza la próxima carga o descarga. // Un guion significa que no ha llegado ningún valor en los últimos 2 minutos. En **Red**, el verde es inyección.
+p.ess.planning | Planificación (continua) | Todos los ciclos desde ahora hasta el último precio conocido. RESS siempre guarda bastante en la batería para la casa hasta la próxima carga y para eso mira 48 horas adelante. Un ciclo es cargar cuando la electricidad es barata y después descargar cuando es cara. // **Valle** es el precio medio de carga, **Pico** el precio medio de venta y **Margen** la diferencia. **SoC** muestra el porcentaje al inicio, después de cargar y después de descargar. // Los precios de mañana suelen llegar después de las 13:00. Hasta entonces RESS calcula con precios medios y muestra la carga posterior como provisional. En cuanto llegan los precios, RESS vuelve a planificar.
+p.ess.herbereken | Recalcular precios y bloques ahora | Obtiene los precios de nuevo y rehace la planificación. Una ventana muestra si ha funcionado y cuándo son la próxima carga y descarga. Casi nunca hace falta: ocurre solo cada 5 minutos. Si después de las 21:00 aún faltan los precios de mañana, puedes pedirlos tú mismo con este botón.
+p.ess.dess | Dynamic ESS | Elige quién controla la batería. **Activado**: Victron la controla a través de VRM. **Desactivado**: RESS sigue la planificación de esta página.
+p.ess.zonnebonus | Bono solar | Calcula con un precio de venta más alto entre la salida y la puesta del sol. Actívalo solo si tu proveedor da un bono solar.
+p.ess.handmatig | Cargar, descargar o esperar manualmente | Deja la planificación a un lado durante un rato. El botón indica cuánto tiempo. Después la planificación vuelve a mandar; si Dynamic ESS estaba activado, se activa de nuevo. // El botón del modo activo es verde. // Durante una sesión de aprendizaje de la batería estos botones no funcionan.
+p.ess.stop | Detener, alargar y acortar | **Detener Manual** vuelve enseguida a la planificación. Con + y - mueves el final del modo manual, 15 minutos por defecto.
+p.ess.analyse | Análisis de la batería y plan de (des)carga | Un panel de control. Verde está bien, naranja pide atención, rojo es un error. // El plan de (des)carga muestra los próximos cuartos de hora de carga y descarga con precio, potencia y SoC previsto. **Mostrar todos los cuartos** abre la lista completa. Los últimos mensajes están abajo del todo.
+p.statistieken | Estadísticas | Cuánta electricidad consumes, generas, cargas e inyectas, por cuarto de hora, hora o día.
+p.statistieken.periode | Elegir un período | Elige Ayer, Hoy, Mañana, Semana (7 días) o Mes (30 días). Mañana es una previsión y sigue en gris hasta que se conocen los precios de mañana. En **Historial** ves un día entero, con todas las sesiones y los costes. Si hay una carga del coche planificada, cuenta en Hoy y Mañana.
+p.statistieken.totalen | Totales | La suma del período elegido, con el importe y el precio medio por kWh en cada ficha. **Pagado y recibido de verdad** es lo que liquidas con la red, con el saldo a la derecha. // **Reparto en tu instalación** es un cálculo: lo que costaron la casa y el coche y lo que valieron la batería y el sol. El sol es gratis, la electricidad de la batería cuesta lo que costó cargarla. No sumes estos importes a la red. // **Consumo** es la casa sin el cargador VE. Si no hay precios guardados de un día, la página indica cuántos días abarca el importe. Con VRM como fuente solo ves kWh.
+p.statistieken.energie | Energía por hora o por día | Las barras llenas son medidas, las rayadas son una previsión. La línea azul es el SoC, que se lee en el eje derecho. La línea de puntos es el SoC previsto. Lo que el coche aún va a cargar también aparece rayado (amarillo). // La leyenda muestra el total de cada tipo, igual que las tarjetas. En **SoC** aparece el nivel de ahora, el del final del día o la media.
+p.statistieken.net | Red por cuarto de hora | Por encima de cero tomas electricidad de la red (rojo), por debajo inyectas (verde). Junto a **Ahora** está la potencia de este momento. La línea de puntos es la previsión.
+p.statistieken.bron | De dónde vienen los datos | Por defecto, de las mediciones del propio Cerbo. Si no las hay para un período, los datos vienen de VRM. Eliges la fuente en Ajustes, columna 7.
+p.statistieken.hdag | Historial: elegir un día | Elige **Historial** y retrocede o avanza un día con ‹ y › junto a la fecha, o haz clic en la fecha. El calendario muestra lo que costó o rindió cada día. Los días sin datos están en gris.
+p.statistieken.htot | Historial: totales del día | Lo que se consumió, generó, cargó e inyectó ese día, con los importes. Los precios se guardan desde el build 64. De los días anteriores solo ves kWh.
+p.statistieken.hlijst | Historial: sesiones y aparatos | Haz clic en una línea para abrirla. Ves cada sesión de carga y descarga de la batería y del coche, con horas, kWh y costes. La electricidad de tus paneles es gratis. La energía de la batería cuesta lo que costó cargarla. Al abrir la página todo está cerrado; como máximo hay una abierta a la vez. // Abre una sesión de carga del coche para ver la potencia medida cada 10 segundos, con la corriente ajustada en línea discontinua. Señala o toca el gráfico para ver los valores. Una sesión en curso se guarda en el Cerbo cada 15 minutos; en pantalla sigue avanzando con normalidad.
+p.ress | RESS | Los precios de la electricidad de hoy y mañana, y qué hará la batería y cuándo.
+p.ress.prijzen | Líneas de precio | En azul, lo que pagas por kWh; en verde punteado, lo que recibes por kWh. La línea roja es ahora, la morada es medianoche. // La línea blanca punteada es el SoC previsto. Pasa por el gráfico o tócalo para ver el precio exacto. // Si faltan precios, aquí se indica por qué, cuándo lo vuelve a intentar RESS y qué hace la batería mientras tanto.
+p.ress.balk | Barra de colores | Qué hace la batería por cuarto de hora: **azul** cargar, **verde** descargar, **naranja** espera. Entre los cuartos de hora de carga puede haber cuartos de hora de espera, porque justo esos son demasiado caros. Si un cuarto de hora de carga es medio amarillo, la batería también carga con el sol de tus propios paneles. La franja **rosa** de abajo muestra cuándo carga el coche: lo previsto y lo que ya ha ocurrido.
+p.ress.cycli | Ciclos sobre el gráfico | Cada corchete va desde el inicio de la carga hasta el final de la descarga. Los números son los mismos que en la planificación de Gestión de energía.
+p.ress.dalpiek | Diferencia valle-pico | La diferencia mínima entre el precio más bajo y el más alto para formar un ciclo. Cada ciclo muestra su diferencia real: verde es suficiente, rojo es muy poco.
+p.laadpaal | Cargador VE | Cargar el coche en los cuartos de hora más baratos, sin estorbar a la batería doméstica.
+p.laadpaal.status | Estado | Si el coche está conectado, a qué velocidad carga y cuántos kWh se han añadido en esta sesión. // Si el coche carga más despacio de lo elegido, debajo ves por qué y hasta cuándo. // La carga termina cuando el coche casi no pide corriente durante 5 minutos. El estado **Cargado** del cargador por sí solo no basta. Al 100 %, el coche puede seguir cargando un rato para equilibrar sus celdas. La duración se ajusta en Ajustes, columna 4.
+p.laadpaal.start | Iniciar y detener | El botón izquierdo inicia el temporizador o la carga, el derecho la detiene. Si no hay tiempo suficiente para llegar a tu objetivo, primero puedes elegir.
+p.laadpaal.ampere | Corriente de carga | Cuántos amperios por fase puede usar el coche. Con la carga inteligente, RESS lo elige por cuarto de hora.
+p.laadpaal.stand | Modo temporizador | **Carga inteligente** elige los cuartos de hora más baratos y tiene en cuenta la batería doméstica y el sol. Con **Inicio/parada** eliges tú la hora de inicio; con **Coche y objetivo** RESS calcula la hora de parada. Con **Apagado** y **Parada** no tienes que rellenar nada del coche. La papelera borra la planificación. // Tus elecciones solo se guardan al pulsar **Iniciar temporizador**. Si no inicias, se descartan en cuanto vas a otra página. // Durante una carga inteligente, el coche, el objetivo y la hora de fin son fijos. Haz clic primero en **Detener temporizador** para cambiarlos. // Si el coche no empieza solo, RESS lo intenta varias veces más. // Si con Inicio/parada o Parada no indicaste cuánta carga tiene el coche, la carga se detiene a la hora de parada.
+p.laadpaal.voorstel | Propuesta de carga | Busca en las próximas 24 horas los períodos seguidos más baratos para el tiempo de carga elegido. Con Guardar usas uno de ellos.
+p.laadpaal.auto | Coche | Elige el coche que vas a cargar. El tamaño de la batería y la pérdida de carga están en **Nombre y datos**. La pérdida se ajusta sola cuando, tras una sesión, indicas el porcentaje alcanzado. // Si tienes un dongle OBD2 en el coche y un lector (ESP32), también vinculas el dongle en **Nombre y datos**. Haz clic en la línea del nivel de batería para ver todos los datos del coche.
+p.laadpaal.aanvang | Batería al inicio y cargar hasta | Indica el porcentaje que muestra el coche ahora. Hay que hacerlo cada vez, porque el cargador no puede leerlo. En **Cargar hasta** eliges lo lleno que debe quedar. // Con un dongle OBD2, RESS lo rellena solo cuando el coche llega a casa, con la hora de la medición. Siempre puedes cambiarlo. Una medición nunca inicia la carga.
+p.laadpaal.klaar | Listo a las | La hora a la que el coche debe estar listo, hasta 24 horas por adelantado.
+p.laadpaal.stroom | Si la batería doméstica también carga | La conexión es demasiado pequeña para cargar ambos a plena potencia. Con **10 A** la batería doméstica mantiene la prioridad. Con **16 A** va primero el coche y la batería doméstica carga más despacio.
+p.laadpaal.resultaat | Planificación de la carga inteligente | Lo que necesita el coche, cuándo está listo y cuánto cuesta. La electricidad de tus paneles cuenta como gratis. A veces RESS propone usar la batería doméstica para el coche. Eso solo ocurre si lo confirmas aquí. // La carga inteligente empieza en el mejor momento y después carga sin interrupción hasta el objetivo. En los cuartos de hora más caros el coche baja a 6 A, la corriente más baja. Así el cargador no se apaga entre medias y el coche sigue despierto. La carga solo se detiene un momento si en la conexión no quedan 6 A. Si está activado seguir cargando después del 100% y el objetivo es 100%, después sigue cargando a 6 A para equilibrar las celdas.
+p.laadpaal.timer | Temporizador y costes | La hora de inicio y de parada con los costes previstos. Los cuartos de hora verdes son baratos, los rojos caros. Durante la carga ves lo que ha costado hasta ahora. // El temporizador funciona en el propio Cerbo, así que el teléfono y el panel pueden estar cerrados.
+p.jkbms | JK-BMS | Los datos de la propia batería, directamente de su sistema de gestión. Solo para consultar.
+p.jkbms.overzicht | Resumen | Tensión, corriente y cuánto queda en la batería. Un signo menos en la corriente o la potencia significa descarga.
+p.jkbms.cellen | Celdas y límites | La celda más alta, la más baja y la diferencia entre ellas. Una diferencia pequeña significa que las celdas están bien equilibradas. // **CCL**, **CVL** y **DCL** son los límites que la propia batería pone a la corriente de carga, la tensión de carga y la corriente de descarga.
+p.jkbms.laadsturing | Control de carga | **Batería llena a** es la tensión a la que la batería está realmente llena. Después del 100 %, RESS sigue cargando un rato hasta esa tensión.
+p.jkbms.alarmen | Alarmas | Cada casilla es una vigilancia. Verde es OK, naranja un aviso, rojo una alarma. Con una alarma, la batería puede detener por sí misma la carga o la descarga.
+p.jkbms.historie | Historial | Todo lo que ha entrado y salido de la batería. **SoH** es la salud que indica el propio sistema de gestión. Para una medición real, usa la página Salud de la batería.
+p.accugezondheid | Salud de la batería | Cuánto cabe aún en la batería en comparación con la primera medición, y lo bien que carga y descarga.
+p.accugezondheid.tegels | Las cinco cifras | **Salud**, **Capacidad** y **A plena potencia** vienen de la última sesión de aprendizaje. **Rendimiento total** y **Resistencia interna** los mide RESS cada mes, sin controlar nada. // Durante una sesión de aprendizaje ves aquí lo que pasa en ese momento, con el tiempo sin reserva en rojo.
+p.accugezondheid.sessie | Sesión de aprendizaje | Primero llena, luego vacía y otra vez llena. Así mide RESS lo que cabe de verdad en la batería. La primera vez es el 100 %. // **La más rápida** lo hace todo seguido, para estar sin reserva el menor tiempo posible. **La más barata** espera a las horas más baratas. **Empezar ahora** empieza enseguida. Siempre puedes detenerla. // Mientras dura la sesión, todos los demás botones de todas las páginas están en gris. Si el coche se está cargando, la sesión no empieza.
+p.accugezondheid.leeg | Sin reserva | Para una medición justa, la batería debe estar vacía de verdad, hasta que la celda más baja llegue a 3,00 V. Eso queda una sola vez por debajo de tu SoC mínimo. Si la red falla durante el tiempo en rojo, casi no tienes electricidad. Las horas están antes en la tabla.
+p.accugezondheid.grafiek | Gráfico | Potencia, corriente y tensión tal como las miden los inversores. De puntos lo previsto, en rojo el tiempo sin reserva. Señala un momento para ver las cifras, o mira solo la descarga o la recarga.
+p.accugezondheid.rendement | Rendimiento de los inversores | Cuánto se pierde en los inversores, por separado para **Carga** y **Descarga**. Cada mes RESS compara el lado red de los inversores con el JK-BMS; no controla nada con ello. Haz clic en **Por mes** y usa las flechas para otro mes. // **Juntos** es lo más preciso. Si el BMS mide la corriente un poco alta o baja, la carga se desvía unos puntos y la descarga lo mismo en sentido contrario.
+p.accugezondheid.uitkomst | Aplicar el resultado | RESS no cambia tus ajustes por sí solo. **Aplicar** pone el rendimiento medido o la capacidad medida en Ajustes, columna 4.
+p.accugezondheid.historie | Historial | Todas las sesiones de aprendizaje y debajo la evolución. Haz clic en una prueba para ver su gráfico; se guardan las mediciones de las 10 últimas. Una resistencia que sube despacio indica envejecimiento.
+p.accugezondheid.instellingen | Ajustes de la sesión de aprendizaje | Mantén la misma potencia de prueba y el mismo valor de vacía con la celda más baja en cada sesión para poder comparar las mediciones. La potencia de prueba vale para la descarga; la carga va tan rápido como se permita en ese momento. RESS te recuerda una nueva sesión a los 6 o 12 meses.
+p.instellingen | Ajustes | Nueve columnas, cuatro de ellas a la vista. Haz clic en un título, como **Potencias**, para abrir esa parte. Sigue abierta mientras tengas la sesión iniciada. Un signo de exclamación en el título pide atención, **sin guardar** significa que aún tienes que hacer clic en Guardar. // Haz clic en el signo de interrogación junto a un campo para ver su explicación. RESS calcula por sí mismo los campos claros; no los puedes cambiar.
+p.instellingen.k1 | 1. Potencia inversor y SoC | A qué velocidad puede cargar y descargar la batería, de día y de noche, y cuánto se puede vaciar. Con **Ajuste rápido** eliges tus inversores y conexión y RESS rellena las potencias.
+p.instellingen.k2 | 2. Márgenes de ciclo y fórmulas | Cuánto debe rendir un ciclo como mínimo y cómo el precio básico del mercado se convierte en tu precio. Si tus tarifas van a cambiar, introduce las nuevas fórmulas por adelantado en **Fórmulas a partir de una fecha**. Abajo del todo corriges los importes en Estadísticas.
+p.instellingen.k3 | 3. Ubicación y VRM | Tu dirección para la salida y la puesta del sol, y la conexión con VRM.
+p.instellingen.k4 | 4. Batería y seguridad | El tamaño de la batería, los valores seguros en caso de fallo, la duración de los modos manuales, los **Límites GX** y el modo ESS del Cerbo. Abajo ajustas que la batería se cargue del todo una vez por semana.
+p.instellingen.k5 | 5. Acceso | Cuentas, PIN, Authenticator y bloqueo automático. **Administrador** puede hacerlo todo, **Usuario** puede manejar pero no ajustar, **Invitado** solo puede mirar. // **¿Has olvidado tu PIN?** está debajo del campo del PIN. Si tu fecha de nacimiento y la respuesta a tu pregunta de seguridad son correctas, eliges enseguida un PIN nuevo. Si ya no los recuerdas, un administrador crea un PIN provisional en Cuentas. Un administrador solo puede hacerlo por su cuenta si el Authenticator está activado. Si no hay otra manera, haz clic en Node-RED, pestaña 0. Toegang, en **Toegang UIT** (acceso desactivado), da a tu cuenta un PIN nuevo en Cuentas y haz clic en **Toegang AAN** (acceso activado). // Si quieres abrir el panel fuera de casa, usa una VPN, por ejemplo Tailscale en el Cerbo. El paquete TailscaleGX (github.com/kwindrem/TailscaleGX) se instala con SetupHelper (github.com/kwindrem/SetupHelper). No abras puertos en tu router. El PIN también se aplica con una VPN. Los pasos están en las instrucciones de instalación, capítulo 9. // Si falta en el Cerbo el archivo de los códigos QR, lo repones con **Instalar el archivo QR**.
+p.instellingen.k6 | 6. API | De dónde vienen los precios de la electricidad y la previsión solar. Con **Probar** pruebas una fuente sin guardar nada.
+p.instellingen.k7 | 7. Datos | Cuánto tiempo se queda todo en el Cerbo y en la tarjeta SD, y cuándo estará casi lleno según la previsión. En la tarjeta SD abres también el registro. Abajo del todo haces una copia de seguridad de tus ajustes.
+p.instellingen.k8 | 8. Actualización | Con qué frecuencia las pantallas y la aplicación reciben datos nuevos, y cuántos datos gasta eso al día, más o menos.
+p.instellingen.k9 | 9. Dispositivos externos | Lo que mide un dispositivo tuyo, como un ESP32 en tu bomba de calor o ventilación. Se anuncia solo; haz clic en **Vincular un dispositivo** para mostrarlo. RESS no controla nada con ello. // En **Nivel de batería del coche (OBD2)** creas la clave del lector y eliges cuánto tiempo vale una medición. Solo un administrador ve esta columna.
+p.instellingen.opslaan | Guardar | Cada columna tiene su botón Guardar. Si un campo está mal, no se guarda nada y ves qué falla. Los valores correctos se aplican enseguida.
+v.snel | Elige tus inversores, fusible principal y batería. RESS calcula el límite de conexión y las potencias y los muestra primero. Después puedes cambiar los campos tú mismo.
+v.dessMinSocPct | Cuánto se puede vaciar la batería cuando controla Dynamic ESS.
+v.ladenMinSocPct | El mínimo que mantiene el Cerbo durante un bloque de carga.
+v.ontladenMinSocPct | La batería se descarga a la red hasta este nivel. La planificación lo tiene en cuenta. Más alto significa más reserva para la casa, pero menos ingresos.
+v.wachtMinSocPct | Cuánto puede vaciar la casa la batería mientras RESS está en espera.
+v.wachtAcSetpointW | Cuánta potencia puede venir de la red en espera. Un poco negativo significa: la casa funciona con la batería y se inyecta un poco. Si el coche carga, se suma la potencia del cargador.
+v.ladenDagStart | Desde esta hora valen las potencias de día.
+v.ladenNachtStart | Desde esta hora valen las potencias de noche. No puede ser igual que Modo día.
+v.ladenDagAcSetpointW | La velocidad máxima de carga de la batería de día.
+v.ontlaadDagAcSetpointW | La velocidad máxima de descarga de la batería de día. Escribe un número negativo.
+v.ladenNachtAcSetpointW | La velocidad máxima de carga de la batería de noche. Lo que queda de la conexión es para el coche.
+v.ontlaadNachtAcSetpointW | La velocidad máxima de descarga de la batería de noche. Escribe un número negativo.
+v.aansluitlimietNetKw | Cuánta potencia admite tu conexión a la red. RESS se queda por debajo. Una conexión de 3 x 20 A son unos 13,8 kW.
+v.nachtverbruikKw | El consumo medio de la casa por la noche. Puedes cambiarlo tú; RESS lo calcula de nuevo cada día al empezar el modo día, a partir de la noche pasada. Déjalo vacío para no cambiar nada. | El consumo medio de la casa por la noche. Déjalo vacío para no cambiar nada.
+v.nachtverbruikAuto | **Activado**: RESS rellena el consumo nocturno cada día al empezar el modo día, a partir de la noche pasada. **Desactivado**: tu valor se mantiene. Debajo ves entonces lo que se ha medido.
+v.huisMargePct | Cuánto guarda RESS además del consumo previsto de la casa.
+v.altijdHuisBewaren | Activado: después de descargar siempre queda bastante para la casa hasta la próxima carga. Desactivado: RESS elige por kWh lo que rinde más, inyectar o guardar.
+v.accuKostenPerKwh | Lo que cuesta en desgaste un kWh que pasa por la batería. Se resta del precio de venta, así que más alto significa menos ciclos.
+v.minCyclusVerschil | Lo que debe rendir un ciclo como mínimo por kWh. Más alto significa menos ciclos, pero mejores.
+v.energiebelasting | El impuesto sobre la energía por kWh, con IVA. Solo sirve para proponer una fórmula de compra nueva. A partir de 2027 ya no cuenta en la inyección.
+v.btwPct | Solo sirve para proponer una fórmula nueva. Las fórmulas no cambian automáticamente.
+v.inkoopOpslag | Lo que cobra tu proveedor por kWh además del precio del mercado. Solo sirve para proponer una fórmula.
+v.verkoopOpslag | Lo que paga tu proveedor por kWh inyectado además del precio del mercado. Solo sirve para proponer una fórmula.
+v.zonnebonusFactor | 1,10 significa un 10 % más durante las horas de sol. Solo sirve para proponer una fórmula.
+v.zonnebonusMaxKwh | Hasta cuántos kWh inyectados por año natural paga tu proveedor el bono solar. Vacío significa sin máximo. RESS cuenta la inyección entre la salida y la puesta del sol, también la de la batería, y después del máximo usa la fórmula de venta normal hasta el 1 de enero. Los días sin mediciones no cuentan. Debajo del campo ves cuánto se ha usado.
+v.formulaInkoop | Así se calcula tu precio de electricidad. **p** es el precio básico del mercado sin IVA. Puedes usar números, p, + - * / y paréntesis.
+v.formulaVerkoop | Así se calcula tu precio de inyección, con **p** como precio básico del mercado. Tu propia fórmula nunca cambia sola. Desde el 1 de enero de 2027, los particulares en los Países Bajos normalmente ya no reciben IVA ni impuesto energético por la inyección: comprueba lo que paga tu proveedor.
+v.formulaVerkoopZonnebonus | El precio de inyección entre la salida y la puesta del sol cuando el bono solar está activado. Si la fórmula tiene la forma **(...)*1.10** y el importe es negativo, el 10 % extra no se aplica.
+v.tarieven | Para cuando cambien tus tarifas, por ejemplo el 1 de enero de 2027. Introduce la fecha y las tres fórmulas nuevas y haz clic en Guardar. Hasta ese día valen las fórmulas normales, después estas. // Los precios se calculan por cuarto de hora con las fórmulas de ese día, también en Estadísticas. // RESS nunca rellena nada aquí por sí mismo. Cuando las fórmulas ya están en vigor, **Aplicar** las pasa a las fórmulas normales.
+v.herstel | Si tus fórmulas fueron incorrectas durante un tiempo, los importes de esos días en Estadísticas no son correctos. Corrige primero tus fórmulas, elige el periodo y haz clic en **Ver qué cambia**. Ves la diferencia. Nada cambia hasta que haces clic en **Corregir**. // Tus kWh no cambian y antes se guarda una copia de lo anterior.
+v.laadDoelSocPct | La carga se detiene en este porcentaje.
+v.naladenMaxMin | Cuánto tiempo sigue cargando la batería después del 100 % para quedar realmente llena. 0 significa no seguir cargando. El tiempo se ajusta solo. | Cuánto tiempo como máximo sigue cargando la batería después del 100 % para quedar realmente llena. 0 significa no seguir cargando.
+v.naladenVanafSocPct | La carga adicional hasta la tensión más alta solo empieza cuando la batería ha alcanzado este porcentaje. Con 100 % solo ocurre si la batería se ha cargado del todo. Si la planificación termina antes, por ejemplo al 80 %, RESS no sigue cargando.
+v.naladenAuto | **Activado**: RESS ajusta la duración máxima de carga al 100 % según lo que tu batería ha necesitado. **Desactivado**: tu valor se mantiene. Debajo ves entonces el consejo.
+v.evDoorladenMin | Cuánto tiempo como máximo puede seguir cargando el coche tras el 100 % para equilibrar sus celdas. Si deja de pedir corriente antes, la carga termina antes. 0 significa: parar al 100 %. Se hace a 6 A, la corriente más baja, con carga inteligente, Inicio/parada y Parada. // Si cargas el coche a un porcentaje menor, simplemente para ahí.
+v.accuCapaciteitKwh | El tamaño utilizable de tu batería. Hace falta para la planificación. Indica al menos 1 kWh; con 0, RESS no hace planificación y la batería queda en espera. El valor real se mide con una sesión de aprendizaje en la página Salud de la batería.
+v.rendementPct | Lo que recuperas de un kWh cargado. 90 % significa que se pierde 1 de cada 10 kWh. Después de una sesión de aprendizaje puedes aplicar el rendimiento medido en la página Salud de la batería.
+v.maxWachtSetpointW | El límite del campo Consigna de red en espera de la columna 1.
+v.veiligSetpointW | El Cerbo recibe este valor si un valor no es válido o faltan ajustes.
+v.veiligMinSocPct | El mínimo que vale cuando algo va mal.
+v.neutraalDessSetpointW | Se aplica en cuanto activas Dynamic ESS, para que no quede un valor antiguo de RESS.
+v.balans | Una vez por semana RESS carga la batería al 100 % y la mantiene ahí un rato, para equilibrar las celdas. Elige un día que suela venir bien. // Si ese día es caro y no hay ninguna carga prevista, RESS lo aplaza. Aquí ves de qué día a qué día, y por qué. Pasado el número de días que elijas, se hace en cualquier caso. // La batería solo cuenta como llena si ha estado bastante tiempo a su tensión más alta; el 100 % por sí solo no basta.
+v.handmatigOverrideDuurMin | Cuánto dura un modo manual. También aparece en los botones de Gestión de energía.
+v.handmatigMinDuurMin | La duración más corta que puedes elegir.
+v.handmatigMaxDuurMin | La duración más larga, también al alargar.
+v.handmatigStapMin | Cuánto añaden o quitan cada vez los botones + y -.
+v.gxMaxLaadvermogenW | La potencia de carga más alta fuera de los bloques de carga. -1 es sin límite, vacío es no cambiar.
+v.gxMaxOmvormerW | La potencia de descarga más alta fuera de los bloques de descarga. -1 es sin límite, vacío es no cambiar.
+v.gxMaxTerugleveringW | Cuánto inyectas a la red como máximo. -1 es sin límite, vacío es no cambiar.
+v.vrmSite | El número de tu instalación en VRM. Está en la dirección de tu página de VRM, después de installation.
+v.vrmToken | La clave que da al Cerbo acceso a VRM. Después de guardar solo ves los últimos 4 caracteres. Dejarlo vacío significa: mantener la actual.
+v.adres | Calle, número y ciudad. Después haz clic en Buscar ubicación GPS para rellenar las coordenadas.
+v.lat | Lo rellena Buscar ubicación GPS. También puedes cambiarlo tú mismo.
+v.lng | Lo rellena Buscar ubicación GPS. También puedes cambiarlo tú mismo.
+v.af:gs | Calculado. Lo que RESS toma entonces de la red o inyecta. Al cargar es el límite de la conexión, al descargar la potencia de descarga más la producción solar, hasta el límite de la conexión.
+v.af:a | Calculado. El límite de tu conexión en amperios por fase.
+v.af:laadpaal | Calculado. Lo que queda de noche para el coche: límite de la conexión menos carga de noche máx. menos consumo nocturno. Rojo significa muy poco para cargar.
+v.af:cvl | Calculado. La tensión a la que la batería está llena según el JK-BMS.
+v.tg.pincode | Pide un PIN al abrir el panel.
+v.tg.auth | Pide también un código de una aplicación como Google Authenticator. Solo es posible cuando hay un Authenticator vinculado.
+v.tg.accounts | Añade personas, elige su rol, cambia su PIN o quítales el acceso.
+v.tg.gast | Permite cuentas con el rol Invitado. Los invitados solo pueden mirar.
+v.tg.aanvraag | Se puede pedir acceso en la pantalla de inicio de sesión. Aquí apruebas o rechazas la solicitud.
+v.tg.koppel | Vincula una aplicación con un código QR o elimina un vínculo antiguo.
+v.tg.slot | Después de este tiempo sin actividad, el panel vuelve a pedir el PIN.
+v.api.naam | El nombre que aparece en los mensajes y en el panel.
+v.api.url | La dirección de donde RESS obtiene los datos. RESS rellena las palabras entre llaves.
+v.api.datum | Cómo quiere la fuente la fecha en la dirección.
+v.api.energietype | La palabra o el número que usa esta fuente para los precios de la electricidad.
+v.api.interval | El valor en la dirección para los precios por cuarto de hora. Al lado está el de los precios por hora, como reserva.
+v.api.key | La clave de la fuente, si pide una. Solo está en el Cerbo. Dejarlo vacío significa: mantener la actual.
+v.api.keyHeader | Indica el nombre de la cabecera si la fuente espera la clave ahí. Vacío significa: la clave está en la dirección.
+v.api.pad | Dónde está la lista de valores en la respuesta.
+v.api.velden | Los nombres de los campos con la hora y el valor en esa lista.
+v.api.eenheid | La unidad en que la fuente da el precio básico. El IVA, el recargo y el impuesto los calcula la columna 2.
+v.api.nietvrij | Cómo reconoce RESS que los precios de mañana aún no están. Entonces lo intenta más tarde.
+v.api.zonaan | Obtiene el sol previsto. La planificación deja entonces sitio en la batería para tu propia electricidad.
+v.api.elke | Cada cuánto se obtiene la previsión solar. Más a menudo gasta más de tus consultas gratuitas.
+v.api.rendement | Qué parte de la radiación convierte tu instalación en electricidad. Con **Ajustar automáticamente**, RESS lo acerca cada noche un 2% como máximo a tu producción medida, tras 5 días útiles.
+v.api.panelen | Haz clic en las direcciones de tus paneles. Indica la potencia y la inclinación por dirección.
+v.geg.export | Pone todos los ajustes en un archivo cifrado con tu PIN: en el Cerbo (5 como máximo), en una memoria USB o tarjeta SD, o en tu ordenador o teléfono. En la misma lista restauras, descargas, copias o borras una copia. // Al restaurar e importar ves primero qué cambia; nada cambia hasta que pulsas **Continuar**.
+v.geg.sdkaart | Cada noche RESS guarda una copia de tu historial en la tarjeta SD. Con **Recuperar el historial de la tarjeta** añades lo que falta en el Cerbo. Además, RESS escribe en ella el registro cada cuarto de hora. El original de tu historial se queda en el Cerbo. // Para sacar la tarjeta, haz clic primero en **Retirar la tarjeta SD** y espera al mensaje de que ya puedes. // Si pone **RESS no puede usarla**, RESS no puede escribir en la tarjeta. Eso ocurre con una tarjeta nueva. En las instrucciones de instalación, capítulo 8, se explica cómo prepararla una sola vez. // Para copiar los gráficos de carga del coche en la tarjeta hace falta el módulo de acceso 1.3.0.
+v.geg.logjaren | Cuánto tiempo se queda todo en la tarjeta SD: el historial, los gráficos de carga y el registro. Después se borra el mes más antiguo, antes solo si la tarjeta está llena al 90%. RESS nunca borra copias de seguridad. // Con el botón **Registro** buscas por día qué planificó RESS, qué hizo y por qué, y descargas un día o un periodo. No contiene PIN, claves ni dirección.
+v.geg.bron | De dónde saca Estadísticas sus datos. El Cerbo mide él mismo cada 5 segundos.
+v.geg.terug | Cuánto tiempo se quedan las mediciones en el Cerbo. Después se borra el mes más antiguo. Con una tarjeta SD en el Cerbo, solo cuando ese mes ya está en la tarjeta.
+v.geg.max | Cuánto espacio pueden ocupar las mediciones. Por encima se borra el mes más antiguo.
+v.geg.vrm | Obtiene días antiguos de VRM. Tus propias mediciones nunca se sobrescriben. Obtener un año tarda alrededor de un cuarto de hora; mientras tanto puedes ir a otra página. // Debajo del botón ves el progreso y lo que falla, si es el caso. Al final se indica desde qué fecha hay datos.
+v.ver.scherm | Con qué frecuencia una página recibe datos nuevos, en el panel y en la aplicación. Un intervalo más largo gasta menos datos. Tras un clic, la página se actualiza a toda velocidad unos segundos. // La aplicación sigue los mismos tiempos cuando es posible; los mensajes grandes se envían como máximo cada 15 o 60 segundos. El consumo está medido.
+v.ver.open | Solo envía datos a la página que tienes abierta, en el panel y en la aplicación. La medición y el control de la batería siguen como siempre.
+v.ver.internet | Lo que RESS descarga por sí mismo, aunque no haya ninguna pantalla abierta. La previsión solar es el mismo ajuste que en la columna 6.
+v.ver.vast | Esto ocurre en el propio Cerbo y no gasta datos. El ritmo es fijo porque el control de la batería depende de él.
+v.ver.dag | Indica cuántas horas al día están abiertos el panel y la aplicación. El total del día es una estimación: los gráficos no tienen el mismo tamaño todos los días.
+s.auto | Cargar el coche para mañana
+s.auto.1 | Elige tu coche | Conecta el cable y elige aquí tu coche. Si aún no está, haz clic en Coche nuevo. Pon el modo temporizador en Carga inteligente.
+s.auto.2 | Indica lo lleno que está ahora | Míralo en el coche y copia el porcentaje.
+s.auto.3 | Elige el objetivo y la hora | ¿Cuánto debe cargarse el coche y cuándo debe estar listo?
+s.auto.4 | Mira los costes | Ves en qué cuartos de hora carga el coche y cuánto cuesta.
+s.auto.5 | Haz clic en Iniciar temporizador | A partir de ahora se encarga el Cerbo. Puedes cerrar el panel.
+s.nu-laden | Cargar o descargar la batería doméstica ahora
+s.nu-laden.1 | Elige cargar o descargar | El botón se pone verde. Indica cuánto durará.
+s.nu-laden.2 | Ajusta el tiempo | Alarga o acorta si quieres.
+s.nu-laden.3 | Detener antes | Detener Manual vuelve enseguida a la planificación. Si no haces nada, ocurre solo.
+s.waarom | Entender por qué la batería está en espera
+s.waarom.1 | Mira Modo Activo | Si pone ESPERA, no hay nada previsto para este cuarto de hora. Es normal: solo se carga y descarga cuando rinde lo suficiente.
+s.waarom.2 | Mira el próximo ciclo | Aquí ves cuándo la batería volverá a cargar o descargar. Si pone No hay ciclos rentables, la diferencia de precio es demasiado pequeña.
+s.waarom.3 | Mira los precios | El gráfico muestra el motivo: se carga en los valles y se descarga en los picos.
+s.reserve | Guardar más electricidad para la casa
+s.reserve.1 | Activa Guardar siempre suficiente para la casa | La descarga se detiene entonces a tiempo, para que la casa funcione con la batería hasta la próxima carga.
+s.reserve.2 | Elige un margen | Con un 20 %, RESS guarda una quinta parte más que el consumo previsto.
+s.reserve.3 | Haz clic en Guardar | La planificación se rehace enseguida.
+s.reserve.4 | Comprueba el resultado | La columna SoC muestra el porcentaje después de descargar, y debajo lo que se guarda para la casa.
+s.prijzen | Cambiar tu tarifa eléctrica
+s.prijzen.1 | Indica los recargos | Copia los importes con IVA de tu contrato.
+s.prijzen.2 | Haz clic en Guardar | Recibes una propuesta para las fórmulas. No cambian solas.
+s.prijzen.3 | Copia las fórmulas | Escribe la propuesta en los tres campos y haz clic otra vez en Guardar.
+s.gezond | Medir la salud de la batería
+s.gezond.1 | Elige un momento | La más rápida suele ir bien. Elige un día en que no tengas que cargar el coche.
+s.gezond.2 | Mira cuándo no hay reserva | La batería se vacía del todo una vez. Si la red falla en ese tiempo, casi no hay electricidad.
+s.gezond.3 | Inicia o programa la sesión | Después no tienes que hacer nada. Aquí ves el progreso y siempre puedes detenerla.
+s.gezond.4 | Aplica el resultado | Tras la sesión ves aquí el rendimiento y la capacidad medidos, con un botón para aplicarlos.
+m.1 | Congelado: descarga en pausa | El SoC ya no cambia aunque la batería trabaja. RESS detiene la descarga hasta que los valores vuelvan a ser correctos. Mira en la página JK-BMS si la batería está conectada.
+m.2 | Desactualizado (junto al SoC) | No ha llegado ningún SoC en 60 segundos. Suele arreglarse solo. Si sigue así, revisa la conexión entre la batería y el Cerbo.
+m.3 | Aún sin publicar | Los precios de mañana aún no están. RESS lo intenta a cada hora en punto de 13:00 a 21:00. No tienes que hacer nada. Después de las 21:00 puedes pedirlos tú mismo con **Recalcular precios y bloques ahora**.
+m.4 | La planificación usa precios por hora | Los precios por cuarto de hora aún no se han publicado. Mientras tanto, RESS planifica con precios por hora y los sustituye solo.
+m.5 | Falta el token de VRM o el ID del sitio | Sin estos datos RESS no puede enviar los precios de venta a VRM. La planificación de RESS sigue funcionando.
+m.6 | Keep batteries charged | El Cerbo está en un modo ESS equivocado y RESS no puede controlar bien la batería. Ponlo en Optimized sin BatteryLife en el Cerbo.
+m.7 | No hay ciclos rentables | La diferencia entre las horas baratas y caras es demasiado pequeña. La batería alimenta la casa y espera mejores precios.
+m.8 | No guardado | Uno o más campos están mal. El mensaje indica cuáles. Hasta que lo corrijas, valen los valores antiguos.
+m.9 | Sesión de aprendizaje detenida | La medición se interrumpió y no cuenta. El mensaje indica el motivo. La planificación normal funciona de nuevo. Resuelve la causa e inicia una sesión nueva.
+m.10 | Sesión de aprendizaje rechazada | Lo que entró y lo que salió difieren demasiado. Probablemente el sistema de gestión de la batería no mide bien la corriente. Repite la medición.
+m.11 | RESS está apagado | El interruptor principal está apagado: RESS ya no controla, planifica ni descarga nada. Victron controla la batería por sí mismo y las estadísticas siguen midiendo. Solo se puede encender en Node-RED, pestaña 0. Toegang, grupo superior: RESS AAN.
+m.12 | Los botones están en gris | Hay una sesión de aprendizaje de la batería en marcha. Haz clic en un botón gris para ver cuándo termina. Puedes seguir mirando las páginas. Si no quieres esperar, detén la sesión en la página Salud de la batería; la medición se pierde.
+m.13 | Tarjeta SD: no encontrada, ilegible o llena | Tus ajustes y mediciones están a salvo en el Cerbo; solo la copia de la tarjeta no se actualiza. Comprueba que la tarjeta esté bien puesta en el Cerbo. En **Ajustes**, columna 7, ves su estado y puedes retirarla o dejar de usarla.
+m.14 | El coche no empieza a cargar | RESS lo ha intentado varias veces, pero el coche no pide corriente. Desbloquea y bloquea el coche, o desenchúfalo y vuelve a enchufarlo. La planificación se mantiene.
+t.1 | Página anterior o siguiente
+t.2 | En Gestión de energía: recorrer los ciclos
+t.3 | En Estadísticas: otro período
+t.4 | En Ajustes: mover las columnas
+t.5 | Abrir o cerrar el menú: mantener la segunda pulsación medio segundo
+t.6 | Bloquear el panel: mantener la segunda pulsación medio segundo
+t.7 | En el menú lateral: abrir la página, bloquear o cerrar sesión
+t.8 | Cerrar el menú lateral o la ayuda
+t.9 | Abrir o cerrar esta ayuda
+t.10 | En el registro: otro tipo
+t.11 | En el registro: recorrer las líneas
+t.12 | En el registro: cerrar
