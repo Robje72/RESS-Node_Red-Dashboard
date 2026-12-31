@@ -1,4 +1,4 @@
-// Proeven van het bewaren op de Cerbo en de SD-kaart (build 78): "Op de SD-kaart alleen wissen als de periode of opslag bereikt is, nooit eerder!" (Robert, 31-12-2026)
+// Proeven van het bewaren op de Cerbo en de SD-kaart (build 78): "Op de SD-kaart alleen wissen als de periode of opslag bereikt is, nooit eerder!" (31-12-2026)
 //   node tools/opslag/test-bewaren.js
 const fs = require("fs"), os = require("os"), path = require("path"), CERBO = path.join(__dirname, "..", "..", "cerbo", "ress-toegang.js");
 let fouten = 0; const ok = (naam, goed, extra) => { if (!goed) fouten++; console.log((goed ? "ok   " : "FOUT ") + naam + (goed ? "" : "  " + JSON.stringify(extra))); };

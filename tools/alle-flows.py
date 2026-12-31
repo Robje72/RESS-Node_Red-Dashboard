@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Voegt alle tabbladen uit flows/aangepast/ samen tot één importbestand:
 flows/RESS-Node_Red-Dashboard_VERSIE_buildN_JJJJ-MM-DD_UUMM.json (versienaam, buildnummer, datum en tijdstip van bouwen, Nederlandse tijd).
-Tot en met build 77 heette dat bestand alle-flows_buildN_JJJJ-MM-DD_UUMM.json (Robert, 31-12-2026).
+Tot en met build 77 heette dat bestand alle-flows_buildN_JJJJ-MM-DD_UUMM.json (31-12-2026).
 
 Draai dit na elke wijziging aan een flow:  python3 tools/alle-flows.py
 - Is de inhoud gelijk aan het nieuwste bestaande bestand, dan blijft dat bestand staan (geen nieuwe naam).
@@ -28,7 +28,7 @@ BRON = os.path.join(ROOT, "flows", "aangepast")
 MAP = os.path.join(ROOT, "flows")
 
 BUILD_NODE = "adf10dd5393ec239"  # Taal-Dropdown in Zijmenu (5.0)
-# Versienaam, in elke taal gelijk (Robert, 31-12-2026). Een nieuwe versie zet Robert; het buildnummer telt gewoon door
+# Versienaam, in elke taal gelijk (31-12-2026). Een nieuwe versie zetten we met de hand; het buildnummer telt gewoon door
 VERSIE = open(os.path.join(ROOT, "tools", "versie.txt"), encoding="utf-8").read().strip()
 BESTAND = "RESS-Node_Red-Dashboard"
 VERSIE_NAAM = re.sub(r"\s+", "-", VERSIE)   # in bestandsnamen

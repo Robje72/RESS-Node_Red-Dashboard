@@ -804,7 +804,7 @@ function maakOpslag(o) {
         meet(await logLijst(m)); logOpgeruimd = vandaag; perMaand = null;
     }
 
-    // ---- bewaren op de SD-kaart (1.5.0, Robert 31-12-2026): "alleen wissen als de periode of opslag bereikt is, nooit eerder". Dit is de enige plek waar RESS op de kaart iets
+    // ---- bewaren op de SD-kaart (1.5.0, 31-12-2026): "alleen wissen als de periode of opslag bereikt is, nooit eerder". Dit is de enige plek waar RESS op de kaart iets
     // van de geschiedenis, de laadgrafieken, het logboek of de metingen van de auto wist: steeds de hele oudste maand. Wat er op de Cerbo gebeurt telt hier niet mee.
     // Periode: hooguit een maand per nacht, zodat een klok die even fout staat niet alles weghaalt. Opslag: boven 90% gebruikt, en alleen als wissen ook echt genoeg oplevert
     // (staat de kaart vol met andere bestanden, dan wist RESS niets). De laatste 12 maanden blijven altijd staan. Backups van de instellingen raakt dit nooit aan.

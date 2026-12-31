@@ -1,4 +1,4 @@
-// Maakt de README en de installatie-instructies als PDF, voor de oplevering bij elke build (Robert, 31-12-2026): Nederlands en Engels, met het buildnummer in
+// Maakt de README en de installatie-instructies als PDF, voor de oplevering bij elke build (31-12-2026): Nederlands en Engels, met het buildnummer in
 // de naam en de taalcode in hoofdletters aan het eind, net als bij de app: README_VERSIE_buildN_JJJJ-MM-DD_UUMM-NL.pdf
 //   cd tools/demo && npm install && cd ../.. && node tools/pdf.mjs DOELMAP [nl en]
 // De PDF's horen niet in de repo. Vraagt playwright (Chromium) en marked (staat in tools/demo).

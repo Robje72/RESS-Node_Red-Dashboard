@@ -58,7 +58,7 @@ zet("a7c1e5f90b3d2301", [
       :data-vak-stand="st.openAanvragen ? st.openAanvragen + (st.openAanvragen === 1 ? ' open aanvraag' : ' open aanvragen') : ''" data-vak-soort="let">
 """),
     ("    </template>\n\n    <!-- Accounts -->\n", "    </template>\n    </div>\n\n    <!-- Accounts -->\n"),
-    # Module actueel, maar het QR-bestand ontbreekt (Robert, 30-12-2026: "Ja, voeg toe")
+    # Module actueel, maar het QR-bestand ontbreekt (30-12-2026: "Ja, voeg toe")
     ("""      <div v-if="!st.hoofd" class="uitleg let">""", """      <div v-if="!moduleOud && st.qrBeschikbaar === false" class="uitleg let">Op de Cerbo ontbreekt het bestand voor QR-codes. Een Authenticator koppelen kan nu alleen met de sleutel.</div>
       <div v-if="!moduleOud && st.qrBeschikbaar === false" class="rij"><v-btn color="primary" @click="qr">QR-bestand plaatsen</v-btn></div>
       <div v-if="!st.hoofd" class="uitleg let">"""),
@@ -82,12 +82,12 @@ regels += [
 ]
 zet("a7c1e5f90b3d2304", regels, "data-vak=")
 
-# ---- 7. Gegevens: Logboek bewaren hoort bij de SD-kaart, met een eigen Opslaan (Robert, 31-12-2026) ----
+# ---- 7. Gegevens: Logboek bewaren hoort bij de SD-kaart, met een eigen Opslaan (31-12-2026) ----
 UITLOG = "In het logboek staat wat RESS plande en deed, elke minuut de metingen, en meldingen. Geen pincodes, sleutels of adres. Oudere dagen gaan vanzelf weg."
 UITTERUG = "Ouder dan de termijn, of boven de maximale opslag: het oudste maandbestand wordt verwijderd."
 UITCERBO = "Daarna gaat de oudste maand van de Cerbo af. Zit er een SD-kaart in, dan pas als die maand daarop staat. Bij Onbeperkt pas als de maximale opslag bereikt is."
 UITKAART = "Voor alles op de kaart: geschiedenis, laadgrafieken en logboek. Daarna gaat de oudste maand eraf, bij Onbeperkt pas als de kaart bijna vol is (90%). Wat op de Cerbo wordt gewist, blijft hier staan. Backups van de instellingen wist RESS nooit."
-# Logboek met de toetsen (Robert, 31-12-2026): links/rechts door de soorten, op/neer door de regels, Esc sluit. Alleen als het logboek open is, en nooit in een keuzelijst of invoerveld (Esc wel).
+# Logboek met de toetsen (31-12-2026): links/rechts door de soorten, op/neer door de regels, Esc sluit. Alleen als het logboek open is, en nooit in een keuzelijst of invoerveld (Esc wel).
 LOGTOETS = """    lbToets(e) {
       if (!this.lb.open || e.ctrlKey || e.altKey || e.metaKey) return;
       const veld = /^(SELECT|INPUT|TEXTAREA)$/.test((e.target && e.target.tagName) || ''), H = document.querySelector('.ess-lb');
@@ -180,7 +180,7 @@ zet("a7c1e5f90b3d2320", [
     ("velden: Object.assign({}, this.v), bevestigd", "velden, bevestigd"),
     (".ess-geg .rij {", ".ess-geg .deel { display: flex; flex-direction: column; gap: 12px; }\n.ess-geg .rij {"),
     (".ess-geg .kopje { font-weight: 700; font-size: 14px; margin-top: 6px; padding-top: 10px; border-top: 1px solid #2e3440; }\n", ""),
-    # Ophalen uit VRM (Robert, 31-12-2026): een fout zonder tekst was onzichtbaar, en na afloop hoort de verste datum erbij. Geen pop-up.
+    # Ophalen uit VRM (31-12-2026): een fout zonder tekst was onzichtbaar, en na afloop hoort de verste datum erbij. Geen pop-up.
     ('v-if="s.vrm && s.vrm.tekst" :class="{ fout: !!s.vrm.fout }">{{ s.vrm.fout || s.vrm.tekst }}</div>', 'v-if="s.vrm && (s.vrm.fout || s.vrm.tekst)" :class="{ fout: !!s.vrm.fout }"><div>{{ s.vrm.fout || s.vrm.tekst }}</div><div v-if="!s.vrm.fout && !s.vrm.bezig && s.oudste"><span>Gegevens vanaf</span> <span>{{ s.oudste }}</span></div></div>'),
 ], "data-vak=")
 
@@ -202,7 +202,7 @@ zet("a7c1e5f90b3d2321", [
 """),
 ], "bijnaVol", "func")
 
-# ---- Rekenvelden: geen gelijke knophoogte meer (Robert, 31-12-2026: "gewoon er direct onder"), kopje Laadpaal laden in de nacht is nu de kop van een onderdeel ----
+# ---- Rekenvelden: geen gelijke knophoogte meer (31-12-2026: "gewoon er direct onder"), kopje Laadpaal laden in de nacht is nu de kop van een onderdeel ----
 t = N["a7c1e5f90b3d2213"]["format"]
 if "lijnUit" in t:
     a, b = t.index("    // Opslaan/Annuleren van alle formulieren op dezelfde hoogte"), t.index("  }\n};\n</script>")
@@ -246,7 +246,7 @@ zet("c699a41c7d7d1d5b", [
 for id, a, v in (("4e8b2d6a1f9c7053", 'class="ess-locvrm"', "gevuld"), ("a7c1e5f90b3d2304", 'class="ess-apis"', "gevuld"), ("a7c1e5f90b3d2320", 'class="ess-geg"', "gevuld"), ("a7c1e5f90b3d2301", 'class="ress-tg"', "geladen")):
     zet(id, [("<div " + a, f'<div :data-geladen="{v}" ' + a)], "data-geladen=")
 
-# ---- Toetsen van het zijmenu (Robert, 31-12-2026): menu en vergrendelen pas als de tweede druk minstens 0,5 s wordt vastgehouden; niets doen als het logboek open is ----
+# ---- Toetsen van het zijmenu (31-12-2026): menu en vergrendelen pas als de tweede druk minstens 0,5 s wordt vastgehouden; niets doen als het logboek open is ----
 t = N["b50a000000000001"]["format"]
 if "HOUD_MS" not in t:
     a, z = t.index("      if (e.key === 'ArrowRight' && !open) {\n"), t.index("      if (open) {\n        const lijst = items();")

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Handleiding in het dashboard: zet de teksten uit handleiding/ in tabblad 5.0.
 
-  python3 tools/handleiding.py             nodes in 5.0 bijwerken (daarna, op opdracht van Robert, tools/alle-flows.py)
+  python3 tools/handleiding.py             nodes in 5.0 bijwerken (daarna, op opdracht, tools/alle-flows.py)
   python3 tools/handleiding.py --vertaald  zelfde, en vastleggen dat alle vertalingen bij de huidige Nederlandse tekst horen
   python3 tools/handleiding.py --controle  alleen controleren (doet tools/alle-flows.py ook)
 
