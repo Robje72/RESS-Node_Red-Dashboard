@@ -6,13 +6,13 @@ Node-RED flows voor een Victron Cerbo GX die kunnen schakelen tussen **VRM Dynam
 kwartierblokken (**RESS**) op basis van de EnergyZero-kwartierprijzen. Daarbij horen een dashboard (Node-RED Dashboard 2.0)
 met zes pagina's, een koppeling met de Victron-app via MQTT, een laadpaalpagina met timer en kosten, en een JK-BMS-pagina.
 
-> **Let op:** deze README beschrijft <!--versie-->Pre-release 1.0.0<!--/versie--> · Build <!--build-->78<!--/build-->. Alle schermafdrukken zijn van build 78, gemaakt met voorbeeldgegevens, en tonen het Engelse dashboard. Onderdelen die nog niet gebouwd zijn, staan gemarkeerd met **(gepland)**.
+> **Let op:** deze README beschrijft <!--versie-->Pre-release 1.0.0<!--/versie--> · Build <!--build-->79<!--/build-->. Alle schermafdrukken zijn van build 78, gemaakt met voorbeeldgegevens, en tonen het Engelse dashboard. Onderdelen die nog niet gebouwd zijn, staan gemarkeerd met **(gepland)**.
 
 > **Installeren of bijwerken?** Volg [INSTALL.nl.md](INSTALL.nl.md): van een lege GX tot een werkend dashboard, een bestaand dashboard bijwerken, en de toegangsmodule.
 
 ### Demo in de browser
 
-[`demo/ress-dashboard-demo_Pre-release-1.0.0_build78_2026-12-31_1537.html`](demo/ress-dashboard-demo_Pre-release-1.0.0_build78_2026-12-31_1537.html) is het hele dashboard in één bestand. Download het en open het in een browser; installeren of internet is niet nodig.
+[`demo/ress-dashboard-demo_Pre-release-1.0.0_build79_2027-01-01_1103.html`](demo/ress-dashboard-demo_Pre-release-1.0.0_build79_2027-01-01_1103.html) is het hele dashboard in één bestand. Download het en open het in een browser; installeren of internet is niet nodig.
 
 ![Demo in de browser](docs/readme/0c-demo.png)
 
@@ -25,6 +25,7 @@ met zes pagina's, een koppeling met de Victron-app via MQTT, een laadpaalpagina 
 
 | Build | Wijzigingen |
 | --- | --- |
+| 79 | **Accu laadt weer volgens de planning**: haalde een laadblok zijn laaddoel en plande RESS er daarna kwartieren bij, dan laadde de accu in die nieuwe kwartieren niet. Dat is hersteld (fout sinds build 74). **Laad- en ontlaadblokken in de app**: voorbije blokken tonen de kWh die echt gemeten is; daar stond vaak 0,0. **Backup**: de naam van het bestand begint nu met `RESS-Backup`, met de versienaam en het buildnummer erin. Oude backups blijven bruikbaar. **Toegangsmodule 1.5.1**, alleen nodig voor de nieuwe naam |
 | 78 | **Instellingen**: elk onderdeel klapt open en dicht met één klik, en blijft zo zolang je bent ingelogd. *Formules vanaf een datum* staat nu in een pop-up. **Externe apparaten** (nieuwe kolom 9): bijvoorbeeld een ESP32 bij je warmtepomp of ventilatie meldt zich zelf aan, en na één keer koppelen toont RESS wat hij meet. **Accustand van de auto**: met een OBD2-dongle in de auto en een ESP32 als lezer vult RESS *Accu bij aanvang* bij *Slim laden* zelf in. **Zonnebonus**: vul in hoeveel kWh je leverancier per jaar vergoedt; daarna rekent RESS met de gewone verkoopformule. **Bewaren**: je kiest apart hoe lang gegevens op de Cerbo en op de SD-kaart blijven, en ziet wanneer het bijna vol is. De Cerbo wist een maand pas als die ook op de kaart staat. **Statistieken**: in de legenda staat nu ook het totaal van elke soort. **Toetsenbord**: het zijmenu en het vergrendelen vragen een tweede druk die je een halve seconde vasthoudt; het *Logboek* werkt met de pijltjes. **Ophalen uit VRM** laat zien wat er misgaat en vanaf welke datum er gegevens zijn. **Toegang**: een ontbrekend bestand voor QR-codes zet je met één knop terug. **Flows**: alle groepen staan dichter bij elkaar en vallen niet meer buiten beeld. **Toegangsmodule 1.5.0**; met een oudere module blijft de rest gewoon werken. **Versienaam**: het dashboard heet nu Pre-release 1.0.0. Het buildnummer telt gewoon door. Het bestand met alle flows heet nu `RESS-Node_Red-Dashboard_…_buildN_….json` |
 | 77 | **Statistieken**: de knoppen Gisteren, Vandaag, Morgen, Week en Maand en de datum van *History* blijven in beeld als je naar beneden schuift. **Rendement van de omvormers** (*Accugezondheid* > *Per maand*): hoeveel er bij laden en bij ontladen overblijft, per maand en per vermogen. **Accucapaciteit** (*Instellingen* > 4) moet minstens 1 kWh zijn. Staat er nog 0, dan verandert RESS dat niet zelf: er komt een melding en de accu blijft in de wachtstand tot je de grootte invult. **Opgeruimd**: *Minimaal blokverschil*, *Max ontlaadkwartieren per cyclus* en *Max laadkwartieren per cyclus* deden sinds build 61 niets meer en zijn weg, net als de oude planning per dag. De uitkomst van de planning blijft gelijk. **App-koppeling**: de app ziet welke build er draait en krijgt het rendement per maand. **Demo**: het buildnummer staat in de naam van het bestand |
 | 76 | **Slim laden aan één stuk**: de auto begint op het gunstigste moment en laadt door tot het doel. In de duurste kwartieren gaat hij naar 6 A in plaats van uit, zodat hij wakker blijft. Het balanceren na 100% gaat ook op 6 A. **Laadpaal weer op Uit**: is het laden klaar, dan gaat de *Timer-stand* vanzelf terug naar *Uit*. Het doorladen stopt ook niet meer te vroeg als de laadpaal *Geladen* meldt. **Backup aangeboden**: bij een nieuwe installatie of een Cerbo die is teruggezet, vraagt RESS of je een gevonden backup wilt terugzetten, en daarna of je geschiedenis van de SD-kaart ook terug mag. **Pincode vergeten?**: met je geboortedatum en een controlevraag kies je zelf een nieuwe pincode. Weet je die niet meer, dan krijgen de beheerders een melding en maken zij een tijdelijke pincode. **Onderweg openen**: uitleg over een VPN met Tailscale. **Toegangsmodule 1.4.0**; met een oudere module (vanaf 1.2.8) blijft de rest gewoon werken |
@@ -1092,7 +1093,7 @@ schakelaar *Toegang* uit staat (standaard), werkt het dashboard zoals altijd, zo
 | Toegang aanvragen toestaan | Toont de link *Toegang aanvragen* op het startscherm (standaard uit). Bestaande aanvragen blijven staan als je hem uitzet. |
 | Automatisch vergrendelen na | Keuzelijst: 5, 10, 15 (standaard), 30 of 60 min, of Nooit (alleen met de knop). Werkt alleen met *Pincode vragen* aan. |
 | Authenticator bijwerken | Pop-up met maximaal 5 QR-codes: *QR code x van y* met datum, benaming, Nieuw/Vorige/Volgende/Verwijderen. Een nieuwe code toont de QR-code en de sleutel; na *Koppelen* met een code uit de app wordt hij **Actief** en is de QR-code niet meer te zien. *Venster sluiten* bewaart de benaming en toont 5 seconden de wijzigingen. Groen vinkje = minstens één code gekoppeld. |
-| Module installeren / bijwerken (vanaf build 70) | Verschijnt als de toegangsmodule op de Cerbo ontbreekt of ouder is dan 1.5.0. Is hij ouder, dan opent het dashboard ook vanzelf *Instellingen* met een pop-up (alleen voor een Beheerder; *Later* sluit hem tot je het dashboard opnieuw opent; is de module geplaatst, dan heet die knop *Sluiten*). Plaatst de module met één klik, met een back-up van wat er stond, of toont de stappen via SSH. Daarna Node-RED op de GX één keer uit en weer aan. |
+| Module installeren / bijwerken (vanaf build 70) | Verschijnt als de toegangsmodule op de Cerbo ontbreekt of ouder is dan 1.5.1. Is hij ouder, dan opent het dashboard ook vanzelf *Instellingen* met een pop-up (alleen voor een Beheerder; *Later* sluit hem tot je het dashboard opnieuw opent; is de module geplaatst, dan heet die knop *Sluiten*). Plaatst de module met één klik, met een back-up van wat er stond, of toont de stappen via SSH. Daarna Node-RED op de GX één keer uit en weer aan. |
 | QR-bestand plaatsen (vanaf build 78) | Verschijnt als de module goed is, maar het bestand voor QR-codes op de Cerbo ontbreekt. Eén klik zet het terug. |
 
 Onderaan staat een samenvatting (aantal accounts, beheerders, gebruikers, gasten, gekoppelde Authenticators, open aanvragen, vergrendelde sessies) en wie er is ingelogd.
@@ -1315,7 +1316,8 @@ Staat *Nachtverbruik automatisch bijstellen* uit (vanaf build 75), dan wijzigt h
 Is de *Max. SoC bij laden* lager dan 100%, dan stopt laden zodra de SoC die waarde bereikt (wachtstand). In een gepland
 laadblok mag er pas weer geladen worden als de SoC **2% onder het maximum** zakt (hysterese). Handmatig laden stopt
 bij het maximum definitief. Voor het dagelijkse laadblok zonder ontladen geldt geen hysterese: na het laaddoel blijft
-de accu in de wachtstand tot de volgende laadsessie.
+de accu in de wachtstand tot het eind van de aaneengesloten laadkwartieren. Het volgende geplande laadkwartier laadt weer, ook als RESS het later
+aan hetzelfde laadblok heeft toegevoegd (build 79).
 
 ### Live ontlaadsturing
 

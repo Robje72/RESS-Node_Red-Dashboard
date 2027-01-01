@@ -191,7 +191,9 @@ else if (cap && Number.isFinite(Number(cap.kwh)) && nu - Number(cap.ts) < 48 * 3
     morgen.kwartieren.forEach(q => { q.gemeten = null; q.prognose = p !== null ? volg(q) : null; });
 
     // Verwachte energie per kwartier (kWh aan de netkant), in plaats van het maximale omvormervermogen x 15 min.
-    // - Verleden: uit de gemeten SoC (verschil met het volgende kwartier), anders volgens de planning.
+    // - Verleden: wat 3.0 in dat kwartier echt gemeten heeft (accu laden of ontladen, gelijk aan Statistieken; build 79). Ontbreekt die meting, dan uit de
+    //   gemeten SoC: het geheugen bewaart de stand aan het eind van elk kwartier, dus het verschil met het kwartier ervoor. Anders volgens de planning.
+    //   (Tot en met build 78 het verschil met het kwartier erna: een los laadkwartier kwam zo op 0,0 kWh.)
     // - Ontladen: uit het live ontlaadplan als dat er is, anders tot de geplande SoC van het kwartier (reservekwartieren 0).
     // - Laden: de energie uit de doorlopende planning (build 70), want die telt het huisverbruik tijdens het wachten mee. Zonder planning: met vol
     //   vermogen tot de doel-SoC van het laadblok, daarna 0.
@@ -207,8 +209,14 @@ else if (cap && Number.isFinite(Number(cap.kwh)) && nu - Number(cap.ts) < 48 * 3
     const verwacht = (q, i, vandaag) => {
         let voor = pv;
         const meting = (j) => (j === iNu && vers ? socNu : getal(gem[j]));
-        if (vandaag && iNu >= 0 && i < iNu && meting(i) !== null && meting(i + 1) !== null) {
-            const a = meting(i), b = meting(i + 1);
+        const rec = vandaag && iNu >= 0 && i < iNu ? ((global.get("stat_data") || {})[dVan.split("-").reverse().slice(0, 2).join("-")] || {})[q.t] : null;
+        if (Array.isArray(rec)) {
+            pv = meting(i) ?? pv;
+            const som = (...ix) => ix.reduce((t, x) => t + (getal(rec[x]) ?? 0), 0) / 1000;
+            return q.modus === "laden" ? som(1, 3) : q.modus === "ontladen" ? som(5, 6) : 0;
+        }
+        if (vandaag && iNu >= 0 && i < iNu && meting(i) !== null && meting(i - 1) !== null) {
+            const a = meting(i - 1), b = meting(i);
             pv = b;
             if (q.modus === "laden" && b > a) return (b - a) / 100 * capPrognose / eenRicht;
             if (q.modus === "ontladen" && b < a) return (a - b) / 100 * capPrognose * eenRicht;

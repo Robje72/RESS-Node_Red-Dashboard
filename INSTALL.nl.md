@@ -2,7 +2,7 @@
 
 [English](INSTALL.md) · **Nederlands** · [Deutsch](INSTALL.de.md) · [Français](INSTALL.fr.md) · [Español](INSTALL.es.md)
 
-Geldt voor <!--versie-->Pre-release 1.0.0<!--/versie--> · Build <!--build-->78<!--/build-->. Wat elk scherm en elk veld doet, staat in de [README](README.nl.md).
+Geldt voor <!--versie-->Pre-release 1.0.0<!--/versie--> · Build <!--build-->79<!--/build-->. Wat elk scherm en elk veld doet, staat in de [README](README.nl.md).
 
 | Jouw situatie | Begin bij |
 | --- | --- |
@@ -116,26 +116,28 @@ Kies een moment zonder laad- of ontlaadblok en zonder leersessie. Tot je op *Dep
 
 | Je komt van | Let hierop |
 | --- | --- |
-| build 77 | Je instellingen blijven staan. Er is een nieuwe toegangsmodule, 1.5.0. Het dashboard opent vanzelf *Instellingen* met de pop-up *Nieuwe toegangsmodule*: klik op **Installeren via het dashboard** en zet Node-RED daarna op de GX één keer uit en weer aan. Dat mag ook *Later*: alleen de accustand uit de auto en de nieuwe bewaarregels voor de SD-kaart werken dan nog niet |
+| build 78 | Je instellingen blijven staan en je hoeft niets in te vullen. Laadt de accu op dat moment volgens de planning, wacht dan tot het blok klaar is. Er is een nieuwe toegangsmodule, 1.5.1, alleen voor de nieuwe naam van backups: klik in de pop-up *Nieuwe toegangsmodule* op **Installeren via het dashboard** en zet Node-RED daarna op de GX één keer uit en weer aan. Dat mag ook *Later*. Backups met de oude naam blijven in de lijst staan en blijven bruikbaar |
+| build 77 | **Build 78 kun je overslaan**: importeer direct deze build |
+| build 77 | Je instellingen blijven staan. Er is een nieuwe toegangsmodule, 1.5.1. Het dashboard opent vanzelf *Instellingen* met de pop-up *Nieuwe toegangsmodule*: klik op **Installeren via het dashboard** en zet Node-RED daarna op de GX één keer uit en weer aan. Dat mag ook *Later*: alleen de accustand uit de auto en de nieuwe bewaarregels voor de SD-kaart werken dan nog niet |
 | build 77 | *Instellingen* ziet er anders uit: elk onderdeel klapt open met een klik op de kop. *GX-limieten* en *ESS-modus op de GX* staan nu in kolom 4. *Terugkijken tot* heet *Bewaren op de Cerbo*, *Logboek bewaren* heet *Bewaren op de SD-kaart* en geldt nu voor alles op de kaart |
 | build 77 | Krijg je een zonnebonus tot een maximum per jaar, vul dat dan in bij *Instellingen* > 2 > *Maximum zonnebonus per jaar*. Kijk ook na of er in je verkoopformules voor 2027 nog btw of energiebelasting staat; RESS wijzigt je formules niet zelf |
 | build 76 | Kijk eerst bij *Instellingen* > 4 of **Accucapaciteit** is ingevuld (minstens 1 kWh). Staat er 0, dan maakt RESS geen planning en blijft de accu in de wachtstand tot je de grootte van je accu invult; je krijgt daarover een melding. Drie velden in kolom 2 zijn weg omdat ze niets meer deden. Verder hoef je niets te doen: je instellingen blijven staan. Er is wel een nieuwe toegangsmodule, zie de regel hierboven |
-| build 75 | Er is een nieuwe toegangsmodule, 1.5.0, voor *Pincode vergeten?*. Het dashboard opent vanzelf *Instellingen* met de pop-up *Nieuwe toegangsmodule*: klik op **Installeren via het dashboard** en zet Node-RED daarna op de GX één keer uit en weer aan. Iedereen logt daarna opnieuw in; RESS vraagt dan om een geboortedatum en een controlevraag. Dat mag ook *Later*. Met de oude module blijft alles werken zoals het was. Slim laden laadt voortaan aan één stuk, met 6 A in de duurste kwartieren, en de laadpaal gaat na het laden terug naar *Uit*. Je instellingen blijven staan |
-| build 74 | Je instellingen blijven staan. Nieuw zijn *Doorladen vanaf SoC* (100%), *Auto doorladen na 100%* (60 minuten) en twee schakelaars *automatisch bijstellen* (aan). De toegangsmodule gaat naar 1.5.0, zie de regel hieronder |
+| build 75 | Er is een nieuwe toegangsmodule, 1.5.1, voor *Pincode vergeten?*. Het dashboard opent vanzelf *Instellingen* met de pop-up *Nieuwe toegangsmodule*: klik op **Installeren via het dashboard** en zet Node-RED daarna op de GX één keer uit en weer aan. Iedereen logt daarna opnieuw in; RESS vraagt dan om een geboortedatum en een controlevraag. Dat mag ook *Later*. Met de oude module blijft alles werken zoals het was. Slim laden laadt voortaan aan één stuk, met 6 A in de duurste kwartieren, en de laadpaal gaat na het laden terug naar *Uit*. Je instellingen blijven staan |
+| build 74 | Je instellingen blijven staan. Nieuw zijn *Doorladen vanaf SoC* (100%), *Auto doorladen na 100%* (60 minuten) en twee schakelaars *automatisch bijstellen* (aan). De toegangsmodule gaat naar 1.5.1, zie de regel hieronder |
 | build 73 | **Build 74 kun je overslaan.** RESS wijzigt bij het importeren en na een herstart nooit meer een waarde die jij hebt ingevuld. Maak vóór het verwijderen van de tabbladen een backup (*Instellingen > 7. Gegevens* > **Backup**) en kijk daarna één keer of alle waarden in *Instellingen* kloppen, vooral de aansluitlimiet, de vermogens, de accucapaciteit en de formules. Build 73 kon bij een trage start standaardwaarden invullen; staan die er nog, vul dan je eigen waarden weer in |
 | build 73 | Gelden er formules die al voor 2027 zijn, maar is het nog 2026? Zet dan je formules voor 2026 in de gewone velden (*Instellingen* > kolom 2) en die voor 2027 onder *Formules vanaf een datum*, met 1 januari 2027. Daarna reken je met *Bedragen in Statistieken herstellen* de dagen opnieuw uit die met de verkeerde formules zijn berekend |
 | build 73 | Je hoeft niets in te vullen. Importeer op een moment dat de accu en de auto niet laden. De prijzen van vandaag en morgen haalt RESS na de eerste start meteen op, ook 's avonds laat. Vanaf dan blijven ze bewaard als Node-RED herstart |
-| build 73 | Er is een nieuwe toegangsmodule, 1.5.0. Met de oude (1.2.8) blijven backups, importeren en de kopie op de SD-kaart werken; alleen het logboek en de laadgrafieken van de auto komen dan niet op de kaart. Het dashboard opent vanzelf *Instellingen* met de pop-up *Nieuwe toegangsmodule*: klik op **Installeren via het dashboard** en zet Node-RED daarna op de GX één keer uit en weer aan |
+| build 73 | Er is een nieuwe toegangsmodule, 1.5.1. Met de oude (1.2.8) blijven backups, importeren en de kopie op de SD-kaart werken; alleen het logboek en de laadgrafieken van de auto komen dan niet op de kaart. Het dashboard opent vanzelf *Instellingen* met de pop-up *Nieuwe toegangsmodule*: klik op **Installeren via het dashboard** en zet Node-RED daarna op de GX één keer uit en weer aan |
 | build 73 | *Wekelijks vol laden* staat uit. Wil je dat de accu elke week balanceert, zet het dan aan bij *Instellingen* > kolom 4 en kies een voorkeursdag |
 | build 72 | **Heb je het tabblad *Victron custom laadplanner*, verwijder het dan na het importeren.** RESS voert de laadtimer nu zelf uit; een lopende timer gaat door. Zolang het oude tabblad er staat, doet RESS niets met de timer en zegt de pagina *Laadpaal* dat |
-| build 72 | Er is een nieuwe toegangsmodule, 1.5.0. Het dashboard opent vanzelf *Instellingen* met de pop-up *Nieuwe toegangsmodule*: klik op **Installeren via het dashboard** en zet Node-RED daarna op de GX één keer uit en weer aan. Zonder kun je geen backup maken, terugzetten of importeren; de rest blijft werken. Gebruik je geen toegangsmodule, dan hoef je niets te doen |
+| build 72 | Er is een nieuwe toegangsmodule, 1.5.1. Het dashboard opent vanzelf *Instellingen* met de pop-up *Nieuwe toegangsmodule*: klik op **Installeren via het dashboard** en zet Node-RED daarna op de GX één keer uit en weer aan. Zonder kun je geen backup maken, terugzetten of importeren; de rest blijft werken. Gebruik je geen toegangsmodule, dan hoef je niets te doen |
 | build 72 | *Statistieken* toont nu bedragen. Voor eerdere dagen haalt RESS de prijzen zelf op en rekent met je formules van nu; dat begint een paar minuten na de start. Lukt het voor een dag niet, dan staat er alleen kWh |
 | build 72 | **Rond 1 januari 2027:** je eigen formules wijzigen niet vanzelf. Vervalt voor jou de teruggave van energiebelasting op teruglevering, haal die dan uit beide verkoopformules (*Instellingen* > kolom 2) en controleer het bedrag van de energiebelasting |
 | build 71 | Zie de regels hierboven |
 | build 70 | Werk ook de toegangsmodule bij, zie de regels hierboven. Je hoeft verder niets in te stellen. Een laadplanning die nog niet met *Start timer* gestart is, vervalt; een lopende timer of laadsessie gaat gewoon door. Ververs elke open browser met Ctrl+F5 |
-| build 69 of ouder | Werk de toegangsmodule bij naar versie 1.5.0: *Instellingen > 5. Toegang* > *Module bijwerken naar 1.5.0*, en zet Node-RED daarna op de GX één keer uit en weer aan. Zonder kun je geen backup maken of importeren. De pop-up *Eerste installatie* verschijnt niet: je instellingen blijven gewoon gelden. *Automatisch bijstellen* van het systeemrendement staat uit |
+| build 69 of ouder | Werk de toegangsmodule bij naar versie 1.5.1: *Instellingen > 5. Toegang* > *Module bijwerken naar 1.5.1*, en zet Node-RED daarna op de GX één keer uit en weer aan. Zonder kun je geen backup maken of importeren. De pop-up *Eerste installatie* verschijnt niet: je instellingen blijven gewoon gelden. *Automatisch bijstellen* van het systeemrendement staat uit |
 | build 68 of ouder | Er is nu een hoofdschakelaar *RESS AAN/UIT* op tabblad *0. Toegang*. Hij staat na het bijwerken aan |
-| build 62 of ouder | Gebruik je de toegangsmodule, werk die dan ook bij naar versie 1.5.0, zie [hoofdstuk 6](#6-toegangsmodule-inloggen-optioneel) |
+| build 62 of ouder | Gebruik je de toegangsmodule, werk die dan ook bij naar versie 1.5.1, zie [hoofdstuk 6](#6-toegangsmodule-inloggen-optioneel) |
 | build 60 of ouder | De planning loopt nu door over dagen heen. *Minimaal blokverschil* en het maximum aantal kwartieren per cyclus bestaan niet meer |
 
 Nieuwe velden krijgen vanzelf een standaardwaarde. Kijk na het bijwerken bij *Instellingen* of die bij jou past.
@@ -166,9 +168,9 @@ Laat *Victron Energy Client* en alles van jezelf staan. Kies bij het importeren 
 ## 6. Toegangsmodule (inloggen, optioneel)
 
 Zonder deze module werkt het dashboard zonder inloggen voor iedereen in je netwerk. Met de module log je in als Beheerder (alles), Gebruiker (bedienen, geen Instellingen) of
-Gast (alleen kijken). De GX controleert dat zelf, niet alleen de browser. De nieuwste versie is **1.5.0**, voor elke build vanaf 63.
+Gast (alleen kijken). De GX controleert dat zelf, niet alleen de browser. De nieuwste versie is **1.5.1**, voor elke build vanaf 63.
 
-**Vanuit het dashboard** (vanaf build 70, zonder root-wachtwoord): *Instellingen > 5. Toegang* > **Module installeren** of **Module bijwerken naar 1.5.0** > *Installeren via het dashboard*. RESS maakt eerst een back-up
+**Vanuit het dashboard** (vanaf build 70, zonder root-wachtwoord): *Instellingen > 5. Toegang* > **Module installeren** of **Module bijwerken naar 1.5.1** > *Installeren via het dashboard*. RESS maakt eerst een back-up
 van bestaande bestanden. Zet Node-RED op de GX daarna één keer uit en weer aan. Bij een nieuwe installatie is dit stap 1 van de pop-up. De rest van dit hoofdstuk heb je alleen nodig als dat niet lukt of als je het zelf wilt doen. De knop plaatst twee bestanden: de module en het bestand voor QR-codes. Ontbreekt later alleen dat laatste, dan verschijnt de knop **QR-bestand plaatsen**.
 
 **Zelf doen: eerst toegang met SSH.** Volg [Victron: root access](https://www.victronenergy.com/live/ccgx:root_access) om een root-wachtwoord te maken en *SSH on LAN* aan te zetten.
@@ -212,7 +214,7 @@ van bestaande bestanden. Zet Node-RED op de GX daarna één keer uit en weer aan
 **Noodtoegang:** Node-RED, tabblad *0. Toegang*, **Toegang UIT**. Lukt dat niet, haal dan de regel met `require` uit `settings-user.js` en herstart Node-RED.
 Alles wissen: verwijder `ress-toegang.json` en herstart. Hoe inloggen verder werkt, staat bij [7. Toegang](README.nl.md#7-toegang).
 
-**Demo bekijken op het startscherm** (optioneel): kopieer ook `demo/ress-dashboard-demo_Pre-release-1.0.0_build78_2026-12-31_1537.html` naar dezelfde map op de GX en noem het daar `ress-dashboard-demo.html`, dus zonder buildnummer. Zonder dat bestand staat de link er niet. De demo toont alleen verzonnen gegevens en kan niet bij je dashboard.
+**Demo bekijken op het startscherm** (optioneel): kopieer ook `demo/ress-dashboard-demo_Pre-release-1.0.0_build79_2027-01-01_1103.html` naar dezelfde map op de GX en noem het daar `ress-dashboard-demo.html`, dus zonder buildnummer. Zonder dat bestand staat de link er niet. De demo toont alleen verzonnen gegevens en kan niet bij je dashboard.
 
 ## 7. Problemen oplossen
 

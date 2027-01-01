@@ -41,7 +41,7 @@ const crypto = require('crypto');
 const { EventEmitter } = require('events');
 const zlib = require('zlib'), gzip = require('util').promisify(zlib.gzip), gunzip = require('util').promisify(zlib.gunzip);
 
-const VERSIE = '1.5.0';
+const VERSIE = '1.5.1';
 const BESTAND = process.env.RESS_TOEGANG_BESTAND || path.join(__dirname, 'ress-toegang.json');
 const BASIS = (process.env.RESS_TOEGANG_BASIS || '/dashboard').replace(/\/$/, '');
 const API = BASIS + '/__toegang';
@@ -353,7 +353,7 @@ async function appOpslag(actie, o) {
 // houdt geen bestanden open en schrijft altijd eerst een tijdelijk bestand dat daarna de echte naam krijgt. Elke nacht gaat een kopie van de geschiedenis naar de SD-kaart;
 // de Cerbo blijft de bron. Na afmelden schrijft RESS niets meer naar de kaart tot "SD-kaart weer gebruiken".
 const MAX_BACKUPS = 5, MAX_BESTAND = 1500000, MAX_APP = 64 * 1024, EIGEN_MAP = 'ress-backups';
-const NAAM_OK = /^ress-(backup|instellingen)[A-Za-z0-9_() .-]{1,90}\.json$/;
+const NAAM_OK = /^ress-(backup|instellingen)[A-Za-z0-9_() .-]{1,90}\.json$/i;
 const GX_UITWERPEN = 'Settings > VRM > microSD / USB > Eject';
 let tijdzone;                     // die van RESS (Instellingen), gezet door tabblad 3.0; tot dan die van de Cerbo
 function geldigeBackup(b) {
@@ -363,9 +363,11 @@ function geldigeBackup(b) {
     return Number(b.v) > 1 ? 'Dit bestand komt van een nieuwere versie van RESS. Werk eerst RESS bij.' : null;
 }
 const backupId = b => b.iv + '.' + b.tag;
+// RESS-Backup_VERSIE_buildN_JJJJ-MM-DD_UUMM.json (1.5.1); een backup van voor build 78 heeft geen versienaam. De oude naam ress-backup_… blijft herkend.
 function backupNaam(b, n) {
+    const vn = ((/^(.*?)\s*·\s*Build \d+/.exec(String(b.build || '')) || [])[1] || '').replace(/[^A-Za-z0-9.]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30);
     const nr = (/Build (\d+)/.exec(String(b.build || '')) || [])[1] || '0', t = new Date(b.gemaakt).toLocaleString('sv-SE', { timeZone: tijdzone });
-    return `ress-backup_build${nr}_${t.slice(0, 10)}_${t.slice(11, 13)}${t.slice(14, 16)}${n > 1 ? '-' + n : ''}.json`;
+    return `RESS-Backup_${vn ? vn + '_' : ''}build${nr}_${t.slice(0, 10)}_${t.slice(11, 13)}${t.slice(14, 16)}${n > 1 ? '-' + n : ''}.json`;
 }
 function maakOpslag(o) {
     o = o || {};

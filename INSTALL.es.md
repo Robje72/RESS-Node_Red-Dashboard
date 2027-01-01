@@ -2,7 +2,7 @@
 
 [English](INSTALL.md) · [Nederlands](INSTALL.nl.md) · [Deutsch](INSTALL.de.md) · [Français](INSTALL.fr.md) · **Español**
 
-Válido para <!--versie-->Pre-release 1.0.0<!--/versie--> · Build <!--build-->78<!--/build-->. Qué hace cada pantalla y cada campo está en el [README](README.es.md).
+Válido para <!--versie-->Pre-release 1.0.0<!--/versie--> · Build <!--build-->79<!--/build-->. Qué hace cada pantalla y cada campo está en el [README](README.es.md).
 
 | Tu situación | Empieza por |
 | --- | --- |
@@ -116,26 +116,28 @@ Elige un momento sin bloque de carga o descarga y sin sesión de aprendizaje. Ha
 
 | Vienes de | Ten en cuenta |
 | --- | --- |
-| build 77 | Tus ajustes se mantienen. Hay un nuevo módulo de acceso, 1.5.0. El panel abre solo *Ajustes* con la ventana *Nuevo módulo de acceso*: haz clic en **Instalar desde el panel** y después apaga y vuelve a encender Node-RED una vez en el GX. También puedes elegir *Más tarde*: entonces solo faltan el nivel de batería del coche y las nuevas reglas de conservación de la tarjeta SD |
+| build 78 | Tus ajustes se mantienen y no tienes que rellenar nada. Si la batería está cargando según la planificación en ese momento, espera a que termine el bloque. Hay un nuevo módulo de acceso, 1.5.1, solo para el nombre nuevo de las copias: en la ventana *Nuevo módulo de acceso* haz clic en **Instalar desde el panel** y después apaga y vuelve a encender Node-RED una vez en el GX. También puedes elegir *Más tarde*. Las copias con el nombre antiguo siguen en la lista y siguen sirviendo |
+| build 77 | **Puedes saltarte la build 78**: importa directamente esta build |
+| build 77 | Tus ajustes se mantienen. Hay un nuevo módulo de acceso, 1.5.1. El panel abre solo *Ajustes* con la ventana *Nuevo módulo de acceso*: haz clic en **Instalar desde el panel** y después apaga y vuelve a encender Node-RED una vez en el GX. También puedes elegir *Más tarde*: entonces solo faltan el nivel de batería del coche y las nuevas reglas de conservación de la tarjeta SD |
 | build 77 | *Ajustes* tiene otro aspecto: cada parte se abre con un clic en su título. *Límites GX* y *Modo ESS en el GX* están ahora en la columna 4. *Revisar hasta* se llama *Conservar en el Cerbo*, y la conservación del registro se llama *Conservar en la tarjeta SD* y vale ahora para todo lo que hay en la tarjeta |
 | build 77 | Si recibes un bono solar hasta un máximo al año, introdúcelo en *Ajustes* > 2 > *Bono solar máximo al año*. Comprueba también si tus fórmulas de venta para 2027 aún contienen IVA o impuesto eléctrico; RESS no cambia tus fórmulas por sí mismo |
 | build 76 | Comprueba primero en *Ajustes* > 4 que **Capacidad batería** esté indicada (al menos 1 kWh). Si es 0, RESS no hace planificación y la batería queda en espera hasta que indiques el tamaño de tu batería; recibes un aviso. Tres campos de la columna 2 han desaparecido porque ya no hacían nada. No hay nada más que hacer: tus ajustes se mantienen. Sí hay un módulo de acceso nuevo, consulta la línea de arriba |
-| build 75 | Hay un módulo de acceso nuevo, 1.5.0, para *¿Has olvidado tu PIN?*. El panel abre por sí solo *Ajustes* con la ventana *Nuevo módulo de acceso*: haz clic en **Instalar desde el panel** y después apaga y enciende Node-RED una vez en el GX. Todos vuelven a iniciar sesión; RESS pide entonces una fecha de nacimiento y una pregunta de seguridad. También puedes elegir *Más tarde*. Con el módulo antiguo todo sigue funcionando como antes. La carga inteligente carga ahora sin interrupción, a 6 A en los cuartos de hora más caros, y el cargador vuelve a *Apagado* después de cargar. Tus ajustes se conservan |
-| build 74 | Tus ajustes se mantienen. Son nuevos *Seguir cargando desde SoC* (100 %), *Seguir cargando coche tras 100%* (60 minutos) y dos interruptores de ajuste automático (activados). El módulo de acceso pasa a 1.5.0, ver la línea de abajo |
+| build 75 | Hay un módulo de acceso nuevo, 1.5.1, para *¿Has olvidado tu PIN?*. El panel abre por sí solo *Ajustes* con la ventana *Nuevo módulo de acceso*: haz clic en **Instalar desde el panel** y después apaga y enciende Node-RED una vez en el GX. Todos vuelven a iniciar sesión; RESS pide entonces una fecha de nacimiento y una pregunta de seguridad. También puedes elegir *Más tarde*. Con el módulo antiguo todo sigue funcionando como antes. La carga inteligente carga ahora sin interrupción, a 6 A en los cuartos de hora más caros, y el cargador vuelve a *Apagado* después de cargar. Tus ajustes se conservan |
+| build 74 | Tus ajustes se mantienen. Son nuevos *Seguir cargando desde SoC* (100 %), *Seguir cargando coche tras 100%* (60 minutos) y dos interruptores de ajuste automático (activados). El módulo de acceso pasa a 1.5.1, ver la línea de abajo |
 | build 73 | **Puedes saltarte la build 74.** Al importar y tras un reinicio RESS ya nunca cambia un valor que hayas introducido. Haz una copia antes de borrar las pestañas (*Ajustes > 7. Datos* > **Copia de seguridad**) y comprueba después una vez que todos los valores en *Ajustes* son correctos, sobre todo el límite de conexión, las potencias, la capacidad de la batería y las fórmulas. La build 73 podía rellenar valores predeterminados en un arranque lento; si siguen ahí, vuelve a introducir los tuyos |
 | build 73 | ¿Ya se usan fórmulas para 2027 cuando todavía es 2026? Pon tus fórmulas de 2026 en los campos normales (*Ajustes* > columna 2) y las de 2027 en *Fórmulas a partir de una fecha*, con el 1 de enero de 2027. Después recalcula con *Corregir importes en Estadísticas* los días calculados con fórmulas incorrectas |
 | build 73 | No tienes que rellenar nada. Importa en un momento en que la batería y el coche no estén cargando. Tras el primer arranque RESS obtiene enseguida los precios de hoy y de mañana, también a última hora de la noche. A partir de entonces se conservan cuando Node-RED se reinicia |
-| build 73 | Hay un nuevo módulo de acceso, 1.5.0. Con el anterior (1.2.8) las copias, la importación y la copia en la tarjeta SD siguen funcionando; solo el registro y los gráficos de carga del coche no van entonces a la tarjeta. El panel abre solo *Ajustes* con la ventana *Nuevo módulo de acceso*: haz clic en **Instalar desde el panel** y después apaga y vuelve a encender Node-RED una vez en el GX |
+| build 73 | Hay un nuevo módulo de acceso, 1.5.1. Con el anterior (1.2.8) las copias, la importación y la copia en la tarjeta SD siguen funcionando; solo el registro y los gráficos de carga del coche no van entonces a la tarjeta. El panel abre solo *Ajustes* con la ventana *Nuevo módulo de acceso*: haz clic en **Instalar desde el panel** y después apaga y vuelve a encender Node-RED una vez en el GX |
 | build 73 | *Carga completa semanal* está desactivada. Si quieres que la batería se equilibre cada semana, actívala en *Ajustes* > columna 4 y elige un día preferido |
 | build 72 | **Si tienes la pestaña *Victron custom laadplanner*, elimínala después de importar.** RESS ejecuta ahora él mismo el temporizador de carga; un temporizador en marcha continúa. Mientras la pestaña antigua siga ahí, RESS no hace nada con el temporizador y la página *Cargador VE* lo indica |
-| build 72 | Hay un nuevo módulo de acceso, 1.5.0. El panel abre solo *Ajustes* con la ventana *Nuevo módulo de acceso*: haz clic en **Instalar desde el panel** y después apaga y vuelve a encender Node-RED una vez en el GX. Sin ello no puedes crear, restaurar ni importar copias; todo lo demás sigue funcionando. Si no usas el módulo de acceso, no tienes que hacer nada |
+| build 72 | Hay un nuevo módulo de acceso, 1.5.1. El panel abre solo *Ajustes* con la ventana *Nuevo módulo de acceso*: haz clic en **Instalar desde el panel** y después apaga y vuelve a encender Node-RED una vez en el GX. Sin ello no puedes crear, restaurar ni importar copias; todo lo demás sigue funcionando. Si no usas el módulo de acceso, no tienes que hacer nada |
 | build 72 | *Estadísticas* muestra ahora importes. Para los días anteriores RESS obtiene él mismo los precios y calcula con tus fórmulas actuales; empieza unos minutos después del arranque. Si no se consigue para un día, solo ves kWh |
 | build 72 | **Alrededor del 1 de enero de 2027:** tus propias fórmulas no cambian solas. Si para ti termina la devolución del impuesto eléctrico por la inyección, quítalo de las dos fórmulas de venta (*Ajustes* > columna 2) y comprueba el importe del impuesto |
 | build 71 | Ver las líneas anteriores |
 | build 70 | Actualiza también el módulo de acceso, ver las líneas anteriores. No tienes que ajustar nada más. Un horario de carga que todavía no se ha iniciado con *Iniciar temporizador* se descarta; un temporizador o una sesión de carga en marcha continúa sin más. Actualiza cada navegador abierto con Ctrl+F5 |
-| build 69 o anterior | Actualiza el módulo de acceso a la versión 1.5.0: *Ajustes > 5. Acceso* > *Actualizar el módulo a 1.5.0*, y después apaga y vuelve a encender Node-RED una vez en el GX. Sin ello no puedes crear ni importar copias. La ventana *Primera instalación* no aparece: tus ajustes siguen vigentes. *Ajustar automáticamente* del rendimiento del sistema está desactivado |
+| build 69 o anterior | Actualiza el módulo de acceso a la versión 1.5.1: *Ajustes > 5. Acceso* > *Actualizar el módulo a 1.5.1*, y después apaga y vuelve a encender Node-RED una vez en el GX. Sin ello no puedes crear ni importar copias. La ventana *Primera instalación* no aparece: tus ajustes siguen vigentes. *Ajustar automáticamente* del rendimiento del sistema está desactivado |
 | build 68 o anterior | Ahora hay un interruptor principal *RESS AAN/UIT* (encendido/apagado) en la pestaña *0. Toegang*. Tras la actualización está encendido |
-| build 62 o anterior | Si usas el módulo de acceso, actualízalo también a la versión 1.5.0, ver el [capítulo 6](#6-módulo-de-acceso-inicio-de-sesión-opcional) |
+| build 62 o anterior | Si usas el módulo de acceso, actualízalo también a la versión 1.5.1, ver el [capítulo 6](#6-módulo-de-acceso-inicio-de-sesión-opcional) |
 | build 60 o anterior | La planificación continúa ahora de un día a otro. *Diferencia mínima de bloque* y el número máximo de cuartos por ciclo ya no existen |
 
 Los campos nuevos reciben solos un valor por defecto. Después de actualizar, comprueba en *Ajustes* si te conviene.
@@ -166,9 +168,9 @@ Deja *Victron Energy Client* y todo lo tuyo. Después, al importar, elige **View
 ## 6. Módulo de acceso (inicio de sesión, opcional)
 
 Sin este módulo, el panel funciona sin inicio de sesión para todos los que están en tu red. Con el módulo inicias sesión como Administrador (todo), Usuario (manejar, sin Ajustes) o
-Invitado (solo ver). El propio GX lo controla, no solo el navegador. La última versión es la **1.5.0**, para cada build a partir de la 63.
+Invitado (solo ver). El propio GX lo controla, no solo el navegador. La última versión es la **1.5.1**, para cada build a partir de la 63.
 
-**Desde el panel** (desde la build 70, sin contraseña root): *Ajustes > 5. Acceso* > **Instalar el módulo** o **Actualizar el módulo a 1.5.0** > *Instalar desde el panel*. RESS hace primero una copia
+**Desde el panel** (desde la build 70, sin contraseña root): *Ajustes > 5. Acceso* > **Instalar el módulo** o **Actualizar el módulo a 1.5.1** > *Instalar desde el panel*. RESS hace primero una copia
 de los archivos existentes. Después apaga y vuelve a encender Node-RED una vez en el GX. En una instalación nueva este es el paso 1 de la ventana. El resto de este capítulo solo lo necesitas si eso falla o si quieres hacerlo tú mismo. El botón instala dos archivos: el módulo y el archivo de los códigos QR. Si más adelante solo falta este último, aparece el botón **Instalar el archivo QR**.
 
 **Hacerlo uno mismo: primero acceso por SSH.** Sigue [Victron: root access](https://www.victronenergy.com/live/ccgx:root_access) para crear una contraseña root y activar *SSH on LAN*.
@@ -212,7 +214,7 @@ de los archivos existentes. Después apaga y vuelve a encender Node-RED una vez 
 **Acceso de emergencia:** Node-RED, pestaña *0. Toegang*, **Toegang UIT** (acceso desactivado). Si no funciona, quita la línea con `require` de `settings-user.js` y reinicia Node-RED.
 Borrar todo: elimina `ress-toegang.json` y reinicia. Más sobre el inicio de sesión en [7. Acceso](README.es.md#7-acceso).
 
-**Ver demo en la pantalla de inicio** (opcional): copia también `demo/ress-dashboard-demo_Pre-release-1.0.0_build78_2026-12-31_1537.html` a la misma carpeta del GX y ponle allí el nombre `ress-dashboard-demo.html`, sin número de build. Sin ese archivo no aparece el enlace. La demo solo muestra datos inventados y no puede acceder a tu panel.
+**Ver demo en la pantalla de inicio** (opcional): copia también `demo/ress-dashboard-demo_Pre-release-1.0.0_build79_2027-01-01_1103.html` a la misma carpeta del GX y ponle allí el nombre `ress-dashboard-demo.html`, sin número de build. Sin ese archivo no aparece el enlace. La demo solo muestra datos inventados y no puede acceder a tu panel.
 
 ## 7. Solucionar problemas
 

@@ -2,7 +2,7 @@
 
 **English** · [Nederlands](INSTALL.nl.md) · [Deutsch](INSTALL.de.md) · [Français](INSTALL.fr.md) · [Español](INSTALL.es.md)
 
-Valid for <!--versie-->Pre-release 1.0.0<!--/versie--> · Build <!--build-->78<!--/build-->. What every screen and field does is described in the [README](README.md).
+Valid for <!--versie-->Pre-release 1.0.0<!--/versie--> · Build <!--build-->79<!--/build-->. What every screen and field does is described in the [README](README.md).
 
 | Your situation | Start at |
 | --- | --- |
@@ -116,26 +116,28 @@ Choose a moment without a charge or discharge block and without a learning sessi
 
 | You come from | Keep in mind |
 | --- | --- |
-| build 77 | Your settings stay. There is a new access module, 1.5.0. The dashboard opens *Settings* by itself with the pop-up *New access module*: click **Install from the dashboard** and then switch Node-RED off and on again once on the GX. You can also choose *Later*: only the battery level from the car and the new storage rules for the SD card do not work yet then |
+| build 78 | Your settings stay and there is nothing to fill in. If the battery is charging according to the plan at that moment, wait until the block has finished. There is a new access module, 1.5.1, only for the new name of backups: in the pop-up *New access module* click **Install from the dashboard** and then switch Node-RED off and on again once on the GX. You can also choose *Later*. Backups with the old name stay in the list and still work |
+| build 77 | **You can skip build 78**: import this build directly |
+| build 77 | Your settings stay. There is a new access module, 1.5.1. The dashboard opens *Settings* by itself with the pop-up *New access module*: click **Install from the dashboard** and then switch Node-RED off and on again once on the GX. You can also choose *Later*: only the battery level from the car and the new storage rules for the SD card do not work yet then |
 | build 77 | *Settings* looks different: every section opens with a click on its heading. *GX limits* and *ESS mode on the GX* are now in column 4. *Look back to* is now called *Keep on the Cerbo*, and the storage time of the logbook is now *Keep on the SD card* and applies to everything on the card |
 | build 77 | If you get a solar bonus up to a maximum per year, enter it in *Settings* > 2 > *Maximum solar bonus per year*. Also check whether your export formulas for 2027 still contain VAT or energy tax; RESS does not change your formulas itself |
 | build 76 | First check in *Settings* > 4 that **Battery capacity** has been entered (at least 1 kWh). If it is 0, RESS makes no schedule and the battery stays in standby until you enter the size of your battery; you get a message about it. Three fields in column 2 are gone because they no longer did anything. There is nothing else to do: your settings stay. There is a new access module, see the line above |
-| build 75 | There is a new access module, 1.5.0, for *Forgot your PIN?*. The dashboard opens *Settings* by itself with the pop-up *New access module*: click **Install via the dashboard** and then switch Node-RED off and on once on the GX. Everyone then logs in again; RESS asks for a date of birth and a security question. You can also choose *Later*. With the old module everything keeps working as before. Smart charging now charges without breaks, at 6 A in the most expensive quarters, and the charger goes back to *Off* after charging. Your settings stay as they are |
-| build 74 | Your settings stay. New are *Keep charging from SoC* (100%), *Keep charging car after 100%* (60 minutes) and two switches for automatic adjustment (on). The access module goes to 1.5.0, see the line below |
+| build 75 | There is a new access module, 1.5.1, for *Forgot your PIN?*. The dashboard opens *Settings* by itself with the pop-up *New access module*: click **Install via the dashboard** and then switch Node-RED off and on once on the GX. Everyone then logs in again; RESS asks for a date of birth and a security question. You can also choose *Later*. With the old module everything keeps working as before. Smart charging now charges without breaks, at 6 A in the most expensive quarters, and the charger goes back to *Off* after charging. Your settings stay as they are |
+| build 74 | Your settings stay. New are *Keep charging from SoC* (100%), *Keep charging car after 100%* (60 minutes) and two switches for automatic adjustment (on). The access module goes to 1.5.1, see the line below |
 | build 73 | **You can skip build 74.** When importing and after a restart RESS never again changes a value you entered. Make a backup before deleting the tabs (*Settings > 7. Data* > **Backup**) and check once afterwards that all values in *Settings* are right, especially the connection limit, the powers, the battery capacity and the formulas. Build 73 could fill in default values on a slow start; if they are still there, enter your own values again |
 | build 73 | Are formulas for 2027 in use while it is still 2026? Put your 2026 formulas in the regular fields (*Settings* > column 2) and those for 2027 under *Formulas from a date*, with 1 January 2027. Then use *Repair amounts in Statistics* to recalculate the days that were calculated with the wrong formulas |
 | build 73 | There is nothing to fill in. Import at a moment when the battery and the car are not charging. After the first start RESS fetches today's and tomorrow's prices right away, also late in the evening. From then on they are kept when Node-RED restarts |
-| build 73 | There is a new access module, 1.5.0. With the old one (1.2.8) backups, importing and the copy on the SD card keep working; only the logbook and the car's charging charts are then not written to the card. The dashboard opens *Settings* with the pop-up *New access module* by itself: click **Install from the dashboard** and then switch Node-RED off and on again once on the GX |
+| build 73 | There is a new access module, 1.5.1. With the old one (1.2.8) backups, importing and the copy on the SD card keep working; only the logbook and the car's charging charts are then not written to the card. The dashboard opens *Settings* with the pop-up *New access module* by itself: click **Install from the dashboard** and then switch Node-RED off and on again once on the GX |
 | build 73 | *Weekly full charge* is off. If you want the battery to balance every week, switch it on under *Settings* > column 4 and choose a preferred day |
 | build 72 | **If you have the tab *Victron custom laadplanner*, delete it after importing.** RESS now runs the charge timer itself; a running timer continues. As long as the old tab is there, RESS does nothing with the timer and the *EV Charger* page says so |
-| build 72 | There is a new access module, 1.5.0. The dashboard opens *Settings* with the pop-up *New access module* by itself: click **Install from the dashboard** and then switch Node-RED off and on again once on the GX. Without it you cannot create, restore or import a backup; everything else keeps working. If you do not use the access module, there is nothing to do |
+| build 72 | There is a new access module, 1.5.1. The dashboard opens *Settings* with the pop-up *New access module* by itself: click **Install from the dashboard** and then switch Node-RED off and on again once on the GX. Without it you cannot create, restore or import a backup; everything else keeps working. If you do not use the access module, there is nothing to do |
 | build 72 | *Statistics* now shows amounts. For earlier days RESS fetches the prices itself and uses your current formulas; this starts a few minutes after the start. If a day cannot be completed, you only see kWh |
 | build 72 | **Around 1 January 2027:** your own formulas do not change by themselves. If the refund of energy tax on feed-in ends for you, remove it from both sales formulas (*Settings* > column 2) and check the amount of the energy tax |
 | build 71 | See the lines above |
 | build 70 | Update the access module as well, see the lines above. There is nothing else to set. A charging schedule that has not been started with *Start timer* is dropped; a running timer or charging session simply continues. Refresh every open browser with Ctrl+F5 |
-| build 69 or older | Update the access module to version 1.5.0: *Settings > 5. Access* > *Update module to 1.5.0*, then switch Node-RED off and on again once on the GX. Without it you cannot create or import a backup. The *First-time setup* pop-up does not appear: your settings simply remain in force. *Adjust automatically* for the system efficiency is off |
+| build 69 or older | Update the access module to version 1.5.1: *Settings > 5. Access* > *Update module to 1.5.1*, then switch Node-RED off and on again once on the GX. Without it you cannot create or import a backup. The *First-time setup* pop-up does not appear: your settings simply remain in force. *Adjust automatically* for the system efficiency is off |
 | build 68 or older | There is now a main switch *RESS AAN/UIT* (on/off) on tab *0. Toegang*. It is on after the update |
-| build 62 or older | If you use the access module, update it to version 1.5.0 as well, see [chapter 6](#6-access-module-login-optional) |
+| build 62 or older | If you use the access module, update it to version 1.5.1 as well, see [chapter 6](#6-access-module-login-optional) |
 | build 60 or older | The schedule now continues across days. *Minimum block difference* and the maximum number of quarters per cycle no longer exist |
 
 New fields get a default value by themselves. After the update, check under *Settings* whether it suits you.
@@ -166,9 +168,9 @@ Leave *Victron Energy Client* and everything of your own in place. Then choose *
 ## 6. Access module (login, optional)
 
 Without this module the dashboard works without login for everyone in your network. With the module you log in as Administrator (everything), User (operate, no Settings) or
-Guest (view only). The GX checks this itself, not just the browser. The latest version is **1.5.0**, for every build from 63.
+Guest (view only). The GX checks this itself, not just the browser. The latest version is **1.5.1**, for every build from 63.
 
-**From the dashboard** (from build 70, no root password needed): *Settings > 5. Access* > **Install module** or **Update module to 1.5.0** > *Install from the dashboard*. RESS first backs up
+**From the dashboard** (from build 70, no root password needed): *Settings > 5. Access* > **Install module** or **Update module to 1.5.1** > *Install from the dashboard*. RESS first backs up
 existing files. Then switch Node-RED off and on again once on the GX. In a new installation this is step 1 of the pop-up. You only need the rest of this chapter if that fails or if you want to do it yourself. The button installs two files: the module and the file for QR codes. If only the latter goes missing later, the button **Install the QR file** appears.
 
 **Doing it yourself: SSH access first.** Follow [Victron: root access](https://www.victronenergy.com/live/ccgx:root_access) to create a root password and switch on *SSH on LAN*.
@@ -212,7 +214,7 @@ existing files. Then switch Node-RED off and on again once on the GX. In a new i
 **Emergency access:** Node-RED, tab *0. Toegang*, **Toegang UIT** (access off). If that does not work, remove the line with `require` from `settings-user.js` and restart Node-RED.
 To erase everything: delete `ress-toegang.json` and restart. More about logging in is described in [7. Access](README.md#7-access).
 
-**View demo on the start screen** (optional): also copy `demo/ress-dashboard-demo_Pre-release-1.0.0_build78_2026-12-31_1537.html` to the same folder on the GX and name it `ress-dashboard-demo.html` there, without the build number. Without that file the link is not shown. The demo only shows invented data and cannot reach your dashboard.
+**View demo on the start screen** (optional): also copy `demo/ress-dashboard-demo_Pre-release-1.0.0_build79_2027-01-01_1103.html` to the same folder on the GX and name it `ress-dashboard-demo.html` there, without the build number. Without that file the link is not shown. The demo only shows invented data and cannot reach your dashboard.
 
 ## 7. Troubleshooting
 

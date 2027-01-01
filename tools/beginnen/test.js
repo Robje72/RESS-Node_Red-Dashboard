@@ -52,7 +52,7 @@ p = plaats({ "settings-user.js": "module.exports = { ...require('./ress-toegang.
     T.zetFlows({ exporteer: () => inst, controleer: () => ({ fouten: [], regels: [{ l: "A", nu: "0", w: "1" }] }), neemOver: (b) => { over = b; return { ok: true, aantal: 1 }; } });
     T.opdracht({ actie: "nieuw", naam: "Robin", rol: "beheerder", pincode: "1357" }, "proef");
     const b = { naam: "Robin", pincode: "1357" }, e = await T.appExport(b), t = JSON.stringify(e);
-    toets("export: versleuteld, geen pincode of inhoud leesbaar", e.ok && !/1357|"a":1|Robin/.test(JSON.stringify(e.bestand)) && /^ress-backup_build\d+_\d{4}-\d\d-\d\d_\d{4}\.json$/.test(e.naam), t.slice(0, 200));
+    toets("export: versleuteld, geen pincode of inhoud leesbaar", e.ok && !/1357|"a":1|Robin/.test(JSON.stringify(e.bestand)) && /^RESS-Backup_(Pre-release-1\.0\.0_)?build\d+_\d{4}-\d\d-\d\d_\d{4}\.json$/.test(e.naam), t.slice(0, 200));
     let i = await T.appImport({ ...b, bestand: e.bestand }); toets("import: eigen pincode opent vanzelf", i.ok && i.account.naam === "Robin", i);
     toets("import: niet zonder overnemen gewijzigd", over === null); const n = await T.appImport({ ...b, token: i.token }); toets("import: overgenomen", n.ok && over.a === 1, n); toets("import: token werkt één keer", !(await T.appImport({ ...b, token: i.token })).ok);
     T.opdracht({ actie: "nieuw", naam: "Kim", rol: "beheerder", pincode: "2468" }, "proef"); const k = { naam: "Kim", pincode: "2468" };

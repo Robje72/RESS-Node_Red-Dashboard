@@ -134,6 +134,7 @@ Een planning die niet geactiveerd is (`enabled: false`) in `robosoft/evtimer/sta
 | --- | --- |
 | `status` | nieuw: `installatie`. `setpoint` en `minSoc` zijn `null` als RESS uit staat, en `apparaten` noemt dan geen planning meer |
 | `schema` | `kwh` van een gepland laadkwartier komt uit de doorlopende planning. Tot en met build 69 stond er soms 0, omdat het huisverbruik tijdens het wachten ontbrak. De naam en de eenheid zijn gelijk |
+| `schema` (build 79) | `kwh` van een voorbij laad- of ontlaadkwartier is wat er echt in of uit de accu ging, gelijk aan *Accu laden* en *Accu ontladen* in Statistieken. Tot en met build 78 stond er bij een los laadkwartier 0. Is er van dat kwartier geen meting, dan rekent RESS het uit de accustand. De naam en de eenheid zijn gelijk |
 | `instellingen` | nieuw: `zonRendement` en `omvormers` |
 | `cmd` | nieuwe opdracht `rendement`; `herbereken` antwoordt nu met de uitkomst |
 | `antwoord`, `laden/antwoord` en de andere antwoorden | nieuwe code `installatie`: de eerste installatie is nog niet af |
@@ -205,7 +206,7 @@ Vraagt toegangsmodule 1.2.8 of nieuwer (`module.backup: true`; `logDagen` en `lo
 | `logDagen` | | `dagen: [{ dag: "JJJJ-MM-DD", kb }]`: van welke dagen er een logboek is (build 74, module 1.2.9) |
 | `logDag` | `dag`, `deel` (1 of hoger, mag ontbreken: dan deel 1), `alles` (mag ontbreken) | `dag`, `deel`, `delen` en `tekst`: het logboek van die dag in stukken van hooguit 64 kB. Vraag de delen na elkaar op en plak ze aan elkaar. Per regel een stuk JSON: `{ t, s, kop, tekst, ... }`. Zonder `alles: true` ontbreken de metingen per minuut (build 74, module 1.2.9) |
 
-- Bestandsnamen: `ress-backup_build73_2026-12-28_2210.json`. Het formaat is gelijk aan een export van build 70 tot en met 72 (`ress: "instellingen"`, `v: 1`); oude bestanden blijven bruikbaar.
+- Bestandsnamen: `RESS-Backup_Pre-release-1.0.0_build79_2027-01-01_1210.json` (build 79, module 1.5.1), daarvoor `ress-backup_build73_2026-12-28_2210.json`. Beide namen kunnen naast elkaar in de lijst staan. Gebruik `naam` alleen zoals hij is en haal er niets uit; `build` en `gemaakt` staan als eigen velden in de lijst. Het formaat is gelijk aan een export van build 70 tot en met 72 (`ress: "instellingen"`, `v: 1`); oude bestanden blijven bruikbaar.
 - `app`: het deel van de app, door de app zelf versleuteld, hooguit 64 kB als JSON (anders `code: "velden"`). RESS zet het ongewijzigd in het bestand en leest het niet. `importeer` geeft het terug in `app`.
 - `door`: wie de backup maakte, of `null` als RESS dat niet weet (toegevoegd vanaf stick, kaart, computer of telefoon).
 - Nog geen Beheerder: `backups` en `importeer` met `backup` werken dan zonder `beheerder` (wel met `bestandPincode`), de rest geeft `code: "beheerder"`.

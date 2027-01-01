@@ -6,7 +6,7 @@ Node-RED flows for a Victron Cerbo GX that can switch between **VRM Dynamic ESS 
 quarter-hour blocks (**RESS**) based on the EnergyZero quarter-hour prices. They come with a dashboard (Node-RED Dashboard 2.0)
 with six pages, a link to the Victron app over MQTT, an EV charger page with timer and costs, and a JK-BMS page.
 
-> **Note:** this README describes <!--versie-->Pre-release 1.0.0<!--/versie--> · Build <!--build-->78<!--/build-->. All screenshots are from build 78, made with sample data. Parts that have not been built yet are marked **(planned)**.
+> **Note:** this README describes <!--versie-->Pre-release 1.0.0<!--/versie--> · Build <!--build-->79<!--/build-->. All screenshots are from build 78, made with sample data. Parts that have not been built yet are marked **(planned)**.
 >
 > The dashboard itself is available in English, Dutch, German, French and Spanish; the screen words in this README are the English ones from the dashboard. The screenshots show the English dashboard.
 
@@ -14,7 +14,7 @@ with six pages, a link to the Victron app over MQTT, an EV charger page with tim
 
 ### Demo in the browser
 
-[`demo/ress-dashboard-demo_Pre-release-1.0.0_build78_2026-12-31_1537.html`](demo/ress-dashboard-demo_Pre-release-1.0.0_build78_2026-12-31_1537.html) is the complete dashboard in one file. Download it and open it in a browser; no installation or internet needed.
+[`demo/ress-dashboard-demo_Pre-release-1.0.0_build79_2027-01-01_1103.html`](demo/ress-dashboard-demo_Pre-release-1.0.0_build79_2027-01-01_1103.html) is the complete dashboard in one file. Download it and open it in a browser; no installation or internet needed.
 
 ![Demo in the browser](docs/readme/0c-demo.png)
 
@@ -27,6 +27,7 @@ with six pages, a link to the Victron app over MQTT, an EV charger page with tim
 
 | Build | Changes |
 | --- | --- |
+| 79 | **Battery follows the charging plan again**: when a charge block reached its target and RESS then added quarters to it, the battery did not charge in those new quarters. That is fixed (bug since build 74). **Charge and discharge blocks in the app**: past blocks show the kWh that was really measured; they often said 0.0. **Backup**: the file name now starts with `RESS-Backup` and contains the version name and build number. Old backups still work. **Access module 1.5.1**, only needed for the new name |
 | 78 | **Settings**: every section opens and closes with one click, and stays that way as long as you are logged in. *Formulas from a date* is now in a pop-up. **External devices** (new column 9): for example an ESP32 at your heat pump or ventilation announces itself, and once you have linked it RESS shows what it measures. **Battery level of the car**: with an OBD2 dongle in the car and an ESP32 as a reader, RESS fills in *Battery at start* for *Smart charging* itself. **Solar bonus**: enter how many kWh per year your supplier pays for; after that RESS uses the regular export formula. **Storage**: choose separately how long data stays on the Cerbo and on the SD card, and see when it will be almost full. The Cerbo only deletes a month once it is also on the card. **Statistics**: the legend now also shows the total of each type. **Keyboard**: the side menu and locking need a second press that you hold for half a second; the *Logbook* works with the arrow keys. **Fetching from VRM** shows what goes wrong and from which date there is data. **Access**: a missing file for QR codes is put back with one button. **Flows**: all groups are closer together and no longer fall outside the view. **Access module 1.5.0**; with an older module everything else keeps working. **Version name**: the dashboard is now called Pre-release 1.0.0. The build number simply keeps counting. The file with all flows is now called `RESS-Node_Red-Dashboard_…_buildN_….json` |
 | 77 | **Statistics**: the buttons Yesterday, Today, Tomorrow, Week and Month and the date of *History* stay in view when you scroll down. **Inverter efficiency** (*Battery health* > *Per month*): how much is left when charging and when discharging, per month and per power level. **Battery capacity** (*Settings* > 4) must be at least 1 kWh. If it is still 0, RESS does not change it by itself: you get a message and the battery stays in standby until you enter the size. **Cleaned up**: *Minimum block difference*, *Max discharge quarters per cycle* and *Max charge quarters per cycle* had done nothing since build 61 and are gone, as is the old planning per day. The result of the schedule stays the same. **App link**: the app sees which build is running and receives the efficiency per month. **Demo**: the file name contains the build number |
 | 76 | **Smart charging without breaks**: the car starts at the best moment and keeps charging until the target. In the most expensive quarters it drops to 6 A instead of switching off, so the car stays awake. Balancing after 100% is also done at 6 A. **Charger back to Off**: when charging is done, the *Timer mode* goes back to *Off* by itself. Balancing also no longer stops too early when the charger reports *Charged*. **Backup offered**: on a new installation or a reset Cerbo, RESS asks whether you want to restore a backup it found, and then whether your history may be restored from the SD card too. **Forgot your PIN?**: with your date of birth and a security question you choose a new PIN yourself. If you no longer remember those, the administrators get a notification and create a temporary PIN. **Access on the road**: instructions for a VPN with Tailscale. **Access module 1.4.0**; with an older module (from 1.2.8) everything else keeps working |
@@ -1093,7 +1094,7 @@ Cerbo; installation and emergency access are described in [INSTALL.md](INSTALL.m
 | Allow access requests | Shows the *Request access* link on the start screen (default off). Existing requests stay when you switch it off. |
 | Lock automatically after | Drop-down: 5, 10, 15 (default), 30 or 60 min, or Never (only with the button). Only works with *Ask for PIN* on. |
 | Update Authenticator | Pop-up with at most 5 QR codes: *QR code x of y* with date, label, New/Previous/Next/Delete. A new code shows the QR code and the key; after *Link* with a code from the app it becomes **Active** and the QR code can no longer be seen. *Close window* keeps the label and shows the changes for 5 seconds. Green tick = at least one code linked. |
-| Install / update module (from build 70) | Appears if the access module on the Cerbo is missing or older than 1.5.0. If it is older, the dashboard also opens *Settings* with a pop-up by itself (Administrators only; *Later* closes it until you open the dashboard again; once the module has been placed, that button is called *Close*). Installs the module with one click, with a backup of what was there, or shows the steps via SSH. Then switch Node-RED on the GX off and on once. |
+| Install / update module (from build 70) | Appears if the access module on the Cerbo is missing or older than 1.5.1. If it is older, the dashboard also opens *Settings* with a pop-up by itself (Administrators only; *Later* closes it until you open the dashboard again; once the module has been placed, that button is called *Close*). Installs the module with one click, with a backup of what was there, or shows the steps via SSH. Then switch Node-RED on the GX off and on once. |
 | Install the QR file (from build 78) | Appears if the module is fine but the file for QR codes is missing on the Cerbo. One click puts it back. |
 
 At the bottom is a summary (number of accounts, administrators, users, guests, linked Authenticators, open requests, locked sessions) and who is logged in.
@@ -1315,7 +1316,8 @@ If *Adjust night consumption automatically* is off (from build 75), the field no
 If *Maximum SoC when charging* is lower than 100%, charging stops as soon as the SoC reaches that value (standby). In a planned
 charge block charging is only allowed again when the SoC drops **2% below the maximum** (hysteresis). Manual charging stops
 at the maximum for good. For the daily charge block without discharging there is no hysteresis: after the charge target
-the battery stays in standby until the next charging session.
+the battery stays in standby until the end of the consecutive charge quarters. The next planned charge quarter charges again, even if RESS added it to
+the same charge block later (build 79).
 
 ### Live discharge control
 
