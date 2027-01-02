@@ -4,9 +4,9 @@
 
 Flows de Node-RED para un Victron Cerbo GX que pueden alternar entre **VRM Dynamic ESS (DESS)** y una planificación propia de
 bloques de un cuarto de hora (**RESS**) basada en los precios por cuarto de hora de EnergyZero. Incluyen un panel (Node-RED Dashboard 2.0)
-con seis páginas, una conexión con la app de Victron por MQTT, una página Cargador VE con temporizador y costes, y una página JK-BMS.
+con seis páginas, una conexión con la [app RESS](https://github.com/Robje72/RESS-App) por MQTT, una página Cargador VE con temporizador y costes, y una página JK-BMS.
 
-> **Nota:** este README describe <!--versie-->Pre-release 1.0.0<!--/versie--> · Build <!--build-->79<!--/build-->. Todas las capturas de pantalla son de la build 78, hechas con datos de ejemplo. Las partes que aún no están construidas se marcan como **(previsto)**.
+> **Nota:** este README describe <!--versie-->Pre-release 1.0.0<!--/versie--> · Build <!--build-->81<!--/build-->. Todas las capturas de pantalla son de las builds 78, 80 y 81, hechas con datos de ejemplo. Las partes que aún no están construidas se marcan como **(previsto)**.
 >
 > El panel está disponible en inglés, neerlandés, alemán, francés y español; las palabras de pantalla de este README son las españolas del panel. Las capturas muestran el panel en inglés. La versión principal de este README es la [inglesa](README.md).
 
@@ -14,7 +14,7 @@ con seis páginas, una conexión con la app de Victron por MQTT, una página Car
 
 ### Demo en el navegador
 
-[`demo/ress-dashboard-demo_Pre-release-1.0.0_build79_2027-01-01_1103.html`](demo/ress-dashboard-demo_Pre-release-1.0.0_build79_2027-01-01_1103.html) es el panel completo en un solo archivo. Descárgalo y ábrelo en un navegador; no hace falta instalar nada ni tener internet.
+[`demo/ress-dashboard-demo_Pre-release-1.0.0_build81_2027-01-01_1649.html`](demo/ress-dashboard-demo_Pre-release-1.0.0_build81_2027-01-01_1649.html) es el panel completo en un solo archivo. Descárgalo y ábrelo en un navegador; no hace falta instalar nada ni tener internet.
 
 ![Demo en el navegador](docs/readme/0c-demo.png)
 
@@ -27,6 +27,8 @@ con seis páginas, una conexión con la app de Victron por MQTT, una página Car
 
 | Build | Cambios |
 | --- | --- |
+| 81 | **Planificación más tranquila**: por la noche las horas de inicio de la carga y la descarga cambiaban a veces cada pocos minutos entre cuartos de hora casi igual de caros. Ahora la planificación solo cambia si eso da suficiente ventaja en total, o si la batería corre el riesgo de vaciarse. El límite se ajusta con *Cambiar la hora de inicio desde* (*Ajustes* > 2), 0,02 € de serie. **Potencia de carga real**: la planificación calcula con lo que la batería alcanzó de verdad en los últimos 7 días, si es menos que la potencia ajustada. **Registro**: una línea cuando hay una carga prevista pero la batería no carga. **Conexión con la app**: el nuevo ajuste y la potencia de carga alcanzada |
+| 80 | **Secuencia** (página *RESS*): una ventana con todos los cuartos de hora pasados de un día. En cada uno ves lo previsto y lo que ocurrió de verdad: modo, kWh de la batería, solar, consumo y SoC, con el motivo si fue distinto. Arriba están los totales y la diferencia de 7 días. **Aviso**: si 2 cuartos de hora previstos de carga o descarga fallan seguidos sin motivo conocido, aparece una ventana en todas las páginas. **Desajuste**: si el solar, el consumo, la carga o la descarga se desvía en el mismo sentido 5 de los últimos 7 días, recibes un aviso. **Paneles solares**: el rendimiento medido, ahora y un año antes. RESS no cambia ningún ajuste por ello. **Conexión con la app**: los avisos y la secuencia están listos para la app |
 | 79 | **La batería vuelve a cargar según la planificación**: cuando un bloque de carga alcanzaba su objetivo y RESS le añadía después cuartos de hora, la batería no cargaba en esos cuartos nuevos. Está corregido (error desde la build 74). **Bloques de carga y descarga en la app**: los bloques pasados muestran los kWh medidos de verdad; a menudo ponía 0,0. **Copia de seguridad**: el nombre del archivo empieza ahora por `RESS-Backup` e incluye el nombre de la versión y el número de build. Las copias antiguas siguen sirviendo. **Módulo de acceso 1.5.1**, solo necesario para el nombre nuevo |
 | 78 | **Ajustes**: cada parte se abre y se cierra con un clic, y se queda así mientras tengas la sesión iniciada. *Fórmulas a partir de una fecha* está ahora en una ventana. **Dispositivos externos** (nueva columna 9): por ejemplo, un ESP32 en tu bomba de calor o ventilación se anuncia solo, y tras vincularlo una vez RESS muestra lo que mide. **Nivel de batería del coche**: con un dongle OBD2 en el coche y un ESP32 como lector, RESS rellena él mismo *Batería al inicio* en la *Carga inteligente*. **Bono solar**: indica cuántos kWh al año paga tu comercializadora; después RESS calcula con la fórmula de venta normal. **Conservación**: eliges por separado cuánto tiempo se quedan los datos en el Cerbo y en la tarjeta SD, y ves cuándo estará casi lleno. El Cerbo solo borra un mes cuando también está en la tarjeta. **Estadísticas**: la leyenda muestra ahora también el total de cada tipo. **Teclado**: el menú lateral y el bloqueo piden una segunda pulsación que mantienes medio segundo; el *Registro* funciona con las flechas. **Obtener de VRM** muestra qué falla y desde qué fecha hay datos. **Acceso**: un archivo de códigos QR que falte se repone con un botón. **Flows**: todos los grupos están más juntos y ya no quedan fuera de la vista. **Módulo de acceso 1.5.0**; con un módulo anterior todo lo demás sigue funcionando. **Nombre de versión**: el panel se llama ahora Pre-release 1.0.0. El número de build sigue contando. El archivo con todos los flows se llama ahora `RESS-Node_Red-Dashboard_…_buildN_….json` |
 | 77 | **Estadísticas**: los botones Ayer, Hoy, Mañana, Semana y Mes y la fecha de *Historial* siguen visibles al desplazarte hacia abajo. **Rendimiento de los inversores** (*Salud de la batería* > *Por mes*): cuánto queda al cargar y al descargar, por mes y por potencia. **Capacidad de batería** (*Ajustes* > 4) debe ser de al menos 1 kWh. Si todavía es 0, RESS no la cambia por sí solo: aparece un aviso y la batería queda en espera hasta que indiques el tamaño. **Limpieza**: *Diferencia mínima de bloque*, *Cuartos Descarga Máx. por Ciclo* y *Cuartos de carga máx. por ciclo* no hacían nada desde la build 61 y han desaparecido, igual que la antigua planificación por día. El resultado de la planificación no cambia. **Conexión con la app**: la app ve qué build está en marcha y recibe el rendimiento por mes. **Demo**: el número de build está en el nombre del archivo |
@@ -514,12 +516,37 @@ Si los precios de mañana aún faltan después de las 13:00, el motivo y el pró
 
 ---
 
+### Secuencia: previsto y real (desde la build 80)
+
+![Secuencia](docs/readme/3b-verloop.png)
+
+El botón **Secuencia** está debajo de la barra de colores. Con las flechas vas un día atrás.
+
+- **Arriba** están la carga, la descarga, el solar y el consumo: lo real y lo previsto. La marca blanca es lo previsto. Debajo, la diferencia en porcentaje, también de 7 días.
+- **La lista** muestra lo previsto y lo real por cuarto de hora. Los que fueron bien comparten una línea; haz clic para verlos. Con los botones de arriba eliges Carga, Descarga, Espera o Solo desviaciones.
+- **Rojo**: menos de la mitad de la energía prevista, sin motivo conocido. **Naranja**: más de un 20 % distinto de lo previsto. Las diferencias pequeñas, hasta 0,3 kWh, no cuentan.
+- **Motivos conocidos**, por ejemplo: objetivo de carga alcanzado, energía reservada para la casa, modo manual, sesión de aprendizaje, Dynamic ESS activado o una batería que permite menos. No dan aviso.
+- **Paneles solares**: el rendimiento medido de los últimos 14 días útiles y del mismo periodo un año antes. Esta cifra es independiente del ajuste automático, así que también se nota un descenso lento. Hacen falta al menos 5 días útiles.
+- La planificación se guarda desde la build 80. De días anteriores solo ves la medición.
+
+**Aviso.** En el minuto siguiente a cada cuarto de hora, RESS comprueba si la energía entró o salió de verdad de la batería. Aparece una ventana en todas las páginas con:
+
+- 2 cuartos de hora rojos seguidos (uno de espera en medio no cuenta);
+- 3 cuartos de hora rojos en 3 horas;
+- más de una cuarta parte y al menos 1 kWh de menos en 3 horas.
+
+![Aviso](docs/readme/3c-waarschuwing.png)
+
+*Visto* cierra la ventana en este navegador. Si después falla otro cuarto de hora, vuelve a aparecer. Mientras no se resuelva, el botón **Secuencia** muestra un signo de exclamación rojo.
+
+**Desajuste.** Si el solar, el consumo, la carga o la descarga se desvía en el mismo sentido 5 de los últimos 7 días (más de un 20 % y 2 kWh), se indica en la secuencia y una vez en *Últimas notificaciones*. RESS no ajusta nada por sí mismo.
+
 ## 4. Cargador VE
 
 ![Cargador VE](docs/readme/4-laadpaal.png)
 
 Control de la Victron EV Charging Station por MQTT en el Cerbo, con un temporizador que funciona en el propio Cerbo.
-El panel y la app de Victron usan **el mismo temporizador** (topic `robosoft/evtimer/*`), así el teléfono no tiene que estar encendido.
+El panel y la app RESS usan **el mismo temporizador** (topic `robosoft/evtimer/*`), así el teléfono no tiene que estar encendido.
 Desde la build 73 ese temporizador forma parte de RESS (pestaña 7.0, grupo *Laadtimer*). Si la antigua pestaña *Victron custom laadplanner* sigue ahí, elimínala y haz clic en **Deploy**; hasta entonces RESS no controla el cargador por duplicado.
 
 ### 4.1 Estado
@@ -822,6 +849,7 @@ Ejemplo: 13,75 − 6,00 − 0,80 = **6,95 kW**.
 | --- | --- | --- | --- |
 | Coste Desgaste Batería (€/kWh) | 0,03 | 0–1 | coste de un kWh que pasa por la batería; se resta del precio de venta |
 | Diferencia mínima de ciclo (€/kWh) | 0,05 | 0–1 | diferencia mínima entre valle y pico para hacer un ciclo, y para el primer cuarto de hora de descarga |
+| Cambiar la hora de inicio desde (€ en total) | 0,02 | 0–5 | desde la build 81: lo que debe rendir en total otro reparto de los cuartos de carga y descarga antes de que la planificación cambie. Es la ventaja sobre toda la planificación, no por kWh. 0 = cambiar con cualquier ventaja |
 | Impuesto Eléctrico (€/kWh) | 0,1065 | 0–1 | componente para la propuesta de fórmula |
 | IVA (%) | 21 | 0–50 | componente para la propuesta de fórmula (junto a Impuesto eléctrico) |
 | Recargo de compra del proveedor (IVA incl., €/kWh) | 0,02 | −0,5–0,5 | componente para la propuesta de fórmula |
@@ -984,7 +1012,7 @@ orientación y multiplica por Wp y rendimiento. La prueba muestra el lugar, el n
 | Copia de seguridad (antes *Exportar*) | Pone todos los ajustes, el token VRM, las claves API, los códigos de Authenticator y tu propia cuenta en un archivo, cifrado con tu PIN. Las estadísticas y las demás cuentas no se incluyen. Eliges dónde: en el Cerbo (5 como máximo), en una memoria USB o tarjeta SD, o en este ordenador o teléfono. En la lista marcas copias para restaurarlas, descargarlas, copiarlas o borrarlas; con *Añadir archivo* añades una de tu ordenador. Si ya hay 5, eliges tú cuál se puede borrar; RESS nunca borra una por sí solo. Solo para un Administrador, con el módulo de acceso 1.2.9. No compartas el archivo |
 | Importar (desde la build 70) | Abre una copia con tu propio PIN o si no pide el PIN del archivo (5 errores = esperar 15 minutos), muestra cada diferencia con los ajustes actuales (o *Sin diferencias*) y pregunta *¿Estás seguro?*; nada cambia hasta *Continuar*. Restaurar desde la lista funciona igual. En la primera instalación, *Importar una copia de seguridad* está en cada pantalla |
 | Tarjeta SD (desde la build 73) | Si hay una tarjeta SD en el Cerbo, RESS guarda en ella cada noche después de las 02:00 una copia de tu historial. Ves el estado, el espacio libre y la última copia. *Recuperar el historial de la tarjeta* solo añade lo que falta en el Cerbo. *Retirar la tarjeta SD* la prepara para sacarla: espera a *Puedes sacar la tarjeta*. Si la tarjeta no está, no se puede leer o escribir, o está al 75%, un Administrador recibe una ventana al iniciar sesión. RESS solo escribe en su propia carpeta `ress-backups`. Una tarjeta nueva se prepara una sola vez, ver [INSTALL.es.md](INSTALL.es.md#8-datos-copia-de-seguridad-y-eliminación) Los gráficos de carga del coche (`laden_*.jsonl`) se incluyen desde el módulo de acceso 1.3.0. **Conservar en la tarjeta SD** (desde la build 78): 1, 2, 5 años (por defecto) o *Ilimitado*, para todo lo que hay en la tarjeta: historial, gráficos de carga y registro. Después se borra el mes más antiguo, antes solo si la tarjeta está llena al 90%. RESS nunca borra copias de seguridad. También se indica cuándo estará casi llena según la previsión. |
-| Registro (desde la build 74) | Si hay una tarjeta SD en el Cerbo, RESS lleva en ella un registro: cada intento de obtener precios, cada planificación con su motivo, lo previsto junto a lo hecho por cuarto de hora, las mediciones cada minuto, las órdenes al Cerbo, el manejo, los ajustes cambiados, los reinicios y los avisos. RESS escribe una vez cada cuarto de hora, en `ress-backups/logboek/`. Con el botón *Registro* eliges un día y un tipo de líneas y descargas un día o un periodo (31 días como máximo cada vez). Cuánto se conserva lo eliges en la tarjeta SD; un año son unos 150 MB. No contiene PIN, claves, nombres de cuenta ni dirección. Sin tarjeta no hay registro y nada cambia en el control. Solo para un Administrador, con el módulo de acceso 1.2.9 |
+| Registro (desde la build 74) | Si hay una tarjeta SD en el Cerbo, RESS lleva en ella un registro: cada intento de obtener precios, cada planificación con su motivo, lo previsto junto a lo hecho por cuarto de hora, las mediciones cada minuto, las órdenes al Cerbo, el manejo, los ajustes cambiados, los reinicios y los avisos. Desde la build 81 hay también una línea cuando hay una carga prevista pero la batería sigue sin cargar después de 2 minutos. RESS escribe una vez cada cuarto de hora, en `ress-backups/logboek/`. Con el botón *Registro* eliges un día y un tipo de líneas y descargas un día o un periodo (31 días como máximo cada vez). Cuánto se conserva lo eliges en la tarjeta SD; un año son unos 150 MB. No contiene PIN, claves, nombres de cuenta ni dirección. Sin tarjeta no hay registro y nada cambia en el control. Solo para un Administrador, con el módulo de acceso 1.2.9 |
 | Fuente de estadísticas | *Cerbo (mediciones propias)* (por defecto) o *VRM*. Con Cerbo, VRM solo se usa para un periodo sin mediciones propias |
 | Conservar en el Cerbo (antes *Revisar hasta*) | 1, 3 o 6 meses, 1 año (por defecto), 2 o 5 años, o *Ilimitado*. Después se borra del Cerbo el mes más antiguo. Con una tarjeta SD insertada, solo cuando ese mes ya está en ella (desde la build 78, con el módulo de acceso 1.5.0) |
 | Almacenamiento máximo | 10, 25 (por defecto), 50 o 100 MB. Por encima se borra cada vez el archivo mensual más antiguo (nunca el mes actual) y aparece un aviso |
@@ -1129,7 +1157,7 @@ no haya aún ningún administrador activo puede la app crear el primero sin comp
 leer. Iniciar sesión y cambiar el propio PIN funcionan sin administrador, con el mismo bloqueo que la pantalla de inicio (5 errores =
 15 minutos, compartido con el panel); también funcionan cuando el acceso está desactivado. Un PIN cambiado se aplica de inmediato, también en
 el panel (quien haya iniciado sesión allí con esa cuenta debe volver a entrar). Solo en vivo: sin conexión con el Cerbo no hay cambios.
-Solicitar acceso solo es posible en la pantalla de inicio del panel; aprobar y rechazar también en la app. La app es un proyecto aparte y todavía no es pública.
+Solicitar acceso solo es posible en la pantalla de inicio del panel; aprobar y rechazar también en la app. La app es un proyecto aparte: [RESS-App](https://github.com/Robje72/RESS-App).
 
 ---
 
@@ -1219,6 +1247,8 @@ El nodo *Doorlopende planning (vandaag en morgen)* (planificación continua, hoy
 6. **Objetivo de carga**: el SoC previsto más alto, limitado al *SoC máximo al cargar*. El ajuste *Objetivo de carga sin descarga* se eliminó en la build 64.
    El precio de la energía en la batería es la media ponderada de lo cargado (desde la build 64).
 7. **Cuarto de hora en curso**: mantiene la elección del cálculo anterior.
+8. **Planificación tranquila** (desde la build 81): el reparto anterior se vuelve a calcular con el SoC, los precios y las previsiones de ahora. Si el nuevo es mejor en total por menos de *Cambiar la hora de inicio desde*, se queda el anterior. Una batería a punto de vaciarse pesa mucho, así que entonces la planificación sí cambia.
+9. **Potencia de carga alcanzada** (desde la build 81): si en la práctica la batería carga más despacio que la consigna de carga, la planificación calcula con la potencia medida. Sale de los últimos 7 días, por separado para el día y la noche, y necesita al menos 3 cuartos de hora de carga. El control sigue pidiendo la potencia ajustada.
 
 **Salida.** `planning_doorlopend` (por cuarto de hora y por ciclo) y, para el control, los gráficos y la app, el formato
 conocido por fecha (`stroomprijzen_blokken_dd-mm-jjjj`). Un ciclo que pasa la medianoche aparece en ambos días. El bloque de carga tiene
@@ -1413,7 +1443,7 @@ Los nombres de las pestañas en Node-RED están en neerlandés.
 | 3.0 Dashboard Statistieken | Página Estadísticas: obtener y mostrar estadísticas de VRM, potencia de red en vivo |
 | 4.0 Dashboard 2.0 | Páginas Gestión de energía, RESS y Ajustes (con la columna 5. Acceso), sesión en el menú lateral |
 | 5.0 Dashboard Taal & Vertaling | Elección de idioma NL/EN/DE/FR/ES, la línea de build en el menú lateral, la navegación con las flechas, la primera instalación, el ajuste rápido, las copias de seguridad y la importación |
-| 6.0 App-koppeling (MQTT) | Conexión con la app de Victron mediante `robosoft/ress/*` |
+| 6.0 App-koppeling (MQTT) | Conexión con la app RESS mediante `robosoft/ress/*` |
 | 7.0 Dashboard Laadpaal | Página Cargador VE, carga inteligente y el temporizador (`robosoft/evtimer/*`) |
 | 8.0 Dashboard JK-BMS | Página JK-BMS |
 | 9.0 Accugezondheid | Página Salud de la batería: medición continua y sesión de aprendizaje |
@@ -1448,6 +1478,8 @@ o [junto a flows propios](INSTALL.es.md#5-junto-a-flows-propios-o-un-panel-propi
 - **Nuevo en la build 75:** las órdenes `formules` y `herstel`, `formulesVanaf`, `herstel` y los interruptores en los ajustes, `redenen` y `doorladen` en el cargador, `autoLaden` por cuarto de hora en la planificación, y el gráfico de carga mediante `statistieken/laden`. Véase [docs/app-koppeling.md](docs/app-koppeling.md).
 - **Nuevo en la build 76:** `accounts/herstel` (PIN olvidado y primer inicio de sesión), `vergeten` en `accounts/lijst`, `instellen` al iniciar sesión, tres órdenes nuevas para cuentas y `laag` en la planificación de la carga inteligente. Ver [docs/app-koppeling.md](docs/app-koppeling.md).
 - **Nuevo en la build 78:** `versie` in `status` (Pre-release 1.0.0), `robosoft/ress/apparaten` (dispositivos externos, en la app solo para un Administrador), el nivel de batería y los datos del coche en `robosoft/ress/laden` con cuatro órdenes, `zonMaxKwh` y `zonnebonusMax`, `planMorgen` en la previsión y la previsión de almacenamiento en `sdKaart`. Consulta [docs/app-koppeling.md](docs/app-koppeling.md).
+- **Nuevo en la build 80:** `robosoft/ress/waarschuwingen` (la batería no sigue la planificación, con inicio y fin) y `robosoft/ress/verloop` (un día previsto junto a lo real, a petición). Véase [docs/app-koppeling.md](docs/app-koppeling.md).
+- **Nuevo en la build 81:** `wisselVoordeel` en los ajustes y `laadvermogen` en `robosoft/ress/status`. Véase [docs/app-koppeling.md](docs/app-koppeling.md).
 - **Gestión de cuentas (build 53):** `robosoft/ress/accounts/lijst`, `opdracht`, `antwoord` y `robosoft/ress/toegang/gast`, ver [7.5](#75-cuentas-desde-la-app).
 - La pestaña se construye con `tools/app-koppeling/bouw.py`. Si cambias una función de formulario en 4.0, ejecuta
   `python3 tools/app-koppeling/bouw.py` y después `python3 tools/alle-flows.py`.

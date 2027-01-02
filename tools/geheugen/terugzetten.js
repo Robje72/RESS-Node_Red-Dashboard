@@ -53,6 +53,7 @@ if (obj(d.zon) && Array.isArray(d.zon.uren) && nu - Number(d.zon.opgehaald) < 86
 if (obj(d.capaciteit) && getal(d.capaciteit.kwh) && getal(d.capaciteit.ts) && nu - d.capaciteit.ts < 48 * 3600000 && !global.get("accu_capaciteit_effectief")) { global.set("accu_capaciteit_effectief", d.capaciteit); terug.push("accucapaciteit"); }
 if (typeof d.blokDoel === "string" && d.blokDoel.startsWith(vandaag + "#") && !global.get("blok_doel_bereikt")) global.set("blok_doel_bereikt", d.blokDoel);
 if (obj(d.balans) && !global.get("balans")) { global.set("balans", d.balans); terug.push("wekelijks vol laden"); }
+if (obj(d.controle) && Array.isArray(d.controle.items) && obj(d.controle.pas) && !global.get("ress_waarschuwingen")) global.set("ress_waarschuwingen", d.controle);   // waarschuwingen over de planning (build 80)
 if (obj(d.bonus) && obj(d.bonus.jaren) && !global.get("zonnebonus_teller")) { global.set("zonnebonus_teller", d.bonus); if (d.bonus.max) terug.push("telling van de zonnebonus"); }
 // ---- gegevens van de auto (build 78). Stond RESS langer dan 10 minuten stil, dan is niet zeker dat dezelfde auto er nog aan hangt ----
 if (obj(d.obd) && obj(d.obd.metingen) && !global.get("ev_obd")) {

@@ -19,7 +19,7 @@ const obd = global.get("ev_obd") || null;   // auto (build 78): de laatste metin
 const obdKort = obd && [obd.aan, obd.vorig, Object.keys(obd.nieuw || {}), Object.entries(obd.metingen || {}).map(([k, m]) => [k, m.aankomst, m.start && m.start.ts, m.details && m.details.ts])];
 const zb = global.get("zonnebonus_teller") || null;   // maximum zonnebonus (build 78): al geteld dit jaar
 const kort = JSON.stringify([dagen.map(d => { const t = tabel(d); return t ? [t.length, t[0].basis_prijs, t.at(-1).basis_prijs, !!t[0].uurprijs] : nog[d] ? 1 : 0; }), bron, sjabloon, zon && zon.opgehaald, ov && [ov.modus, ov.eindTimestamp],
-    (pl.kwartieren || []).map(k => k.m).join(""), Math.floor(nu / 900000), global.get("blok_doel_bereikt"), cap && cap.ts, mel[0] && mel[0].ts, mel.length, global.get("prijs_dag_status"), bal, obdKort, zb && [zb.max, Object.values(zb.jaren).map(j => [j.kwh, j.vol])]]);
+    (pl.kwartieren || []).map(k => k.m).join(""), Math.floor(nu / 900000), global.get("blok_doel_bereikt"), cap && cap.ts, mel[0] && mel[0].ts, mel.length, global.get("prijs_dag_status"), global.get("ress_waarschuwingen"), bal, obdKort, zb && [zb.max, Object.values(zb.jaren).map(j => [j.kwh, j.vol])]]);
 if (kort === global.get("ress_geheugen_kern")) return null;
 global.set("ress_geheugen_kern", kort);
 const prijzen = {};
@@ -29,7 +29,7 @@ dagen.forEach((d, i) => {
     else if (nog[d]) prijzen[d] = nog[d];
 });
 const inhoud = { v: 1, ts: nu, bron, sjabloon, prijzen, dagStatus: global.get("prijs_dag_status") || {}, zon, override: ov && ov.actief ? ov : null,
-    planning: pl.kwartieren ? { berekend: pl.berekend, kwartieren: pl.kwartieren } : null, blokDoel: global.get("blok_doel_bereikt") || null, balans: bal, bonus: zb, obd, capaciteit: cap || null, meldingen: mel.slice(0, 50) };
+    planning: pl.kwartieren ? { berekend: pl.berekend, kwartieren: pl.kwartieren } : null, blokDoel: global.get("blok_doel_bereikt") || null, balans: bal, controle: global.get("ress_waarschuwingen") || null, bonus: zb, obd, capaciteit: cap || null, meldingen: mel.slice(0, 50) };
 const tekst = JSON.stringify(inhoud);
 node.status({ fill: "green", shape: "dot", text: `${new Date(nu).toLocaleTimeString("nl-NL", { timeZone: TZ })} bewaard (${Math.round(tekst.length / 1024)} kB)` });
 return { filename: "/data/home/nodered/.node-red/ress_geheugen.json", payload: tekst };

@@ -1,4 +1,4 @@
-// Zet de RESS-gegevens voor de app op robosoft/ress/* (retained). Afspraak: docs/ress-mqtt.md in de app-repo.
+// Zet de RESS-gegevens voor de app op robosoft/ress/* (retained). Afspraak: docs/ress-mqtt.md in github.com/Robje72/RESS-App.
 // Elke 5 s bekeken (tik), elk bericht op zijn eigen tempo (tempo-app.js): status altijd, de andere bij een wijziging en minstens elke 5 minuten.
 // Na een opdracht (topic "nu") alles meteen; opent de app een pagina (topic "open"), dan meteen wat voor die pagina gewijzigd is.
 const TZ = global.get("ess_tijdzone") || "Europe/Amsterdam";
@@ -40,7 +40,9 @@ const isDag = (sMin) => {
     const a = toMin(inst.ladenDagStart || "06:00"), b = toMin(inst.ladenNachtStart || "21:00");
     return a < b ? (sMin >= a && sMin < b) : (sMin >= a || sMin < b);
 };
-const laadW = (sMin) => Math.abs(getal(isDag(sMin) ? inst.ladenDagAcSetpointW : inst.ladenNachtAcSetpointW) ?? 6000);
+// Gehaald laadvermogen uit de planning (build 81); null = te weinig gemeten of het ingestelde vermogen wordt gehaald
+const gehaald = (global.get("planning_doorlopend") || {}).laadvermogen || {};
+const laadW = (sMin) => getal(gehaald[isDag(sMin) ? "dag" : "nacht"]) ?? Math.abs(getal(isDag(sMin) ? inst.ladenDagAcSetpointW : inst.ladenNachtAcSetpointW) ?? 6000);
 const ontlaadW = (sMin) => Math.abs(getal(isDag(sMin) ? inst.ontlaadDagAcSetpointW : inst.ontlaadNachtAcSetpointW) ?? 6000);
 
 // Kwartieren van een dag met de stand per kwartier, zoals de tijdlijn van het dashboard (Flow 4.0).
@@ -317,6 +319,7 @@ const ESS_BUILD = "Build 0"; // ESS_BUILD
 const status = {
     heartbeat: nu,
     build: Number((/Build (\d+)/.exec(ESS_BUILD) || [])[1]) || null,   // welke RESS-build er draait (build 77); ook als RESS uit staat of nog niet ingesteld is
+    laadvermogen: (() => { const l = (global.get("planning_doorlopend") || {}).laadvermogen || {}; return { dag: getal(l.dag), nacht: getal(l.nacht) }; })(),   // build 81: gehaald laadvermogen in W aan de accukant, of null
     // Versienaam (build 78), naast het buildnummer: nummer, of het een voorversie is, en de tekst zoals het dashboard hem toont (in elke taal gelijk)
     versie: (t => { const m = /^(Pre-release )?(\d+\.\d+\.\d+)$/.exec(t); return m ? { nummer: m[2], pre: !!m[1], tekst: t } : null; })(ESS_BUILD.split(" · ")[0]),
     // Hoofdschakelaar (build 69): aan, sinds wanneer uit (epoch-ms), of alles losgelaten is, de laatste meting voor de statistieken en de echte stand van Dynamic ESS

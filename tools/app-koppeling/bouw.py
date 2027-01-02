@@ -46,7 +46,7 @@ for k, v in doel.items():
 TAB = "a0e60c0a99f10001"
 G = lambda s: "a0e6" + s.rjust(12, "0")[-12:]
 nodes = [{"id": TAB, "type": "tab", "label": "6.0 App-koppeling (MQTT)", "disabled": False,
-          "info": "Koppeling met de Victron-app via MQTT op de Cerbo.\n\nPubliceert robosoft/ress/status, schema, analyse, meldingen en instellingen (retained) en verwerkt robosoft/ress/cmd.\nSlim laden, History, verwachting, Accugezondheid en de open pagina: docs/app-koppeling.md in deze repository.\nAfspraak: docs/ress-mqtt.md in de app-repository. Opgebouwd met tools/app-koppeling/bouw.py.",
+          "info": "Koppeling met de Victron-app via MQTT op de Cerbo.\n\nPubliceert robosoft/ress/status, schema, analyse, meldingen en instellingen (retained) en verwerkt robosoft/ress/cmd.\nSlim laden, History, verwachting, Accugezondheid en de open pagina: docs/app-koppeling.md in deze repository.\nAfspraak: docs/ress-mqtt.md in github.com/Robje72/RESS-App. Opgebouwd met tools/app-koppeling/bouw.py.",
           "env": []}]
 BROKER = G("b0001")
 nodes.append({"id": BROKER, "type": "mqtt-broker", "name": "Cerbo (localhost) app-koppeling", "broker": "localhost", "port": "1883",
@@ -122,6 +122,14 @@ for i, (naam, topic, doel_id, link_naam, kort) in enumerate(VRAGEN):
 
 nodes.append({"id": G("cm4"), "type": "mqtt in", "z": TAB, "name": "Laadgrafiek: vraag van de app", "topic": "robosoft/ress/statistieken/laden/vraag", "qos": "1", "datatype": "auto-detect",
               "broker": BROKER, "nl": True, "rap": True, "rh": 0, "inputs": 0, "x": 190, "y": 1340, "wires": [[CTRL]]})   # build 75
+# Verloop van een dag en de waarschuwingen over de planning (build 80, tools/verloop)
+nodes += [
+    {"id": G("cm5"), "type": "mqtt in", "z": TAB, "name": "Verloop: vraag van de app", "topic": "robosoft/ress/verloop/vraag", "qos": "1", "datatype": "auto-detect",
+     "broker": BROKER, "nl": True, "rap": True, "rh": 0, "inputs": 0, "x": 190, "y": 1760, "wires": [[CTRL]]},
+    {"id": G("ws1"), "type": "inject", "z": TAB, "name": "Elke 5 s (waarschuwingen)", "props": [{"p": "topic", "vt": "str"}], "repeat": "5", "crontab": "",
+     "once": True, "onceDelay": "14", "topic": "tick", "x": 190, "y": 1820, "wires": [[G("ws2")]]},
+    fn(G("ws2"), "Waarschuwingen voor de app", js("../verloop/waarschuwingen.js"), 1, 480, 1820, [[OUT]]),
+]
 # Eerste installatie, Snel instellen, exporteren en importeren vanuit de app (build 70); het werk doet tabblad 5.0 (tools/beginnen)
 nodes.append({"id": G("cm3"), "type": "mqtt in", "z": TAB, "name": "Installatie: opdracht van de app", "topic": "robosoft/ress/installatie/cmd", "qos": "1", "datatype": "auto-detect",
               "broker": BROKER, "nl": True, "rap": True, "rh": 0, "inputs": 0, "x": 190, "y": 1160, "wires": [[CTRL]]})

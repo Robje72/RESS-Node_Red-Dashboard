@@ -2,7 +2,7 @@
 
 [English](INSTALL.md) · [Nederlands](INSTALL.nl.md) · [Deutsch](INSTALL.de.md) · [Français](INSTALL.fr.md) · **Español**
 
-Válido para <!--versie-->Pre-release 1.0.0<!--/versie--> · Build <!--build-->79<!--/build-->. Qué hace cada pantalla y cada campo está en el [README](README.es.md).
+Válido para <!--versie-->Pre-release 1.0.0<!--/versie--> · Build <!--build-->81<!--/build-->. Qué hace cada pantalla y cada campo está en el [README](README.es.md).
 
 | Tu situación | Empieza por |
 | --- | --- |
@@ -116,6 +116,9 @@ Elige un momento sin bloque de carga o descarga y sin sesión de aprendizaje. Ha
 
 | Vienes de | Ten en cuenta |
 | --- | --- |
+| build 80 | Tus ajustes se mantienen y el módulo de acceso sigue siendo 1.5.1. Campo nuevo: **Cambiar la hora de inicio desde** (*Ajustes* > 2). Queda solo en 0,02 €; no tienes que rellenar nada. La planificación calcula con la potencia de carga alcanzada en cuanto se hayan medido al menos 3 cuartos de hora de carga en los últimos 7 días |
+| build 79 | Tus ajustes se mantienen, no tienes que rellenar nada y el módulo de acceso sigue siendo 1.5.1. Si la batería está cargando o descargando según la planificación en ese momento, espera a que termine el bloque. Debajo de la barra de la página *RESS* está ahora el botón **Secuencia**. La comparación empieza con el primer cuarto de hora completo tras actualizar; de antes solo ves la medición |
+| build 78 | **Puedes saltarte la build 79**: importa directamente esta build |
 | build 78 | Tus ajustes se mantienen y no tienes que rellenar nada. Si la batería está cargando según la planificación en ese momento, espera a que termine el bloque. Hay un nuevo módulo de acceso, 1.5.1, solo para el nombre nuevo de las copias: en la ventana *Nuevo módulo de acceso* haz clic en **Instalar desde el panel** y después apaga y vuelve a encender Node-RED una vez en el GX. También puedes elegir *Más tarde*. Las copias con el nombre antiguo siguen en la lista y siguen sirviendo |
 | build 77 | **Puedes saltarte la build 78**: importa directamente esta build |
 | build 77 | Tus ajustes se mantienen. Hay un nuevo módulo de acceso, 1.5.1. El panel abre solo *Ajustes* con la ventana *Nuevo módulo de acceso*: haz clic en **Instalar desde el panel** y después apaga y vuelve a encender Node-RED una vez en el GX. También puedes elegir *Más tarde*: entonces solo faltan el nivel de batería del coche y las nuevas reglas de conservación de la tarjeta SD |
@@ -214,7 +217,7 @@ de los archivos existentes. Después apaga y vuelve a encender Node-RED una vez 
 **Acceso de emergencia:** Node-RED, pestaña *0. Toegang*, **Toegang UIT** (acceso desactivado). Si no funciona, quita la línea con `require` de `settings-user.js` y reinicia Node-RED.
 Borrar todo: elimina `ress-toegang.json` y reinicia. Más sobre el inicio de sesión en [7. Acceso](README.es.md#7-acceso).
 
-**Ver demo en la pantalla de inicio** (opcional): copia también `demo/ress-dashboard-demo_Pre-release-1.0.0_build79_2027-01-01_1103.html` a la misma carpeta del GX y ponle allí el nombre `ress-dashboard-demo.html`, sin número de build. Sin ese archivo no aparece el enlace. La demo solo muestra datos inventados y no puede acceder a tu panel.
+**Ver demo en la pantalla de inicio** (opcional): copia también `demo/ress-dashboard-demo_Pre-release-1.0.0_build81_2027-01-01_1649.html` a la misma carpeta del GX y ponle allí el nombre `ress-dashboard-demo.html`, sin número de build. Sin ese archivo no aparece el enlace. La demo solo muestra datos inventados y no puede acceder a tu panel.
 
 ## 7. Solucionar problemas
 
@@ -235,7 +238,7 @@ Borrar todo: elimina `ress-toegang.json` y reinicia. Más sobre el inicio de ses
 
 Todo está en el GX en `/data/home/nodered/.node-red/`: `ess_dashboard_instellingen.json` (ajustes, token y claves), `ress_hoofdschakelaar.json`, `ress-toegang.json` (cuentas),
 `ess_accu_gezondheid_a.json` y `_b.json`, y las carpetas `ress-statistieken/` y `ress-backups/`. Para una copia completa, copia estos archivos por SSH. No los compartas: contienen claves.
-`ress_geheugen.json` también forma parte: contiene los precios, la planificación y los últimos avisos para después de un reinicio. No hace falta copiarlo; si falta, RESS lo vuelve a obtener todo.
+`ress_geheugen.json` también forma parte: contiene los precios, la planificación y las últimas notificaciones y avisos para después de un reinicio. No hace falta copiarlo; si falta, RESS lo vuelve a obtener todo.
 Desde la build 75 `ress-statistieken/` contiene también los gráficos de carga del coche (`laden_AAAA-MM.jsonl`, unos pocos MB al mes como máximo). Con el módulo de acceso 1.3.0 también se copian por la noche a la tarjeta SD.
 
 **Cuánto tiempo se conserva todo** (desde la build 78, con el módulo de acceso 1.5.0) se elige en *Ajustes > 7. Datos*. Por defecto 1 año en el Cerbo y 5 años en la tarjeta SD. Después se borra el mes más antiguo; del Cerbo solo cuando ese mes está en la tarjeta, y de la tarjeta antes solo si está llena al 90%. RESS nunca borra copias de seguridad.

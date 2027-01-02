@@ -60,6 +60,16 @@ if (C.q && q !== C.q.ts && nu - q > 8000) {
 }
 if (!C.q) { const k = (pd.kwartieren || []).find(x => x.ts === q); C.q = { ts: q, standen: {}, reden: "", plan: k ? { m: k.m, soc: k.socNa, kwh: getal(k.kwh), c: getal(k.c), z: getal(k.z), net: k.kwh !== null && k.c !== null ? r3(Number(k.c) - Number(k.z || 0) + Number(k.kwh)) : null, ink: k.inkoop, ver: k.verkoop } : null }; }
 { const m = String(st.modus || "").replace(/_.*/, "").replace(/^neutraal$/i, "wacht"); if (m && nu - q < 900000) { C.q.standen[m] = (C.q.standen[m] || 0) + 1; C.q.reden = st.omschrijving || ""; } if (lop && lop.q === q) C.q.rec = lop.rec; }
+// ---- laden gepland, maar de accu laadt niet (build 81): na 2 minuten in het kwartier een minuut lang geen laadvermogen. Een regel per kwartier, en een als het weer goed gaat ----
+{
+    const P = C.q && C.q.plan, soc = getal(global.get("battery_soc")), w = getal(global.get("battery_power_w"));
+    const moet = P && P.m === "l" && !uit && global.get("ess_ingeschakeld") !== true && w !== null && nu - q > 120000 && !(soc !== null && P.soc !== null && soc >= P.soc - 1.5);
+    if (moet && w < 300) C.nl = C.nl || nu; else C.nl = null;
+    if (C.nl && nu - C.nl >= 60000 && C.q.gemist !== true) {
+        C.q.gemist = true; C.gemist = true;
+        zet("melding", { kop: "Laden gepland, maar de accu laadt niet", tekst: `Kwartier ${hm(q)}–${hm(q + 900000)}. Accu ${soc === null ? "-" : Math.round(soc) + "%"}, gepland ${P.soc === null ? "-" : Math.round(P.soc) + "%"}. ` + schoon(st.omschrijving || ""), niveau: "waarschuwing", code: "laadt_niet", q, soc: [r1(soc), P.soc] });
+    } else if (C.gemist && moet && w >= 300) { C.gemist = false; zet("melding", { kop: "De accu laadt weer volgens de planning", tekst: `Kwartier ${hm(q)}–${hm(q + 900000)}.`, niveau: "info", code: "laadt_weer", q }); }
+}
 // ---- minuut: de metingen ----
 const mi = Math.floor(nu / 60000);
 if (mi !== C.min) {

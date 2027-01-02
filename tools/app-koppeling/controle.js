@@ -8,6 +8,7 @@ const SOORT = {
     "robosoft/ress/laden/cmd": { uit: 0, antwoord: "robosoft/ress/laden/antwoord" },
     "robosoft/ress/statistieken/history/vraag": { uit: 1, antwoord: "robosoft/ress/statistieken/history" },
     "robosoft/ress/statistieken/laden/vraag": { uit: 1, antwoord: "robosoft/ress/statistieken/laden", topic: "app-laden" },   // laadgrafiek van een dag (build 75)
+    "robosoft/ress/verloop/vraag": { uit: 1, antwoord: "robosoft/ress/verloop", topic: "app-verloop" },   // verloop van een dag (build 80)
     "robosoft/ress/accugezondheid/cmd": { uit: 2, antwoord: "robosoft/ress/accugezondheid/antwoord" },
     "robosoft/ress/installatie/cmd": { uit: 4, antwoord: "robosoft/ress/installatie/antwoord" },   // eerste installatie, Snel instellen, backups en importeren (build 70 en 73)
     "robosoft/ress/apparaten/cmd": { uit: 5, antwoord: "robosoft/ress/apparaten/antwoord" },   // externe apparaten (build 78)

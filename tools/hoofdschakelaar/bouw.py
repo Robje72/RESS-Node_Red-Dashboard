@@ -15,7 +15,7 @@ G0 = i(1)
 OMLAAG = 440   # zo veel schuift de bestaande inhoud van tabblad 0 naar beneden (één keer)
 
 # Uitgangen zonder poort, met de reden. Komt er een uitgang bij, dan krijgt die vanzelf een poort.
-VRIJ = {"a0e60000000000o1": "berichten naar de app: bij RESS uit stuurt 6.0 zelf alleen nog status, statistieken, accounts en antwoorden"}
+VRIJ = {"a0e60000000000o1": "berichten naar de app: bij RESS uit stuurt 6.0 zelf alleen nog status, statistieken, accounts, antwoorden en dat er niet gecontroleerd wordt (waarschuwingen)"}
 UITGANGEN = ("victron-output-custom", "http request", "mqtt out")
 # Widgets die iets wijzigen, met de acties die altijd mogen (kijken, leersessie stoppen)
 BEDIENING = {
@@ -32,7 +32,7 @@ INSTALLATIE = ("b70a000000000013",)
 # Widgets die niets aan RESS wijzigen
 KIJKEN = {"b3a0000000000001": "Statistieken: alleen kijken", "081d29e402eb30bc": "meldt het openen van Instellingen", "c699a41c7d7d1d5b": "meldt dat de formulieren er zijn",
           "b9a0000000000021": "vraag of de leersessie mag stoppen", "adf10dd5393ec239": "taal", "b50a000000000002": "handleiding", "b68a000000000001": "open pagina",
-          "b68a000000000002": "scherm verbonden"}
+          "b68a000000000002": "scherm verbonden", "b80a000000000004": "Verloop en waarschuwing: alleen kijken"}
 
 
 def fn(nr, z, naam, func, x, y, wires, uit=1, **k):

@@ -24,6 +24,7 @@
   "ress": [
    ["prijzen", ".grafiek"],
    ["balk", ".balk"],
+   ["verloop", ".verloop-knop"],
    ["cycli", ".haken"],
    ["dalpiek", ".dp-nodig"]
   ],
@@ -97,6 +98,7 @@
   "altijdHuisBewaren": ["uit", "aan of uit"],
   "accuKostenPerKwh": ["0,03", "0 t/m 1"],
   "minCyclusVerschil": ["0,05", "0 t/m 1"],
+  "wisselVoordeel": ["0,02", "0 t/m 5"],
   "energiebelasting": ["0,1065", "0 t/m 1"],
   "btwPct": ["21", "0 t/m 50"],
   "inkoopOpslag": ["0,02", "-0,5 t/m 0,5"],
@@ -235,7 +237,8 @@
   ["ess", "status"],
   ["accugezondheid", "sessie"],
   ["instellingen", "k7"],
-  ["laadpaal", "status"]
+  ["laadpaal", "status"],
+  ["ress", "verloop"]
  ],
  "toetsen": [
   "↑ ↓",

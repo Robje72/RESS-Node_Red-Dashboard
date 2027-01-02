@@ -720,6 +720,181 @@
 "keine Störungen",
 "aucun défaut",
 "sin averías"
+],
+[
+"De accu volgt de planning weer",
+"The battery is following the plan again",
+"Der Akku folgt wieder dem Plan",
+"La batterie suit à nouveau le planning",
+"La batería vuelve a seguir la planificación"
+],
+[
+"Waarschuwing over de planning is voorbij",
+"Warning about the plan is over",
+"Warnung zum Plan ist vorbei",
+"L'avertissement sur le planning est terminé",
+"El aviso sobre la planificación ha terminado"
+],
+[
+"Controle van de planning",
+"Plan check",
+"Plankontrolle",
+"Contrôle du planning",
+"Control de la planificación"
+],
+[
+"Accu laadt niet volgens planning: De accu had moeten laden, maar laadde niet. {a} tot {b}: {c} van {d} kWh. Geen bekende reden.",
+"Battery is not charging as planned: The battery should have charged, but did not. {a} to {b}: {c} of {d} kWh. No known reason.",
+"Akku lädt nicht nach Plan: Der Akku hätte laden sollen, hat aber nicht geladen. {a} bis {b}: {c} von {d} kWh. Kein bekannter Grund.",
+"La batterie ne se charge pas comme prévu: La batterie aurait dû se charger, mais ne l'a pas fait. {a} à {b}: {c} sur {d} kWh. Aucune raison connue.",
+"La batería no carga según lo previsto: La batería debía cargar, pero no cargó. {a} a {b}: {c} de {d} kWh. Sin motivo conocido."
+],
+[
+"Accu laadt niet volgens planning: De accu had moeten laden, maar laadde niet. {a} tot {b}: {c} van {d} kWh. Geen goede SoC van de accu.",
+"Battery is not charging as planned: The battery should have charged, but did not. {a} to {b}: {c} of {d} kWh. No valid SoC from the battery.",
+"Akku lädt nicht nach Plan: Der Akku hätte laden sollen, hat aber nicht geladen. {a} bis {b}: {c} von {d} kWh. Kein gültiger SoC vom Akku.",
+"La batterie ne se charge pas comme prévu: La batterie aurait dû se charger, mais ne l'a pas fait. {a} à {b}: {c} sur {d} kWh. Pas de SoC valable de la batterie.",
+"La batería no carga según lo previsto: La batería debía cargar, pero no cargó. {a} a {b}: {c} de {d} kWh. Sin SoC válido de la batería."
+],
+[
+"Accu laadt minder dan gepland: De accu laadt veel minder dan gepland. {a} tot {b}: {c} van {d} kWh. Geen bekende reden.",
+"Battery is charging less than planned: The battery is charging much less than planned. {a} to {b}: {c} of {d} kWh. No known reason.",
+"Akku lädt weniger als geplant: Der Akku lädt viel weniger als geplant. {a} bis {b}: {c} von {d} kWh. Kein bekannter Grund.",
+"La batterie se charge moins que prévu: La batterie se charge beaucoup moins que prévu. {a} à {b}: {c} sur {d} kWh. Aucune raison connue.",
+"La batería carga menos de lo previsto: La batería carga mucho menos de lo previsto. {a} a {b}: {c} de {d} kWh. Sin motivo conocido."
+],
+[
+"Accu laadt minder dan gepland: De accu laadt veel minder dan gepland. {a} tot {b}: {c} van {d} kWh. Geen goede SoC van de accu.",
+"Battery is charging less than planned: The battery is charging much less than planned. {a} to {b}: {c} of {d} kWh. No valid SoC from the battery.",
+"Akku lädt weniger als geplant: Der Akku lädt viel weniger als geplant. {a} bis {b}: {c} von {d} kWh. Kein gültiger SoC vom Akku.",
+"La batterie se charge moins que prévu: La batterie se charge beaucoup moins que prévu. {a} à {b}: {c} sur {d} kWh. Pas de SoC valable de la batterie.",
+"La batería carga menos de lo previsto: La batería carga mucho menos de lo previsto. {a} a {b}: {c} de {d} kWh. Sin SoC válido de la batería."
+],
+[
+"Accu ontlaadt niet volgens planning: De accu had moeten ontladen, maar deed dat niet. {a} tot {b}: {c} van {d} kWh. Geen bekende reden.",
+"Battery is not discharging as planned: The battery should have discharged, but did not. {a} to {b}: {c} of {d} kWh. No known reason.",
+"Akku entlädt nicht nach Plan: Der Akku hätte entladen sollen, hat es aber nicht getan. {a} bis {b}: {c} von {d} kWh. Kein bekannter Grund.",
+"La batterie ne se décharge pas comme prévu: La batterie aurait dû se décharger, mais ne l'a pas fait. {a} à {b}: {c} sur {d} kWh. Aucune raison connue.",
+"La batería no descarga según lo previsto: La batería debía descargar, pero no lo hizo. {a} a {b}: {c} de {d} kWh. Sin motivo conocido."
+],
+[
+"Accu ontlaadt niet volgens planning: De accu had moeten ontladen, maar deed dat niet. {a} tot {b}: {c} van {d} kWh. Geen goede SoC van de accu.",
+"Battery is not discharging as planned: The battery should have discharged, but did not. {a} to {b}: {c} of {d} kWh. No valid SoC from the battery.",
+"Akku entlädt nicht nach Plan: Der Akku hätte entladen sollen, hat es aber nicht getan. {a} bis {b}: {c} von {d} kWh. Kein gültiger SoC vom Akku.",
+"La batterie ne se décharge pas comme prévu: La batterie aurait dû se décharger, mais ne l'a pas fait. {a} à {b}: {c} sur {d} kWh. Pas de SoC valable de la batterie.",
+"La batería no descarga según lo previsto: La batería debía descargar, pero no lo hizo. {a} a {b}: {c} de {d} kWh. Sin SoC válido de la batería."
+],
+[
+"Accu ontlaadt minder dan gepland: De accu ontlaadt veel minder dan gepland. {a} tot {b}: {c} van {d} kWh. Geen bekende reden.",
+"Battery is discharging less than planned: The battery is discharging much less than planned. {a} to {b}: {c} of {d} kWh. No known reason.",
+"Akku entlädt weniger als geplant: Der Akku entlädt viel weniger als geplant. {a} bis {b}: {c} von {d} kWh. Kein bekannter Grund.",
+"La batterie se décharge moins que prévu: La batterie se décharge beaucoup moins que prévu. {a} à {b}: {c} sur {d} kWh. Aucune raison connue.",
+"La batería descarga menos de lo previsto: La batería descarga mucho menos de lo previsto. {a} a {b}: {c} de {d} kWh. Sin motivo conocido."
+],
+[
+"Accu ontlaadt minder dan gepland: De accu ontlaadt veel minder dan gepland. {a} tot {b}: {c} van {d} kWh. Geen goede SoC van de accu.",
+"Battery is discharging less than planned: The battery is discharging much less than planned. {a} to {b}: {c} of {d} kWh. No valid SoC from the battery.",
+"Akku entlädt weniger als geplant: Der Akku entlädt viel weniger als geplant. {a} bis {b}: {c} von {d} kWh. Kein gültiger SoC vom Akku.",
+"La batterie se décharge moins que prévu: La batterie se décharge beaucoup moins que prévu. {a} à {b}: {c} sur {d} kWh. Pas de SoC valable de la batterie.",
+"La batería descarga menos de lo previsto: La batería descarga mucho menos de lo previsto. {a} a {b}: {c} de {d} kWh. Sin SoC válido de la batería."
+],
+[
+"Zon: {a} van de laatste 7 dagen duidelijk hoger dan gepland. Zie Verloop op de pagina RESS.",
+"Solar: clearly higher than planned on {a} of the last 7 days. See Sequence on the RESS page.",
+"Solar: an {a} der letzten 7 Tage deutlich höher als geplant. Siehe Ablauf auf der Seite RESS.",
+"Solaire: nettement plus élevé que prévu {a} des 7 derniers jours. Voir Déroulement sur la page RESS.",
+"Solar: claramente más alto de lo previsto {a} de los últimos 7 días. Consulta Secuencia en la página RESS."
+],
+[
+"Zon: {a} van de laatste 7 dagen duidelijk lager dan gepland. Zie Verloop op de pagina RESS.",
+"Solar: clearly lower than planned on {a} of the last 7 days. See Sequence on the RESS page.",
+"Solar: an {a} der letzten 7 Tage deutlich niedriger als geplant. Siehe Ablauf auf der Seite RESS.",
+"Solaire: nettement plus bas que prévu {a} des 7 derniers jours. Voir Déroulement sur la page RESS.",
+"Solar: claramente más bajo de lo previsto {a} de los últimos 7 días. Consulta Secuencia en la página RESS."
+],
+[
+"Verbruik: {a} van de laatste 7 dagen duidelijk hoger dan gepland. Zie Verloop op de pagina RESS.",
+"Consumption: clearly higher than planned on {a} of the last 7 days. See Sequence on the RESS page.",
+"Verbrauch: an {a} der letzten 7 Tage deutlich höher als geplant. Siehe Ablauf auf der Seite RESS.",
+"Consommation: nettement plus élevé que prévu {a} des 7 derniers jours. Voir Déroulement sur la page RESS.",
+"Consumo: claramente más alto de lo previsto {a} de los últimos 7 días. Consulta Secuencia en la página RESS."
+],
+[
+"Verbruik: {a} van de laatste 7 dagen duidelijk lager dan gepland. Zie Verloop op de pagina RESS.",
+"Consumption: clearly lower than planned on {a} of the last 7 days. See Sequence on the RESS page.",
+"Verbrauch: an {a} der letzten 7 Tage deutlich niedriger als geplant. Siehe Ablauf auf der Seite RESS.",
+"Consommation: nettement plus bas que prévu {a} des 7 derniers jours. Voir Déroulement sur la page RESS.",
+"Consumo: claramente más bajo de lo previsto {a} de los últimos 7 días. Consulta Secuencia en la página RESS."
+],
+[
+"Laden: {a} van de laatste 7 dagen duidelijk hoger dan gepland. Zie Verloop op de pagina RESS.",
+"Charging: clearly higher than planned on {a} of the last 7 days. See Sequence on the RESS page.",
+"Laden: an {a} der letzten 7 Tage deutlich höher als geplant. Siehe Ablauf auf der Seite RESS.",
+"Charge: nettement plus élevé que prévu {a} des 7 derniers jours. Voir Déroulement sur la page RESS.",
+"Carga: claramente más alto de lo previsto {a} de los últimos 7 días. Consulta Secuencia en la página RESS."
+],
+[
+"Laden: {a} van de laatste 7 dagen duidelijk lager dan gepland. Zie Verloop op de pagina RESS.",
+"Charging: clearly lower than planned on {a} of the last 7 days. See Sequence on the RESS page.",
+"Laden: an {a} der letzten 7 Tage deutlich niedriger als geplant. Siehe Ablauf auf der Seite RESS.",
+"Charge: nettement plus bas que prévu {a} des 7 derniers jours. Voir Déroulement sur la page RESS.",
+"Carga: claramente más bajo de lo previsto {a} de los últimos 7 días. Consulta Secuencia en la página RESS."
+],
+[
+"Ontladen: {a} van de laatste 7 dagen duidelijk hoger dan gepland. Zie Verloop op de pagina RESS.",
+"Discharging: clearly higher than planned on {a} of the last 7 days. See Sequence on the RESS page.",
+"Entladen: an {a} der letzten 7 Tage deutlich höher als geplant. Siehe Ablauf auf der Seite RESS.",
+"Décharge: nettement plus élevé que prévu {a} des 7 derniers jours. Voir Déroulement sur la page RESS.",
+"Descarga: claramente más alto de lo previsto {a} de los últimos 7 días. Consulta Secuencia en la página RESS."
+],
+[
+"Ontladen: {a} van de laatste 7 dagen duidelijk lager dan gepland. Zie Verloop op de pagina RESS.",
+"Discharging: clearly lower than planned on {a} of the last 7 days. See Sequence on the RESS page.",
+"Entladen: an {a} der letzten 7 Tage deutlich niedriger als geplant. Siehe Ablauf auf der Seite RESS.",
+"Décharge: nettement plus bas que prévu {a} des 7 derniers jours. Voir Déroulement sur la page RESS.",
+"Descarga: claramente más bajo de lo previsto {a} de los últimos 7 días. Consulta Secuencia en la página RESS."
+],
+[
+"Starttijd wisselen vanaf",
+"Change start time from",
+"Startzeit wechseln ab",
+"Changer l'heure de début à partir de",
+"Cambiar la hora de inicio desde"
+],
+[
+"* Starttijd wisselen vanaf",
+"* Change start time from",
+"* Startzeit wechseln ab",
+"* Changer l'heure de début à partir de",
+"* Cambiar la hora de inicio desde"
+],
+[
+"€ in totaal",
+"€ in total",
+"€ insgesamt",
+"€ au total",
+"€ en total"
+],
+[
+"starttijd wisselen vanaf",
+"change start time from",
+"Startzeit wechseln ab",
+"changer l'heure de début à partir de",
+"cambiar la hora de inicio desde"
+],
+[
+"Laden gepland, maar de accu laadt niet",
+"Charging planned, but the battery is not charging",
+"Laden geplant, aber der Akku lädt nicht",
+"Charge prévue, mais la batterie ne se charge pas",
+"Carga prevista, pero la batería no carga"
+],
+[
+"De accu laadt weer volgens de planning",
+"The battery is charging as planned again",
+"Der Akku lädt wieder nach Plan",
+"La batterie se charge de nouveau comme prévu",
+"La batería vuelve a cargar según lo previsto"
 ]
 ],
 "woorden": [
@@ -1156,6 +1331,412 @@
 "Demo-Sensor",
 "Capteur de démo",
 "Sensor de demostración"
+],
+[
+"Accu laadt niet volgens planning",
+"Battery is not charging as planned",
+"Akku lädt nicht nach Plan",
+"La batterie ne se charge pas comme prévu",
+"La batería no carga según lo previsto"
+],
+[
+"Accu laadt minder dan gepland",
+"Battery is charging less than planned",
+"Akku lädt weniger als geplant",
+"La batterie se charge moins que prévu",
+"La batería carga menos de lo previsto"
+],
+[
+"Accu ontlaadt niet volgens planning",
+"Battery is not discharging as planned",
+"Akku entlädt nicht nach Plan",
+"La batterie ne se décharge pas comme prévu",
+"La batería no descarga según lo previsto"
+],
+[
+"Accu ontlaadt minder dan gepland",
+"Battery is discharging less than planned",
+"Akku entlädt weniger als geplant",
+"La batterie se décharge moins que prévu",
+"La batería descarga menos de lo previsto"
+],
+[
+"De accu had moeten laden, maar laadde niet.",
+"The battery should have charged, but did not.",
+"Der Akku hätte laden sollen, hat aber nicht geladen.",
+"La batterie aurait dû se charger, mais ne l'a pas fait.",
+"La batería debía cargar, pero no cargó."
+],
+[
+"De accu laadt veel minder dan gepland.",
+"The battery is charging much less than planned.",
+"Der Akku lädt viel weniger als geplant.",
+"La batterie se charge beaucoup moins que prévu.",
+"La batería carga mucho menos de lo previsto."
+],
+[
+"De accu had moeten ontladen, maar deed dat niet.",
+"The battery should have discharged, but did not.",
+"Der Akku hätte entladen sollen, hat es aber nicht getan.",
+"La batterie aurait dû se décharger, mais ne l'a pas fait.",
+"La batería debía descargar, pero no lo hizo."
+],
+[
+"De accu ontlaadt veel minder dan gepland.",
+"The battery is discharging much less than planned.",
+"Der Akku entlädt viel weniger als geplant.",
+"La batterie se décharge beaucoup moins que prévu.",
+"La batería descarga mucho menos de lo previsto."
+],
+[
+"Niet goed gegaan",
+"Went wrong",
+"Nicht gut gelaufen",
+"Ce qui a échoué",
+"Lo que falló"
+],
+[
+"{a} tot {b} ({n} kwartieren)",
+"{a} to {b} ({n} quarters)",
+"{a} bis {b} ({n} Viertelstunden)",
+"{a} à {b} ({n} quarts d'heure)",
+"{a} a {b} ({n} cuartos de hora)"
+],
+[
+"{w} van {p} gepland",
+"{w} of {p} planned",
+"{w} von {p} geplant",
+"{w} sur {p} prévus",
+"{w} de {p} previstos"
+],
+[
+"{w}, gepland {p}",
+"{w}, planned {p}",
+"{w}, geplant {p}",
+"{w}, prévu {p}",
+"{w}, previsto {p}"
+],
+[
+"Geen bekende reden",
+"No known reason",
+"Kein bekannter Grund",
+"Aucune raison connue",
+"Sin motivo conocido"
+],
+[
+"RESS blijft de planning volgen. Kijk of de accu en de Cerbo in orde zijn.",
+"RESS keeps following the plan. Check that the battery and the Cerbo are working properly.",
+"RESS folgt weiter dem Plan. Prüfe, ob Akku und Cerbo in Ordnung sind.",
+"RESS continue de suivre le planning. Vérifiez que la batterie et le Cerbo fonctionnent correctement.",
+"RESS sigue la planificación. Comprueba que la batería y el Cerbo funcionan bien."
+],
+[
+"Gezien",
+"Got it",
+"Gesehen",
+"Vu",
+"Visto"
+],
+[
+"Verloop bekijken",
+"View sequence",
+"Ablauf ansehen",
+"Voir le déroulement",
+"Ver la secuencia"
+],
+[
+"Laaddoel bereikt",
+"Charge target reached",
+"Ladeziel erreicht",
+"Objectif de charge atteint",
+"Objetivo de carga alcanzado"
+],
+[
+"Ondergrens van de accu bereikt",
+"Lower limit of the battery reached",
+"Untergrenze des Akkus erreicht",
+"Limite basse de la batterie atteinte",
+"Límite inferior de la batería alcanzado"
+],
+[
+"Energie bewaard voor het huis of duurdere kwartieren",
+"Energy kept for the home or more expensive quarters",
+"Energie für das Haus oder teurere Viertelstunden aufgehoben",
+"Énergie gardée pour la maison ou des quarts d'heure plus chers",
+"Energía reservada para la casa o cuartos de hora más caros"
+],
+[
+"Dynamic ESS stond aan",
+"Dynamic ESS was on",
+"Dynamic ESS war an",
+"Dynamic ESS était activé",
+"Dynamic ESS estaba activado"
+],
+[
+"RESS stond uit",
+"RESS was off",
+"RESS war aus",
+"RESS était arrêté",
+"RESS estaba apagado"
+],
+[
+"Vol laden of naladen",
+"Charging to full or topping up",
+"Vollladen oder Nachladen",
+"Charge complète ou complément",
+"Carga completa o complementaria"
+],
+[
+"Geen goede SoC van de accu",
+"No valid SoC from the battery",
+"Kein gültiger SoC vom Akku",
+"Pas de SoC valable de la batterie",
+"Sin SoC válido de la batería"
+],
+[
+"De accu liet minder toe",
+"The battery allowed less",
+"Der Akku ließ weniger zu",
+"La batterie en autorisait moins",
+"La batería permitía menos"
+],
+[
+"De aansluiting zat vol",
+"The grid connection was full",
+"Der Netzanschluss war ausgelastet",
+"Le raccordement était saturé",
+"La conexión estaba al máximo"
+],
+[
+"RESS was even gestopt",
+"RESS was stopped for a while",
+"RESS war kurz gestoppt",
+"RESS s'est arrêté un moment",
+"RESS estuvo parado un momento"
+],
+[
+"Planning onderweg gewijzigd",
+"Plan changed along the way",
+"Plan unterwegs geändert",
+"Planning modifié en cours de route",
+"Planificación cambiada sobre la marcha"
+],
+[
+"Geen planning bewaard",
+"No plan stored",
+"Kein Plan gespeichert",
+"Aucun planning enregistré",
+"Sin planificación guardada"
+],
+[
+"Volgens planning",
+"As planned",
+"Nach Plan",
+"Comme prévu",
+"Según lo previsto"
+],
+[
+"Niet geladen, geen bekende reden",
+"Not charged, no known reason",
+"Nicht geladen, kein bekannter Grund",
+"Pas chargée, aucune raison connue",
+"No cargó, sin motivo conocido"
+],
+[
+"Meer geladen dan gepland",
+"Charged more than planned",
+"Mehr geladen als geplant",
+"Chargée plus que prévu",
+"Cargó más de lo previsto"
+],
+[
+"Minder geladen dan gepland",
+"Charged less than planned",
+"Weniger geladen als geplant",
+"Chargée moins que prévu",
+"Cargó menos de lo previsto"
+],
+[
+"Niet ontladen, geen bekende reden",
+"Not discharged, no known reason",
+"Nicht entladen, kein bekannter Grund",
+"Pas déchargée, aucune raison connue",
+"No descargó, sin motivo conocido"
+],
+[
+"Meer ontladen dan gepland",
+"Discharged more than planned",
+"Mehr entladen als geplant",
+"Déchargée plus que prévu",
+"Descargó más de lo previsto"
+],
+[
+"Minder ontladen dan gepland",
+"Discharged less than planned",
+"Weniger entladen als geplant",
+"Déchargée moins que prévu",
+"Descargó menos de lo previsto"
+],
+[
+"Geladen, niet gepland",
+"Charged, not planned",
+"Geladen, nicht geplant",
+"Chargée, non prévu",
+"Cargó, no previsto"
+],
+[
+"Ontladen, niet gepland",
+"Discharged, not planned",
+"Entladen, nicht geplant",
+"Déchargée, non prévu",
+"Descargó, no previsto"
+],
+[
+"laadkwartieren",
+"charging quarters",
+"Ladeviertelstunden",
+"quarts d'heure de charge",
+"cuartos de carga"
+],
+[
+"ontlaadkwartieren",
+"discharging quarters",
+"Entladeviertelstunden",
+"quarts d'heure de décharge",
+"cuartos de descarga"
+],
+[
+"huis, zonder auto",
+"home, without car",
+"Haus, ohne Auto",
+"maison, sans voiture",
+"casa, sin coche"
+],
+[
+"1 kwartier niet gelukt zonder bekende reden.",
+"1 quarter failed without a known reason.",
+"1 Viertelstunde ohne bekannten Grund nicht gelungen.",
+"1 quart d'heure manqué sans raison connue.",
+"1 cuarto de hora fallido sin motivo conocido."
+],
+[
+"{n} kwartieren niet gelukt zonder bekende reden.",
+"{n} quarters failed without a known reason.",
+"{n} Viertelstunden ohne bekannten Grund nicht gelungen.",
+"{n} quarts d'heure manqués sans raison connue.",
+"{n} cuartos de hora fallidos sin motivo conocido."
+],
+[
+"{n} van de laatste 7 dagen duidelijk hoger dan gepland.",
+"clearly higher than planned on {n} of the last 7 days.",
+"an {n} der letzten 7 Tage deutlich höher als geplant.",
+"nettement plus élevé que prévu {n} des 7 derniers jours.",
+"claramente más alto de lo previsto {n} de los últimos 7 días."
+],
+[
+"{n} van de laatste 7 dagen duidelijk lager dan gepland.",
+"clearly lower than planned on {n} of the last 7 days.",
+"an {n} der letzten 7 Tage deutlich niedriger als geplant.",
+"nettement plus bas que prévu {n} des 7 derniers jours.",
+"claramente más bajo de lo previsto {n} de los últimos 7 días."
+],
+[
+"Zonnepanelen",
+"Solar panels",
+"Solarmodule",
+"Panneaux solaires",
+"Paneles solares"
+],
+[
+"gemeten rendement {a}%, een jaar eerder {b}%.",
+"measured efficiency {a}%, a year earlier {b}%.",
+"gemessener Wirkungsgrad {a} %, ein Jahr zuvor {b} %.",
+"rendement mesuré {a} %, un an plus tôt {b} %.",
+"rendimiento medido {a} %, un año antes {b} %."
+],
+[
+"gemeten rendement {a}%.",
+"measured efficiency {a}%.",
+"gemessener Wirkungsgrad {a} %.",
+"rendement mesuré {a} %.",
+"rendimiento medido {a} %."
+],
+[
+"Vanaf",
+"From",
+"Ab",
+"De",
+"Desde"
+],
+[
+"Accu (kWh)",
+"Battery (kWh)",
+"Akku (kWh)",
+"Batterie (kWh)",
+"Batería (kWh)"
+],
+[
+"Zon (kWh)",
+"Solar (kWh)",
+"Solar (kWh)",
+"Solaire (kWh)",
+"Solar (kWh)"
+],
+[
+"Verbruik (kWh)",
+"Consumption (kWh)",
+"Verbrauch (kWh)",
+"Consommation (kWh)",
+"Consumo (kWh)"
+],
+[
+"Reden",
+"Reason",
+"Grund",
+"Raison",
+"Motivo"
+],
+[
+"Alleen afwijkingen",
+"Deviations only",
+"Nur Abweichungen",
+"Écarts seulement",
+"Solo desviaciones"
+],
+[
+"kwartieren volgens planning",
+"quarters as planned",
+"Viertelstunden nach Plan",
+"quarts d'heure comme prévu",
+"cuartos de hora según lo previsto"
+],
+[
+"Nog geen voorbije kwartieren op deze dag.",
+"No past quarters on this day yet.",
+"An diesem Tag noch keine vergangenen Viertelstunden.",
+"Pas encore de quarts d'heure écoulés ce jour-là.",
+"Aún no hay cuartos de hora pasados este día."
+],
+[
+"Geen kwartieren in deze keuze.",
+"No quarters in this selection.",
+"Keine Viertelstunden in dieser Auswahl.",
+"Aucun quart d'heure dans cette sélection.",
+"No hay cuartos de hora en esta selección."
+],
+[
+"De planning wordt bewaard vanaf build 80. Voor eerdere kwartieren staat alleen de meting hier.",
+"The plan is stored from build 80 onwards. For earlier quarters only the measurement is shown.",
+"Der Plan wird ab Build 80 gespeichert. Für frühere Viertelstunden steht hier nur die Messung.",
+"Le planning est enregistré à partir du build 80. Pour les quarts d'heure antérieurs, seule la mesure est affichée.",
+"La planificación se guarda desde la build 80. Para cuartos de hora anteriores solo se muestra la medición."
+],
+[
+"van de panelen",
+"from the panels",
+"von den Modulen",
+"des panneaux",
+"de los paneles"
 ]
 ]
 }

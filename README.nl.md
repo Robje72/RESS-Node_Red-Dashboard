@@ -4,15 +4,15 @@
 
 Node-RED flows voor een Victron Cerbo GX die kunnen schakelen tussen **VRM Dynamic ESS (DESS)** en een eigen planning met
 kwartierblokken (**RESS**) op basis van de EnergyZero-kwartierprijzen. Daarbij horen een dashboard (Node-RED Dashboard 2.0)
-met zes pagina's, een koppeling met de Victron-app via MQTT, een laadpaalpagina met timer en kosten, en een JK-BMS-pagina.
+met zes pagina's, een koppeling met de [RESS-app](https://github.com/Robje72/RESS-App) via MQTT, een laadpaalpagina met timer en kosten, en een JK-BMS-pagina.
 
-> **Let op:** deze README beschrijft <!--versie-->Pre-release 1.0.0<!--/versie--> · Build <!--build-->79<!--/build-->. Alle schermafdrukken zijn van build 78, gemaakt met voorbeeldgegevens, en tonen het Engelse dashboard. Onderdelen die nog niet gebouwd zijn, staan gemarkeerd met **(gepland)**.
+> **Let op:** deze README beschrijft <!--versie-->Pre-release 1.0.0<!--/versie--> · Build <!--build-->81<!--/build-->. Alle schermafdrukken zijn van build 78, 80 en 81, gemaakt met voorbeeldgegevens, en tonen het Engelse dashboard. Onderdelen die nog niet gebouwd zijn, staan gemarkeerd met **(gepland)**.
 
 > **Installeren of bijwerken?** Volg [INSTALL.nl.md](INSTALL.nl.md): van een lege GX tot een werkend dashboard, een bestaand dashboard bijwerken, en de toegangsmodule.
 
 ### Demo in de browser
 
-[`demo/ress-dashboard-demo_Pre-release-1.0.0_build79_2027-01-01_1103.html`](demo/ress-dashboard-demo_Pre-release-1.0.0_build79_2027-01-01_1103.html) is het hele dashboard in één bestand. Download het en open het in een browser; installeren of internet is niet nodig.
+[`demo/ress-dashboard-demo_Pre-release-1.0.0_build81_2027-01-01_1649.html`](demo/ress-dashboard-demo_Pre-release-1.0.0_build81_2027-01-01_1649.html) is het hele dashboard in één bestand. Download het en open het in een browser; installeren of internet is niet nodig.
 
 ![Demo in de browser](docs/readme/0c-demo.png)
 
@@ -25,6 +25,8 @@ met zes pagina's, een koppeling met de Victron-app via MQTT, een laadpaalpagina 
 
 | Build | Wijzigingen |
 | --- | --- |
+| 81 | **Rustigere planning**: de starttijden van het laden en ontladen wisselden 's nachts soms elke paar minuten tussen bijna even dure kwartieren. Nu wisselt de planning pas als dat in totaal genoeg voordeel geeft, of als de accu anders leeg dreigt te raken. De grens stel je in met *Starttijd wisselen vanaf* (*Instellingen* > 2), standaard € 0,02. **Juist laadvermogen**: de planning rekent met wat de accu de laatste 7 dagen echt haalde, als dat minder is dan het ingestelde vermogen. **Logboek**: een regel als laden gepland is, maar de accu niet laadt. **App-koppeling**: de nieuwe instelling en het gehaalde laadvermogen |
+| 80 | **Verloop** (pagina *RESS*): een pop-up met alle voorbije kwartieren van een dag. Per kwartier zie je wat gepland was en wat er echt gebeurde: stand, kWh van de accu, zon, verbruik en SoC, met de reden als het anders liep. Bovenaan staan de totalen en het verschil over 7 dagen. **Waarschuwing**: gaan 2 geplande laad- of ontlaadkwartieren achter elkaar mis zonder bekende reden, dan komt er een pop-up op elke pagina. **Uit de pas**: wijken zon, verbruik, laden of ontladen 5 van de laatste 7 dagen dezelfde kant op af, dan krijg je een melding. **Zonnepanelen**: het gemeten rendement, nu en een jaar eerder. RESS verandert hierdoor geen instellingen. **App-koppeling**: de waarschuwingen en het Verloop staan klaar voor de app |
 | 79 | **Accu laadt weer volgens de planning**: haalde een laadblok zijn laaddoel en plande RESS er daarna kwartieren bij, dan laadde de accu in die nieuwe kwartieren niet. Dat is hersteld (fout sinds build 74). **Laad- en ontlaadblokken in de app**: voorbije blokken tonen de kWh die echt gemeten is; daar stond vaak 0,0. **Backup**: de naam van het bestand begint nu met `RESS-Backup`, met de versienaam en het buildnummer erin. Oude backups blijven bruikbaar. **Toegangsmodule 1.5.1**, alleen nodig voor de nieuwe naam |
 | 78 | **Instellingen**: elk onderdeel klapt open en dicht met één klik, en blijft zo zolang je bent ingelogd. *Formules vanaf een datum* staat nu in een pop-up. **Externe apparaten** (nieuwe kolom 9): bijvoorbeeld een ESP32 bij je warmtepomp of ventilatie meldt zich zelf aan, en na één keer koppelen toont RESS wat hij meet. **Accustand van de auto**: met een OBD2-dongle in de auto en een ESP32 als lezer vult RESS *Accu bij aanvang* bij *Slim laden* zelf in. **Zonnebonus**: vul in hoeveel kWh je leverancier per jaar vergoedt; daarna rekent RESS met de gewone verkoopformule. **Bewaren**: je kiest apart hoe lang gegevens op de Cerbo en op de SD-kaart blijven, en ziet wanneer het bijna vol is. De Cerbo wist een maand pas als die ook op de kaart staat. **Statistieken**: in de legenda staat nu ook het totaal van elke soort. **Toetsenbord**: het zijmenu en het vergrendelen vragen een tweede druk die je een halve seconde vasthoudt; het *Logboek* werkt met de pijltjes. **Ophalen uit VRM** laat zien wat er misgaat en vanaf welke datum er gegevens zijn. **Toegang**: een ontbrekend bestand voor QR-codes zet je met één knop terug. **Flows**: alle groepen staan dichter bij elkaar en vallen niet meer buiten beeld. **Toegangsmodule 1.5.0**; met een oudere module blijft de rest gewoon werken. **Versienaam**: het dashboard heet nu Pre-release 1.0.0. Het buildnummer telt gewoon door. Het bestand met alle flows heet nu `RESS-Node_Red-Dashboard_…_buildN_….json` |
 | 77 | **Statistieken**: de knoppen Gisteren, Vandaag, Morgen, Week en Maand en de datum van *History* blijven in beeld als je naar beneden schuift. **Rendement van de omvormers** (*Accugezondheid* > *Per maand*): hoeveel er bij laden en bij ontladen overblijft, per maand en per vermogen. **Accucapaciteit** (*Instellingen* > 4) moet minstens 1 kWh zijn. Staat er nog 0, dan verandert RESS dat niet zelf: er komt een melding en de accu blijft in de wachtstand tot je de grootte invult. **Opgeruimd**: *Minimaal blokverschil*, *Max ontlaadkwartieren per cyclus* en *Max laadkwartieren per cyclus* deden sinds build 61 niets meer en zijn weg, net als de oude planning per dag. De uitkomst van de planning blijft gelijk. **App-koppeling**: de app ziet welke build er draait en krijgt het rendement per maand. **Demo**: het buildnummer staat in de naam van het bestand |
@@ -512,12 +514,37 @@ Zijn de prijzen van morgen er na 13:00 nog niet, dan staat onder de grafiek (of 
 
 ---
 
+### Verloop: gepland en werkelijk (vanaf build 80)
+
+![Verloop](docs/readme/3b-verloop.png)
+
+De knop **Verloop** staat onder de gekleurde balk. Je kunt per dag terug met de pijltjes.
+
+- **Bovenaan** staan geladen, ontladen, zon en verbruik: wat er echt was en wat gepland was. Het witte streepje is het plan. Daaronder het verschil in procenten, ook over 7 dagen.
+- **De lijst** toont per kwartier gepland en werkelijk. Kwartieren die goed gingen staan samen op één regel; klik erop om ze te zien. Met de knoppen erboven kies je Laden, Ontladen, Wachtstand of Alleen afwijkingen.
+- **Rood** is minder dan de helft van de geplande energie, zonder bekende reden. **Oranje** is meer dan 20% anders dan gepland. Kleine verschillen, tot 0,3 kWh, tellen niet mee.
+- **Bekende redenen** zijn bijvoorbeeld: laaddoel bereikt, energie bewaard voor het huis, handmatige stand, leersessie, Dynamic ESS aan, of een accu die minder toelaat. Ze geven geen waarschuwing.
+- **Zonnepanelen**: het gemeten rendement van de laatste 14 bruikbare dagen, en van dezelfde tijd een jaar eerder. Dit getal staat los van *Automatisch bijstellen*, dus ook een langzame achteruitgang valt op. Het heeft minstens 5 bruikbare dagen nodig.
+- De planning wordt bewaard vanaf build 80. Van eerdere dagen zie je alleen de meting.
+
+**Waarschuwing.** RESS kijkt binnen een minuut na elk kwartier of de energie echt in of uit de accu is gegaan. Op elke pagina komt een pop-up bij:
+
+- 2 rode kwartieren achter elkaar (een wachtkwartier ertussen telt niet mee);
+- 3 rode kwartieren binnen 3 uur;
+- meer dan een kwart en minstens 1 kWh te weinig binnen 3 uur.
+
+![Waarschuwing](docs/readme/3c-waarschuwing.png)
+
+*Gezien* sluit de pop-up in deze browser. Gaat er daarna nog een kwartier mis, dan komt hij terug. Zolang het niet is opgelost staat er een rood uitroepteken op de knop **Verloop**.
+
+**Uit de pas.** Wijkt zon, verbruik, laden of ontladen op 5 van de laatste 7 dagen dezelfde kant op af (meer dan 20% en 2 kWh), dan staat dat in Verloop en één keer bij *Laatste meldingen*. RESS past zelf niets aan.
+
 ## 4. Laadpaal
 
 ![Laadpaal](docs/readme/4-laadpaal.png)
 
 Bediening van de Victron-laadpaal (EV Charging Station) via MQTT op de Cerbo, met een timer die op de Cerbo zelf loopt.
-Dashboard en Victron-app gebruiken **dezelfde timer** (topic `robosoft/evtimer/*`); de telefoon hoeft dus niet aan te staan.
+Dashboard en RESS-app gebruiken **dezelfde timer** (topic `robosoft/evtimer/*`); de telefoon hoeft dus niet aan te staan.
 Die timer zit sinds build 73 in RESS zelf (tabblad 7.0, groep *Laadtimer*). Staat het oude tabblad *Victron custom laadplanner* er nog, verwijder dat dan en klik op **Deploy**; tot die tijd stuurt RESS de laadpaal niet dubbel aan.
 
 ### 4.1 Status
@@ -821,6 +848,7 @@ Voorbeeld: 13,75 − 6,00 − 0,80 = **6,95 kW**.
 | --- | --- | --- | --- |
 | Accu slijtagekosten (€/kWh) | 0,03 | 0–1 | kosten van een kWh door de accu; gaat af van de verkoopprijs |
 | Minimaal cyclusverschil (€/kWh) | 0,05 | 0–1 | minimaal verschil tussen dal en piek om een cyclus te maken, en voor het eerste ontlaadkwartier |
+| Starttijd wisselen vanaf (€ in totaal) | 0,02 | 0–5 | vanaf build 81: zoveel moet een andere verdeling van de laad- en ontlaadkwartieren in totaal opleveren voordat de planning wisselt. Het gaat om het voordeel over de hele planning, niet per kWh. 0 = bij elk voordeel wisselen |
 | Energiebelasting (€/kWh) | 0,1065 | 0–1 | bouwsteen voor het formulevoorstel |
 | Btw (%) | 21 | 0–50 | bouwsteen voor het formulevoorstel (naast Energiebelasting) |
 | Inkoopopslag leverancier (incl. btw, €/kWh) | 0,02 | −0,5–0,5 | bouwsteen voor het formulevoorstel |
@@ -983,7 +1011,7 @@ richting en vermenigvuldigt met Wp en rendement. De test toont plaats, aantal uu
 | Backup (was *Exporteren*) | Zet alle instellingen, het VRM-token, de API-keys, de Authenticator-codes en je eigen account in één bestand, versleuteld met jouw pincode. Statistieken en andere accounts gaan niet mee. Je kiest waar: op de Cerbo (hooguit 5), op een USB-stick of SD-kaart, of op deze computer of telefoon. In de lijst vink je backups aan om ze terug te zetten, te downloaden, te kopiëren of te wissen; met *Bestand toevoegen* zet je er een van je computer bij. Staan er al 5, dan kies je zelf welke weg mag; RESS wist er nooit vanzelf een. Alleen voor een Beheerder, met toegangsmodule 1.2.9. Deel het bestand niet |
 | Importeren (vanaf build 70) | Opent een backup met je eigen pincode of vraagt anders de pincode van het bestand (5 keer fout = 15 minuten wachten), toont elk verschil met de huidige instellingen (of *Geen verschillen*) en vraagt *Ben je zeker?*; pas na *Doorgaan* verandert er iets. Terugzetten uit de lijst werkt hetzelfde. Bij de eerste installatie staat *Een backup importeren* op elk scherm |
 | SD-kaart (vanaf build 73) | Zit er een SD-kaart in de Cerbo, dan zet RESS er elke nacht na 02:00 een kopie van je geschiedenis op. Je ziet de stand, de vrije ruimte en de laatste kopie. *Geschiedenis terughalen van de kaart* vult alleen aan wat op de Cerbo ontbreekt. *SD-kaart afmelden* maakt hem klaar om uit te nemen: wacht op *Je mag de kaart eruit halen*. Is de kaart weg, niet te lezen of te beschrijven, of voor 75% vol, dan krijgt een Beheerder na het inloggen een pop-up. RESS schrijft alleen in de eigen map `ress-backups`. Een nieuwe kaart maak je eenmalig klaar, zie [INSTALL.nl.md](INSTALL.nl.md#8-gegevens-back-up-en-verwijderen) De laadgrafieken van de auto (`laden_*.jsonl`) gaan mee vanaf toegangsmodule 1.3.0. **Bewaren op de SD-kaart** (vanaf build 78): 1, 2, 5 jaar (standaard) of *Onbeperkt*, voor alles op de kaart: geschiedenis, laadgrafieken en logboek. Daarna gaat de oudste maand eraf, eerder alleen als de kaart voor 90% vol is. Backups wist RESS nooit. Erbij staat wanneer de kaart naar verwachting bijna vol is. |
-| Logboek (vanaf build 74) | Zit er een SD-kaart in de Cerbo, dan houdt RESS daar een logboek bij: elke ophaalpoging van prijzen, elke planning met de aanleiding, per kwartier gepland naast gedaan, elke minuut de metingen, opdrachten aan de Cerbo, bediening, gewijzigde instellingen, herstarts en meldingen. RESS schrijft elk kwartier in één keer, in `ress-backups/logboek/`. Met de knop *Logboek* kies je een dag en een soort regels en download je een dag of een periode (hooguit 31 dagen per keer). Hoe lang het blijft staan, kies je bij de SD-kaart; een jaar is ongeveer 150 MB. Er staan geen pincodes, sleutels, accountnamen of adres in. Zonder kaart is er geen logboek, en aan de sturing verandert niets. Alleen voor een Beheerder, met toegangsmodule 1.2.9 |
+| Logboek (vanaf build 74) | Zit er een SD-kaart in de Cerbo, dan houdt RESS daar een logboek bij: elke ophaalpoging van prijzen, elke planning met de aanleiding, per kwartier gepland naast gedaan, elke minuut de metingen, opdrachten aan de Cerbo, bediening, gewijzigde instellingen, herstarts en meldingen. Vanaf build 81 staat er ook een regel als laden gepland is, maar de accu na 2 minuten nog niet laadt. RESS schrijft elk kwartier in één keer, in `ress-backups/logboek/`. Met de knop *Logboek* kies je een dag en een soort regels en download je een dag of een periode (hooguit 31 dagen per keer). Hoe lang het blijft staan, kies je bij de SD-kaart; een jaar is ongeveer 150 MB. Er staan geen pincodes, sleutels, accountnamen of adres in. Zonder kaart is er geen logboek, en aan de sturing verandert niets. Alleen voor een Beheerder, met toegangsmodule 1.2.9 |
 | Bron statistieken | *Cerbo (eigen metingen)* (standaard) of *VRM*. Bij Cerbo wordt VRM alleen gebruikt voor een periode zonder eigen metingen |
 | Bewaren op de Cerbo (was *Terugkijken tot*) | 1, 3 of 6 maanden, 1 jaar (standaard), 2 of 5 jaar, of *Onbeperkt*. Daarna gaat de oudste maand van de Cerbo af. Zit er een SD-kaart in, dan pas als die maand daarop staat (vanaf build 78, met toegangsmodule 1.5.0) |
 | Maximale opslag | 10, 25 (standaard), 50 of 100 MB. Daarboven wordt steeds het oudste maandbestand verwijderd (nooit de huidige maand) en komt er een melding |
@@ -1129,7 +1157,7 @@ er nog geen actieve beheerder is, mag de app de eerste aanmaken zonder controle.
 teruggelezen. Inloggen en de eigen pincode wijzigen gaan zonder beheerder, met dezelfde blokkade als het startscherm (5 keer fout =
 15 minuten, gedeeld met het dashboard); ze werken ook als *Toegang* uit staat. Een gewijzigde pincode geldt direct, ook op
 het dashboard (wie daar met dat account is ingelogd, moet opnieuw inloggen). Alleen live: zonder verbinding met de Cerbo geen wijziging.
-Aanvragen kan alleen op het startscherm van het dashboard, goedkeuren en afwijzen ook in de app. De app is een apart project en is nog niet openbaar.
+Aanvragen kan alleen op het startscherm van het dashboard, goedkeuren en afwijzen ook in de app. De app is een apart project: [RESS-App](https://github.com/Robje72/RESS-App).
 
 ---
 
@@ -1219,6 +1247,8 @@ Node *Doorlopende planning (vandaag en morgen)* in tabblad 2.0 rekent na elke ni
 6. **Laaddoel**: de hoogste geplande SoC, begrensd op de *Maximum SoC bij laden*. De instelling *Laaddoel zonder ontladen* is vervallen in build 64.
    De prijs van de energie in de accu is het gewogen gemiddelde van wat er geladen is (vanaf build 64).
 7. **Lopend kwartier**: houdt de keuze van de vorige berekening.
+8. **Rustige planning** (vanaf build 81): de vorige verdeling wordt opnieuw doorgerekend met de SoC, prijzen en verwachtingen van nu. Is de nieuwe in totaal minder dan *Starttijd wisselen vanaf* voordeliger, dan blijft de vorige staan. Een accu die leeg dreigt te raken telt zwaar mee, dus dan wisselt de planning wel.
+9. **Gehaald laadvermogen** (vanaf build 81): laadt de accu in de praktijk langzamer dan het laad-setpoint, dan rekent de planning met het gemeten vermogen. Dat komt uit de laatste 7 dagen, apart voor dag en nacht, en vraagt minstens 3 laadkwartieren. De sturing blijft het ingestelde vermogen vragen.
 
 **Uitvoer.** `planning_doorlopend` (per kwartier en per cyclus) en, voor de sturing, de grafieken en de app, het bekende
 formaat per datum (`stroomprijzen_blokken_dd-mm-jjjj`). Een cyclus over middernacht staat bij beide dagen. Het laadblok heeft
@@ -1411,7 +1441,7 @@ Vanaf build 69 staat boven op tabblad *0. Toegang* de groep **0.0 HOOFDSCHAKELAA
 | 3.0 Dashboard Statistieken | Pagina Statistieken: VRM-statistieken ophalen en tonen, live netvermogen |
 | 4.0 Dashboard 2.0 | Pagina's Energiebeheer, RESS en Instellingen (met kolom 5. Toegang), sessie in het zijmenu |
 | 5.0 Dashboard Taal & Vertaling | Taalkeuze NL/EN/DE/FR/ES, de buildregel in het zijmenu bladeren met de pijltjestoetsen, de eerste installatie, Snel instellen, backups en importeren |
-| 6.0 App-koppeling (MQTT) | Koppeling met de Victron-app via `robosoft/ress/*` |
+| 6.0 App-koppeling (MQTT) | Koppeling met de RESS-app via `robosoft/ress/*` |
 | 7.0 Dashboard Laadpaal | Pagina Laadpaal, slim laden en de laadtimer (`robosoft/evtimer/*`) |
 | 8.0 Dashboard JK-BMS | Pagina JK-BMS |
 | 9.0 Accugezondheid | Pagina Accugezondheid: doorlopend meten en de leersessie |
@@ -1447,6 +1477,8 @@ of [naast eigen flows](INSTALL.nl.md#5-naast-eigen-flows-of-een-eigen-dashboard)
 - **Nieuw in build 75:** de opdrachten `formules` en `herstel`, `formulesVanaf`, `herstel` en de schakelaars in de instellingen, `redenen` en `doorladen` bij de laadpaal, `autoLaden` per kwartier in het schema, en de laadgrafiek via `statistieken/laden`. Zie [docs/app-koppeling.md](docs/app-koppeling.md).
 - **Nieuw in build 76:** `accounts/herstel` (pincode vergeten en eerste keer inloggen), `vergeten` in `accounts/lijst`, `instellen` bij het inloggen, drie nieuwe opdrachten voor accounts en `laag` in de planning van Slim laden. Zie [docs/app-koppeling.md](docs/app-koppeling.md).
 - **Nieuw in build 78:** `versie` in `status` (Pre-release 1.0.0), `robosoft/ress/apparaten` (externe apparaten, in de app alleen voor een Beheerder), de accustand en gegevens van de auto in `robosoft/ress/laden` met vier opdrachten, `zonMaxKwh` en `zonnebonusMax`, `planMorgen` in de verwachting en de prognose van de opslag in `sdKaart`. Zie [docs/app-koppeling.md](docs/app-koppeling.md).
+- **Nieuw in build 80:** `robosoft/ress/waarschuwingen` (de accu volgt de planning niet, met begin- en eindtijd) en `robosoft/ress/verloop` (een dag gepland naast werkelijk, op verzoek). Zie [docs/app-koppeling.md](docs/app-koppeling.md).
+- **Nieuw in build 81:** `wisselVoordeel` in de instellingen en `laadvermogen` in `robosoft/ress/status`. Zie [docs/app-koppeling.md](docs/app-koppeling.md).
 - **Accountbeheer (build 53):** `robosoft/ress/accounts/lijst`, `opdracht`, `antwoord` en `robosoft/ress/toegang/gast`, zie [7.5](#75-accounts-vanuit-de-app).
 - Het tabblad wordt opgebouwd met `tools/app-koppeling/bouw.py`. Wijzig je een formulierfunctie in 4.0, draai dan
   `python3 tools/app-koppeling/bouw.py` en daarna `python3 tools/alle-flows.py`.

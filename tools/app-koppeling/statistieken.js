@@ -1,7 +1,7 @@
 // Statistieken voor de app (retained), uit de eigen metingen van tabblad 3.0 (global stat_data en stat_lopend).
 //   robosoft/ress/statistieken/kwartieren  gisteren en vandaag, elke minuut als de app ze toont, anders elke 5 minuten, met het lopende kwartier
 //   robosoft/ress/statistieken/dagen       de laatste 30 dagen t/m gisteren, elke 5 minuten
-// Energie in Wh, verdeeld zoals VRM (G = net, P = zon, B = accu; c = verbruik, b = accu, g = net). Afspraak: docs/ress-mqtt.md in de app-repo.
+// Energie in Wh, verdeeld zoals VRM (G = net, P = zon, B = accu; c = verbruik, b = accu, g = net). Afspraak: docs/ress-mqtt.md in github.com/Robje72/RESS-App.
 if (!global.get("stat_geladen")) return null;
 // Tempo van de open pagina in de app (tempo-app.js). Loopt door als RESS uit staat, want het meten loopt door.
 const bijOpen = msg.topic === "open" ? APPTEMPO.van(msg.pagina).includes("kwartieren") : false;

@@ -19,6 +19,7 @@ const SLEUTELS = [
     ["altijdHuisBewaren", "victron_blok_instellingen", "altijdHuisBewaren", 1, false],
     ["slijtage", "cyclus_instellingen", "accuKostenPerKwh", 2, 0.03],
     ["minCyclus", "cyclus_instellingen", "minCyclusVerschil", 2, 0.05],
+    ["wisselVoordeel", "cyclus_instellingen", "wisselVoordeel", 2, 0.02],           // build 81: € in totaal; pas bij zoveel voordeel een andere starttijd, 0 = altijd
     ["btw", "tarief_instellingen", "btwPct", 2, 21],
     ["energiebelasting", "tarief_instellingen", "energiebelasting", 2, 0.1065],
     ["inkoopOpslag", "tarief_instellingen", "inkoopOpslag", 2, 0.02],

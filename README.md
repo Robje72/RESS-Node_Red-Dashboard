@@ -4,9 +4,9 @@
 
 Node-RED flows for a Victron Cerbo GX that can switch between **VRM Dynamic ESS (DESS)** and its own schedule of
 quarter-hour blocks (**RESS**) based on the EnergyZero quarter-hour prices. They come with a dashboard (Node-RED Dashboard 2.0)
-with six pages, a link to the Victron app over MQTT, an EV charger page with timer and costs, and a JK-BMS page.
+with six pages, a link to the [RESS app](https://github.com/Robje72/RESS-App) over MQTT, an EV charger page with timer and costs, and a JK-BMS page.
 
-> **Note:** this README describes <!--versie-->Pre-release 1.0.0<!--/versie--> · Build <!--build-->79<!--/build-->. All screenshots are from build 78, made with sample data. Parts that have not been built yet are marked **(planned)**.
+> **Note:** this README describes <!--versie-->Pre-release 1.0.0<!--/versie--> · Build <!--build-->81<!--/build-->. All screenshots are from builds 78, 80 and 81, made with sample data. Parts that have not been built yet are marked **(planned)**.
 >
 > The dashboard itself is available in English, Dutch, German, French and Spanish; the screen words in this README are the English ones from the dashboard. The screenshots show the English dashboard.
 
@@ -14,7 +14,7 @@ with six pages, a link to the Victron app over MQTT, an EV charger page with tim
 
 ### Demo in the browser
 
-[`demo/ress-dashboard-demo_Pre-release-1.0.0_build79_2027-01-01_1103.html`](demo/ress-dashboard-demo_Pre-release-1.0.0_build79_2027-01-01_1103.html) is the complete dashboard in one file. Download it and open it in a browser; no installation or internet needed.
+[`demo/ress-dashboard-demo_Pre-release-1.0.0_build81_2027-01-01_1649.html`](demo/ress-dashboard-demo_Pre-release-1.0.0_build81_2027-01-01_1649.html) is the complete dashboard in one file. Download it and open it in a browser; no installation or internet needed.
 
 ![Demo in the browser](docs/readme/0c-demo.png)
 
@@ -27,6 +27,8 @@ with six pages, a link to the Victron app over MQTT, an EV charger page with tim
 
 | Build | Changes |
 | --- | --- |
+| 81 | **Calmer plan**: at night the start times for charging and discharging sometimes changed every few minutes between quarters with almost the same price. Now the plan only changes when that gives enough benefit in total, or when the battery would otherwise run empty. You set the limit with *Change start time from* (*Settings* > 2), € 0.02 by default. **Correct charging power**: the plan uses what the battery really reached in the last 7 days, if that is less than the power you set. **Logbook**: a line when charging is planned but the battery does not charge. **App link**: the new setting and the charging power reached |
+| 80 | **Sequence** (*RESS* page): a pop-up with all past quarters of a day. For each quarter you see what was planned and what really happened: mode, kWh of the battery, solar, consumption and SoC, with the reason if it went differently. At the top are the totals and the difference over 7 days. **Warning**: if 2 planned charging or discharging quarters in a row fail without a known reason, a pop-up appears on every page. **Out of step**: if solar, consumption, charging or discharging deviates in the same direction on 5 of the last 7 days, you get a notification. **Solar panels**: the measured efficiency, now and a year earlier. RESS does not change any settings because of this. **App link**: the warnings and the Sequence are ready for the app |
 | 79 | **Battery follows the charging plan again**: when a charge block reached its target and RESS then added quarters to it, the battery did not charge in those new quarters. That is fixed (bug since build 74). **Charge and discharge blocks in the app**: past blocks show the kWh that was really measured; they often said 0.0. **Backup**: the file name now starts with `RESS-Backup` and contains the version name and build number. Old backups still work. **Access module 1.5.1**, only needed for the new name |
 | 78 | **Settings**: every section opens and closes with one click, and stays that way as long as you are logged in. *Formulas from a date* is now in a pop-up. **External devices** (new column 9): for example an ESP32 at your heat pump or ventilation announces itself, and once you have linked it RESS shows what it measures. **Battery level of the car**: with an OBD2 dongle in the car and an ESP32 as a reader, RESS fills in *Battery at start* for *Smart charging* itself. **Solar bonus**: enter how many kWh per year your supplier pays for; after that RESS uses the regular export formula. **Storage**: choose separately how long data stays on the Cerbo and on the SD card, and see when it will be almost full. The Cerbo only deletes a month once it is also on the card. **Statistics**: the legend now also shows the total of each type. **Keyboard**: the side menu and locking need a second press that you hold for half a second; the *Logbook* works with the arrow keys. **Fetching from VRM** shows what goes wrong and from which date there is data. **Access**: a missing file for QR codes is put back with one button. **Flows**: all groups are closer together and no longer fall outside the view. **Access module 1.5.0**; with an older module everything else keeps working. **Version name**: the dashboard is now called Pre-release 1.0.0. The build number simply keeps counting. The file with all flows is now called `RESS-Node_Red-Dashboard_…_buildN_….json` |
 | 77 | **Statistics**: the buttons Yesterday, Today, Tomorrow, Week and Month and the date of *History* stay in view when you scroll down. **Inverter efficiency** (*Battery health* > *Per month*): how much is left when charging and when discharging, per month and per power level. **Battery capacity** (*Settings* > 4) must be at least 1 kWh. If it is still 0, RESS does not change it by itself: you get a message and the battery stays in standby until you enter the size. **Cleaned up**: *Minimum block difference*, *Max discharge quarters per cycle* and *Max charge quarters per cycle* had done nothing since build 61 and are gone, as is the old planning per day. The result of the schedule stays the same. **App link**: the app sees which build is running and receives the efficiency per month. **Demo**: the file name contains the build number |
@@ -514,12 +516,37 @@ If tomorrow's prices are still missing after 13:00, the reason and the next atte
 
 ---
 
+### Sequence: planned and actual (from build 80)
+
+![Sequence](docs/readme/3b-verloop.png)
+
+The **Sequence** button is below the coloured bar. Use the arrows to go back a day.
+
+- **At the top** are charged, discharged, solar and consumption: what really happened and what was planned. The white mark is the plan. Below it is the difference in percent, also over 7 days.
+- **The list** shows planned and actual for each quarter. Quarters that went well share one line; click it to see them. The buttons above let you choose Charge, Discharge, Standby or Deviations only.
+- **Red** is less than half of the planned energy, without a known reason. **Orange** is more than 20% off the plan. Small differences, up to 0.3 kWh, do not count.
+- **Known reasons** are for example: charge target reached, energy kept for the home, manual mode, learning session, Dynamic ESS on, or a battery that allows less. They do not give a warning.
+- **Solar panels**: the measured efficiency over the last 14 usable days, and over the same period a year earlier. This figure is separate from *Adjust automatically*, so a slow decline shows up too. It needs at least 5 usable days.
+- The plan is stored from build 80 onwards. For earlier days you only see the measurement.
+
+**Warning.** Within a minute after each quarter, RESS checks whether the energy really went into or out of the battery. A pop-up appears on every page for:
+
+- 2 red quarters in a row (a standby quarter in between does not count);
+- 3 red quarters within 3 hours;
+- more than a quarter and at least 1 kWh too little within 3 hours.
+
+![Warning](docs/readme/3c-waarschuwing.png)
+
+*Got it* closes the pop-up in this browser. If another quarter fails after that, it comes back. Until it is solved, the **Sequence** button shows a red exclamation mark.
+
+**Out of step.** If solar, consumption, charging or discharging deviates in the same direction on 5 of the last 7 days (more than 20% and 2 kWh), this is shown in Sequence and once under *Latest notifications*. RESS does not adjust anything itself.
+
 ## 4. EV charger
 
 ![EV charger](docs/readme/4-laadpaal.png)
 
 Control of the Victron EV Charging Station over MQTT on the Cerbo, with a timer that runs on the Cerbo itself.
-Dashboard and Victron app use **the same timer** (topic `robosoft/evtimer/*`), so the phone does not have to be on.
+Dashboard and RESS app use **the same timer** (topic `robosoft/evtimer/*`), so the phone does not have to be on.
 Since build 73 that timer is part of RESS itself (tab 7.0, group *Laadtimer*). If the old tab *Victron custom laadplanner* is still there, delete it and click **Deploy**; until then RESS does not control the charger twice.
 
 ### 4.1 Status
@@ -822,6 +849,7 @@ Example: 13.75 − 6.00 − 0.80 = **6.95 kW**.
 | --- | --- | --- | --- |
 | Battery wear cost (€/kWh) | 0.03 | 0–1 | cost of a kWh through the battery; deducted from the selling price |
 | Minimum cycle difference (€/kWh) | 0.05 | 0–1 | minimum difference between trough and peak to make a cycle, and for the first discharge quarter |
+| Change start time from (€ in total) | 0.02 | 0–5 | from build 81: what a different division of the charge and discharge quarters must earn in total before the plan changes. This is the benefit over the whole plan, not per kWh. 0 = change at any benefit |
 | Energy tax (€/kWh) | 0.1065 | 0–1 | building block for the formula proposal |
 | VAT (%) | 21 | 0–50 | building block for the formula proposal (next to Energy tax) |
 | Supplier purchase surcharge (incl. VAT, €/kWh) | 0.02 | −0.5–0.5 | building block for the formula proposal |
@@ -984,7 +1012,7 @@ orientation and multiplies by Wp and efficiency. The test shows the place, numbe
 | Backup (was *Export*) | Puts all settings, the VRM token, the API keys, the Authenticator codes and your own account in one file, encrypted with your PIN. Statistics and other accounts are not included. You choose where: on the Cerbo (at most 5), on a USB stick or SD card, or on this computer or phone. In the list you tick backups to restore, download, copy or delete them; *Add file* adds one from your computer. If there are already 5, you choose which one may go; RESS never deletes one by itself. Administrators only, with access module 1.2.9. Do not share the file |
 | Import (from build 70) | Opens a backup with your own PIN or otherwise asks for the PIN of the file (5 times wrong = wait 15 minutes), shows every difference with the current settings (or *No differences*) and asks *Are you sure?*; nothing changes until *Continue*. Restoring from the list works the same way. During the first-time setup *Import a backup* is on every screen |
 | SD card (from build 73) | If there is an SD card in the Cerbo, RESS puts a copy of your history on it every night after 02:00. You see the state, the free space and the last copy. *Restore history from the card* only adds what is missing on the Cerbo. *Remove SD card* prepares it for taking out: wait for *You can take the card out*. If the card is gone, cannot be read or written, or is 75% full, an Administrator gets a pop-up after logging in. RESS only writes in its own folder `ress-backups`. A new card has to be prepared once, see [INSTALL.md](INSTALL.md#8-data-backup-and-removal) The car's charging charts (`laden_*.jsonl`) are included from access module 1.3.0. **Keep on the SD card** (from build 78): 1, 2, 5 years (default) or *Unlimited*, for everything on the card: history, charging charts and logbook. After that the oldest month is removed, earlier only if the card is 90% full. RESS never deletes backups. It also shows when the card is expected to be almost full. |
-| Logbook (from build 74) | If there is an SD card in the Cerbo, RESS keeps a logbook on it: every attempt to fetch prices, every plan with its reason, planned next to done per quarter, the measurements every minute, commands to the Cerbo, operation, changed settings, restarts and notifications. RESS writes once every quarter of an hour, in `ress-backups/logboek/`. With the button *Logbook* you choose a day and a kind of lines and download a day or a period (at most 31 days at a time). You choose how long it is kept with the SD card; a year is about 150 MB. It contains no PINs, keys, account names or address. Without a card there is no logbook, and nothing changes in the control. Only for an Administrator, with access module 1.2.9 |
+| Logbook (from build 74) | If there is an SD card in the Cerbo, RESS keeps a logbook on it: every attempt to fetch prices, every plan with its reason, planned next to done per quarter, the measurements every minute, commands to the Cerbo, operation, changed settings, restarts and notifications. From build 81 there is also a line when charging is planned but the battery is still not charging after 2 minutes. RESS writes once every quarter of an hour, in `ress-backups/logboek/`. With the button *Logbook* you choose a day and a kind of lines and download a day or a period (at most 31 days at a time). You choose how long it is kept with the SD card; a year is about 150 MB. It contains no PINs, keys, account names or address. Without a card there is no logbook, and nothing changes in the control. Only for an Administrator, with access module 1.2.9 |
 | Statistics source | *Cerbo (own measurements)* (default) or *VRM*. With Cerbo, VRM is only used for a period without own measurements |
 | Keep on the Cerbo (was *Look back to*) | 1, 3 or 6 months, 1 year (default), 2 or 5 years, or *Unlimited*. After that the oldest month is removed from the Cerbo. With an SD card inserted, only once that month is on the card (from build 78, with access module 1.5.0) |
 | Maximum storage | 10, 25 (default), 50 or 100 MB. Above that the oldest monthly file is deleted each time (never the current month) and a notice appears |
@@ -1129,7 +1157,7 @@ there is no active administrator yet may the app create the first one without a 
 read back. Logging in and changing your own PIN work without an administrator, with the same block as the start screen (5 wrong =
 15 minutes, shared with the dashboard); they also work when access is off. A changed PIN applies immediately, also on
 the dashboard (anyone logged in there with that account has to log in again). Live only: without a connection to the Cerbo no change.
-Requesting access is only possible on the dashboard's start screen; approving and rejecting also in the app. The app is a separate project and is not public yet.
+Requesting access is only possible on the dashboard's start screen; approving and rejecting also in the app. The app is a separate project: [RESS-App](https://github.com/Robje72/RESS-App).
 
 ---
 
@@ -1219,6 +1247,8 @@ Node *Doorlopende planning (vandaag en morgen)* (rolling schedule, today and tom
 6. **Charge target**: the highest planned SoC, limited to the *Maximum SoC when charging*. The setting *Charge target without discharging* was removed in build 64.
    The price of the energy in the battery is the weighted average of what was charged (from build 64).
 7. **Current quarter**: keeps the choice of the previous calculation.
+8. **Calm plan** (from build 81): the previous division is calculated again with the SoC, prices and forecasts of now. If the new one is better by less than *Change start time from* in total, the previous one stays. A battery that is about to run empty weighs heavily, so then the plan does change.
+9. **Charging power reached** (from build 81): if the battery charges more slowly in practice than the charge setpoint, the plan uses the measured power. It comes from the last 7 days, separately for day and night, and needs at least 3 charge quarters. The control keeps asking for the power you set.
 
 **Output.** `planning_doorlopend` (per quarter and per cycle) and, for the control, the charts and the app, the known
 format per date (`stroomprijzen_blokken_dd-mm-jjjj`). A cycle across midnight is listed on both days. The charge block has
@@ -1413,7 +1443,7 @@ The tab names in Node-RED are in Dutch.
 | 3.0 Dashboard Statistieken | Statistics page: fetching and showing VRM statistics, live grid power |
 | 4.0 Dashboard 2.0 | Energy management, RESS and Settings pages (with column 5. Access), session in the side menu |
 | 5.0 Dashboard Taal & Vertaling | Language choice NL/EN/DE/FR/ES, the build line in the side menu, browsing with the arrow keys, the first-time setup, Quick setup, backups and importing |
-| 6.0 App-koppeling (MQTT) | Link with the Victron app via `robosoft/ress/*` |
+| 6.0 App-koppeling (MQTT) | Link with the RESS app via `robosoft/ress/*` |
 | 7.0 Dashboard Laadpaal | EV charger page, smart charging and the charge timer (`robosoft/evtimer/*`) |
 | 8.0 Dashboard JK-BMS | JK-BMS page |
 | 9.0 Accugezondheid | Battery health page: continuous measurement and the learning session |
@@ -1448,6 +1478,8 @@ or [next to your own flows](INSTALL.md#5-next-to-your-own-flows-or-dashboard). I
 - **New in build 75:** the commands `formules` and `herstel`, `formulesVanaf`, `herstel` and the switches in the settings, `redenen` and `doorladen` for the charger, `autoLaden` per quarter in the schedule, and the charging chart via `statistieken/laden`. See [docs/app-koppeling.md](docs/app-koppeling.md).
 - **New in build 76:** `accounts/herstel` (forgotten PIN and first login), `vergeten` in `accounts/lijst`, `instellen` when logging in, three new commands for accounts and `laag` in the Smart charging schedule. See [docs/app-koppeling.md](docs/app-koppeling.md).
 - **New in build 78:** `versie` in `status` (Pre-release 1.0.0), `robosoft/ress/apparaten` (external devices, in the app for an Administrator only), the battery level and data of the car in `robosoft/ress/laden` with four commands, `zonMaxKwh` and `zonnebonusMax`, `planMorgen` in the forecast and the storage forecast in `sdKaart`. See [docs/app-koppeling.md](docs/app-koppeling.md).
+- **New in build 80:** `robosoft/ress/waarschuwingen` (the battery does not follow the plan, with start and end time) and `robosoft/ress/verloop` (a day of planned next to actual, on request). See [docs/app-koppeling.md](docs/app-koppeling.md).
+- **New in build 81:** `wisselVoordeel` in the settings and `laadvermogen` in `robosoft/ress/status`. See [docs/app-koppeling.md](docs/app-koppeling.md).
 - **Account management (build 53):** `robosoft/ress/accounts/lijst`, `opdracht`, `antwoord` and `robosoft/ress/toegang/gast`, see [7.5](#75-accounts-from-the-app).
 - The tab is built with `tools/app-koppeling/bouw.py`. If you change a form function in 4.0, run
   `python3 tools/app-koppeling/bouw.py` and then `python3 tools/alle-flows.py`.

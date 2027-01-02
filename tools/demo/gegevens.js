@@ -98,6 +98,7 @@ export function geschiedenis(tot) {
         const autoQ = new Set(opVolgorde.filter(i => i < 28).slice(0, Math.ceil(autoKwh / 2.7)));
         const m = maanden[dag.slice(0, 7)] = maanden[dag.slice(0, 7)] || {};
         const zonderPrijs = dag === "2026-06-03" || dag === "2026-06-04";   // twee dagen zonder prijzen: bij Maand staat dan over hoeveel dagen de bedragen gaan
+        const gepland = s > tot - 21 * DAG, mist = new Set(dag === dagVan(middernacht(DEMODAG) - 12 * UUR) ? [...laad].sort((a, b) => a - b).slice(4, 6) : []), voorspeld = .9 + .16 * toeval("v", dag);
         const koud = 1 + .55 * (1 - zomerdeel(dag)); let zonDag = 0, socMin = 100, socMax = 0;
         for (let i = 0; i < n; i++) {
             const ts = s + i * KW; if (ts >= tot) break;
@@ -107,12 +108,17 @@ export function geschiedenis(tot) {
             const Pc = Math.min(P, L); let r = L - Pc, z = P - Pc, Gc = 0, Gb = 0, Pb = 0, Bc = 0, Bg = 0;
             const ruimte = (100 - soc) / 100 * cap * 1000 / .95, inhoud = Math.max(0, soc - (ontlaad.has(i) ? 25 : 12)) / 100 * cap * 1000 * .95;
             Pb = Math.min(z, ruimte, 1500); z -= Pb;
-            if (laad.has(i)) { Gb = Math.min(1500 - Pb, ruimte - Pb); Gb = Math.max(0, Gb); Gc = r; }
+            const mis = mist.has(i); if (mis) { z += Pb; Pb = 0; }   // twee laadkwartieren die niet lukten, voor Verloop (build 80)
+            if (laad.has(i) && !mis) { Gb = Math.min(1500 - Pb, ruimte - Pb); Gb = Math.max(0, Gb); Gc = r; }
             else { Bc = Math.min(r - Math.min(r, auto), inhoud); Gc = r - Bc; if (ontlaad.has(i)) Bg = Math.min(1500 - Bc, inhoud - Bc); Bg = Math.max(0, Bg); }
             const erbij = (Gb + Pb) * .95 / 1000, af = (Bc + Bg) / .95 / 1000, inkoop = zonderPrijs ? null : +(p[i] * 1.21 + .13085).toFixed(5), verkoop = inkoop;
             if (erbij > .01) { const oud = soc / 100 * cap; prijsAccu = (oud * prijsAccu + Gb / 1000 * (inkoop || .2)) / Math.max(.01, oud + erbij); }
             soc = Math.min(100, Math.max(8, soc + (erbij - af) / cap * 100)); socMin = Math.min(socMin, soc); socMax = Math.max(socMax, soc);
             m[ts] = [Gc, Gb, Pc, Pb, z, Bc, Bg, auto].map(x => Math.round(x * 10) / 10).concat([Math.round(soc * 10) / 10, inkoop, verkoop, Math.round(prijsAccu * 1e5) / 1e5]);
+            if (gepland) {   // wat er gepland was (build 80, tools/verloop/oordeel.js)
+                const stand = laad.has(i) ? 1 : ontlaad.has(i) ? 2 : 0, accu = mis ? 1500 : Gb + Pb - Bc - Bg, rond = (x) => Math.round(x) / 1000;
+                m[ts].push(Math.round(14 + 9 * zomerdeel(dag)), stand, rond(accu * (stand ? .97 + .06 * toeval("pa", dag, i) : 1)), rond(P * voorspeld), rond(huis * (.92 + .14 * toeval("ph", dag, i))), Math.round(mis ? soc + 9 : soc), mis ? 0 : stand, 0);
+            }
         }
         const t = 14 + 9 * zomerdeel(dag);
         const d = dagen[dag] = { cel: [+(3.19 + socMin / 1000).toFixed(3), +(3.33 + (socMax > 97 ? .12 : 0)).toFixed(3)], temp: [+(t).toFixed(1), +(t + 4 + 2 * toeval("t", dag)).toFixed(1)], zonV: Math.round(zonDag / 1000 * (.88 + .24 * toeval("v", dag)) * 10) / 10 };
@@ -166,7 +172,7 @@ export const instellingen = () => JSON.stringify({
     versie: 1, opgeslagenOp: "2026-06-16T18:00:00.000Z",
     victron_blok_instellingen: { espGekoppeld: [{ id: "altherma-demo01", naam: "Warmtepomp", sinds: SLEUTELTS }, { id: "ventilatie-demo01", naam: "Ventilatie", sinds: SLEUTELTS }], ladenMinSocPct: 10, ladenDagStart: "06:00", ladenDagAcSetpointW: 6000, ontlaadDagAcSetpointW: -6000, ladenNachtStart: "21:00", ladenNachtAcSetpointW: 5000, ontlaadNachtAcSetpointW: -5000,
         ontladenMinSocPct: 20, wachtMinSocPct: 10, wachtAcSetpointW: -50, handmatigOverrideDuurMin: 60, gxPlafondDvccA: -1, gxPlafondOmvormerW: -1, rendementPct: 88, rendementGemetenPct: 88, omvormerRendement: .966, accuCapaciteitKwh: ACCU.kwh, aansluitlimietNetKw: 17.25, balansAan: true, balansDag: 6, balansMaxDagen: 14 },
-    cyclus_instellingen: { accuKostenPerKwh: .03, minCyclusVerschil: .05 },
+    cyclus_instellingen: { accuKostenPerKwh: .03, minCyclusVerschil: .05, wisselVoordeel: .02 },
     // De demo speelt op een dag in juni 2026: de tarieven van 2026, met teruggave van energiebelasting. De standaard van RESS zelf is 2027 (build 73).
     tarief_instellingen: { formulaInkoop: "p*1.21+0.02+0.11085", formulaVerkoop: "p*1.21+0.02+0.11085", formulaVerkoopZonnebonus: "(p*1.21+0.02)*1.10+0.11085", zonnebonusActief: true, zonnebonusMaxKwh: 7500 },
     locatie_instellingen: Object.assign({ timeZone: TZ }, PLAATS), vrm_instellingen: { siteId: "123456", token: "demo" }, prijsbron_instellingen: {},

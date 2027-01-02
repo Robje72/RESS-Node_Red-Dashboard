@@ -2,7 +2,7 @@
 
 **English** · [Nederlands](INSTALL.nl.md) · [Deutsch](INSTALL.de.md) · [Français](INSTALL.fr.md) · [Español](INSTALL.es.md)
 
-Valid for <!--versie-->Pre-release 1.0.0<!--/versie--> · Build <!--build-->79<!--/build-->. What every screen and field does is described in the [README](README.md).
+Valid for <!--versie-->Pre-release 1.0.0<!--/versie--> · Build <!--build-->81<!--/build-->. What every screen and field does is described in the [README](README.md).
 
 | Your situation | Start at |
 | --- | --- |
@@ -116,6 +116,9 @@ Choose a moment without a charge or discharge block and without a learning sessi
 
 | You come from | Keep in mind |
 | --- | --- |
+| build 80 | Your settings stay and the access module remains 1.5.1. New field: **Change start time from** (*Settings* > 2). It is set to € 0.02 by itself; there is nothing to fill in. The plan uses the charging power reached as soon as at least 3 charge quarters have been measured in the last 7 days |
+| build 79 | Your settings stay, there is nothing to fill in and the access module remains 1.5.1. If the battery is charging or discharging according to the plan at that moment, wait until the block has finished. Below the bar on the *RESS* page there is now a **Sequence** button. The comparison starts with the first full quarter after updating; for earlier quarters you only see the measurement |
+| build 78 | **You can skip build 79**: import this build directly |
 | build 78 | Your settings stay and there is nothing to fill in. If the battery is charging according to the plan at that moment, wait until the block has finished. There is a new access module, 1.5.1, only for the new name of backups: in the pop-up *New access module* click **Install from the dashboard** and then switch Node-RED off and on again once on the GX. You can also choose *Later*. Backups with the old name stay in the list and still work |
 | build 77 | **You can skip build 78**: import this build directly |
 | build 77 | Your settings stay. There is a new access module, 1.5.1. The dashboard opens *Settings* by itself with the pop-up *New access module*: click **Install from the dashboard** and then switch Node-RED off and on again once on the GX. You can also choose *Later*: only the battery level from the car and the new storage rules for the SD card do not work yet then |
@@ -214,7 +217,7 @@ existing files. Then switch Node-RED off and on again once on the GX. In a new i
 **Emergency access:** Node-RED, tab *0. Toegang*, **Toegang UIT** (access off). If that does not work, remove the line with `require` from `settings-user.js` and restart Node-RED.
 To erase everything: delete `ress-toegang.json` and restart. More about logging in is described in [7. Access](README.md#7-access).
 
-**View demo on the start screen** (optional): also copy `demo/ress-dashboard-demo_Pre-release-1.0.0_build79_2027-01-01_1103.html` to the same folder on the GX and name it `ress-dashboard-demo.html` there, without the build number. Without that file the link is not shown. The demo only shows invented data and cannot reach your dashboard.
+**View demo on the start screen** (optional): also copy `demo/ress-dashboard-demo_Pre-release-1.0.0_build81_2027-01-01_1649.html` to the same folder on the GX and name it `ress-dashboard-demo.html` there, without the build number. Without that file the link is not shown. The demo only shows invented data and cannot reach your dashboard.
 
 ## 7. Troubleshooting
 
@@ -235,7 +238,7 @@ To erase everything: delete `ress-toegang.json` and restart. More about logging 
 
 Everything is stored on the GX in `/data/home/nodered/.node-red/`: `ess_dashboard_instellingen.json` (settings, token and keys), `ress_hoofdschakelaar.json`, `ress-toegang.json` (accounts),
 `ess_accu_gezondheid_a.json` and `_b.json`, and the folders `ress-statistieken/` and `ress-backups/`. For a complete backup, copy these files over SSH. Do not share them: they contain keys.
-`ress_geheugen.json` belongs to it as well: it holds the prices, the plan and the latest notifications for after a restart. You do not have to copy it; if it is missing, RESS fetches everything again.
+`ress_geheugen.json` belongs to it as well: it holds the prices, the plan and the latest notifications and warnings for after a restart. You do not have to copy it; if it is missing, RESS fetches everything again.
 From build 75 `ress-statistieken/` also holds the car's charging charts (`laden_YYYY-MM.jsonl`, a few MB per month at most). With access module 1.3.0 they are copied to the SD card at night as well.
 
 **How long everything is kept** (from build 78, with access module 1.5.0) is set in *Settings > 7. Data*. By default 1 year on the Cerbo and 5 years on the SD card. After that the oldest month is removed; from the Cerbo only once that month is on the card, and from the card earlier only if it is 90% full. RESS never deletes backups.

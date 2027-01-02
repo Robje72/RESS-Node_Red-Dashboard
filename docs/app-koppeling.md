@@ -1,6 +1,6 @@
 # App-koppeling: berichten vanaf build 68
 
-Aanvulling op de bestaande berichten (`status`, `schema`, `analyse`, `meldingen`, `instellingen`, `cmd`, `antwoord`, `accounts/*`, `statistieken/kwartieren` en `/dagen`; die staan in `docs/ress-mqtt.md` in de app-repository, die nog niet openbaar is).
+Aanvulling op de bestaande berichten (`status`, `schema`, `analyse`, `meldingen`, `instellingen`, `cmd`, `antwoord`, `accounts/*`, `statistieken/kwartieren` en `/dagen`; die staan in [`docs/ress-mqtt.md`](https://github.com/Robje72/RESS-App/blob/main/docs/ress-mqtt.md) van de app, [RESS-App](https://github.com/Robje72/RESS-App)).
 Alles loopt via tabblad 6.0 en de MQTT-broker van de Cerbo. De VRM-broker geeft `robosoft/` niet door, dus alleen thuis of via VPN.
 
 ## Regels voor alle berichten
@@ -22,14 +22,37 @@ Alles loopt via tabblad 6.0 en de MQTT-broker van de Cerbo. De VRM-broker geeft 
 | `robosoft/ress/statistieken/kosten` | naar app | bedragen in Statistieken per periode (build 73) |
 | `robosoft/ress/statistieken/laden/vraag` en `robosoft/ress/statistieken/laden` | van / naar app | laadgrafiek van de auto van één dag (build 75) |
 | `robosoft/ress/schema` | naar app | nieuwe velden `zonAccu` en `autoLaden` (build 75) |
+| `robosoft/ress/waarschuwingen` | naar app | waarschuwingen met begin- en eindtijd, nu alleen over de planning (build 80) |
+| `robosoft/ress/verloop/vraag` en `robosoft/ress/verloop` | van / naar app | één dag gepland naast werkelijk, per kwartier (build 80) |
 | `robosoft/ress/accugezondheid`, `/cmd` en `/antwoord` | beide | Accugezondheid en leersessie |
-| `robosoft/ress/status` | naar app | nieuwe velden: hoofdschakelaar, leersessie, Dynamic ESS (build 69), `sdKaart` (build 73), `prijzen` (build 74), `build` (build 77), `versie` (build 78) |
+| `robosoft/ress/status` | naar app | nieuwe velden: hoofdschakelaar, leersessie, Dynamic ESS (build 69), `sdKaart` (build 73), `prijzen` (build 74), `build` (build 77), `versie` (build 78), `laadvermogen` (build 81) |
 | `robosoft/ress/installatie/cmd` en `/antwoord` | van / naar app | eerste installatie, Snel instellen, backups, SD-kaart en importeren (build 70 en 73) |
 | `robosoft/ress/accounts/herstel` en `/antwoord` | van / naar app | pincode vergeten en eerste keer inloggen (build 76) |
 | `robosoft/evtimer/set` en `robosoft/evtimer/state` | van / naar app | de laadtimer; vanaf build 73 door RESS zelf uitgevoerd |
 | `robosoft/ress/app/open` | van app | welke pagina de app open heeft (build 69) |
 | `robosoft/ress/apparaten`, `/cmd` en `/antwoord` | beide | externe apparaten, zoals een warmtepomp of ventilatie (build 78) |
 | `robosoft/ress/verversen`, `/cmd` en `/antwoord` | - | **vervallen in build 69**: ververstijden stel je alleen op het dashboard in |
+
+## Nieuw en gewijzigd in build 81
+
+**De app blijft werken zonder aanpassing.** Er vervalt niets.
+
+- **Nieuwe instelling `wisselVoordeel`** (label *Starttijd wisselen vanaf*, formulier 2, naast `minCyclus`): getal in euro, 0 t/m 5, standaard 0,02. Het is het voordeel in totaal over de hele planning, **niet per kWh**. 0 = wisselen bij elk voordeel. Staat in `robosoft/ress/instellingen` en gaat mee in `{ cmd: "instellingen", waarden: { wisselVoordeel: 0.02 } }`.
+  Stuurt een oudere app het veld niet mee, dan blijft de waarde staan. Buiten de grenzen: geweigerd met de reden *starttijd wisselen vanaf: 0 t/m 5*.
+- **Gehaald laadvermogen `status.laadvermogen`**: `{ dag, nacht }` in W aan de accukant, elk een getal of `null`. Het is wat de accu de laatste 7 dagen bij laden uit het net haalde. `null` = te weinig gemeten, of het ingestelde vermogen wordt gehaald: reken dan met `ladenDag` en `ladenNacht`.
+  Dag en nacht volgen `dagStart` en `nachtStart`. Gebruik dit voor het vermogen per laadkwartier en voor de schatting bij handmatig laden. De lijst met kwartieren op het dashboard en `kwh` in `schema` gebruiken het ook.
+- **Logboek**: twee nieuwe regels met `s: "melding"`, te lezen met `logDag`:
+  - `{ t, s: "melding", kop: "Laden gepland, maar de accu laadt niet", tekst, niveau: "waarschuwing", code: "laadt_niet", q, soc: [gemeten, gepland] }`: hooguit een per kwartier, vanaf 2 minuten na het begin. `q` is het begin van het kwartier in ms, `tekst` bevat kwartier, SoC en wat de sturing deed.
+  - `{ t, s: "melding", kop: "De accu laadt weer volgens de planning", tekst, niveau: "info", code: "laadt_weer", q }`.
+- **Rustigere planning**: starttijden in `schema` wijzigen minder vaak. Aan de berichten verandert niets.
+
+## Nieuw en gewijzigd in build 80
+
+**De app blijft werken zonder aanpassing.** Er komen twee onderwerpen bij en er vervalt niets.
+
+- **Waarschuwingen**: `robosoft/ress/waarschuwingen`, zie *Waarschuwingen*. `status.waarschuwingen` (een aantal) en `status.waarschuwingTekst` houden hun naam en betekenis.
+- **Verloop van een dag**: `robosoft/ress/verloop`, alleen op verzoek en niet retained, zie *Verloop van een dag*.
+- `meldingen` krijgt regels met bron *Controle van de planning*: het begin en het einde van een waarschuwing, en één keer als zon, verbruik, laden of ontladen 5 van de laatste 7 dagen dezelfde kant op afwijkt.
 
 ## Nieuw en gewijzigd in build 77
 
@@ -346,6 +369,30 @@ Vraag: `{ id, ts, dag: "JJJJ-MM-DD", kal }`. `kal: true` vraagt ook de kalender 
 Antwoord op `robosoft/ress/statistieken/history`: `{ v, id, ok, code, fout, ts, dag, vandaag, gisteren, eerste, van, q, ... }`, dezelfde gegevens als de pagina History. `q` zijn de kwartieren vanaf `van`; een dag kan 92, 96 of 100 kwartieren hebben.
 Een datum die niet bestaat, nog moet komen of vóór `eerste` ligt geeft `code: "ongeldig"`.
 
+## Waarschuwingen: `robosoft/ress/waarschuwingen` (build 80)
+
+Retained, QoS 1: `{ v: 1, ts, controleTs, aan, items: [{ id, soort, niveau, titel, tekst, begin, eind, voor, pagina, gegevens }] }`. Komt bij elke wijziging, na elke controle (elk kwartier), na een herstart en anders elke 5 minuten, ook met lege `items`.
+
+- `controleTs`: de laatste controle. Loopt door bij Dynamic ESS, een handmatige stand en een leersessie. `null` vlak na de eerste start. `aan: false` = RESS staat uit en controleert niet; dit bericht gaat dan toch door.
+  Is `ts`, of `controleTs` bij `aan: true`, ouder dan 30 minuten, dan controleert RESS niet meer of is er geen verbinding.
+- `id` blijft gelijk zolang het probleem duurt, ook na een herstart. `begin` is het begin van het eerste kwartier dat misging, `eind` het moment waarop het voorbij was; `null` = loopt nog. Open items blijven staan, opgeloste 48 uur, samen hooguit 20, nieuwste eerst.
+- `soort`: nu alleen `planning`. Later mogelijk `storing`, `laadpaal`, `prijzen`, `opslag`, `account` en `onderhoud`: toon een onbekende soort gewoon met `titel` en `tekst`. `niveau`: `info`, `warn` of `err`. `voor`: `alle` of `beheerder`. `pagina`: zoals bij *Tempo en open pagina*.
+- `gegevens` bij `planning`: `{ afwijking, soc, socGepland, kwh, kwhGepland, gemist, tot, reden }`. `afwijking`: `laadt_niet`, `laadt_te_weinig`, `ontlaadt_niet` of `ontlaadt_te_weinig`. `gemist` is het aantal kwartieren tot nu toe, `tot` het einde van het laatste. `reden`: nummer 9 (geen goede SoC van de accu) of `null`.
+  `tekst`, `gemist`, `tot` en de kWh veranderen zolang de waarschuwing open staat. Stuur een pushmelding dus op een nieuw `id`, niet op elke wijziging.
+- Wanneer: 2 geplande laad- of ontlaadkwartieren achter elkaar met minder dan de helft van de energie en geen bekende reden, 3 zulke kwartieren binnen 3 uur, of meer dan een kwart en minstens 1 kWh te weinig binnen 3 uur.
+
+## Verloop van een dag: `robosoft/ress/verloop` (build 80)
+
+Vraag op `robosoft/ress/verloop/vraag`: `{ id, ts, dag: "JJJJ-MM-DD" }`. Vraag dit pas als de gebruiker het Verloop opent (ongeveer 20 kB per dag).
+Antwoord op `robosoft/ress/verloop` (niet retained): `{ v, id, ok, code, fout, ts, dag, totaal, week, panelen, kwartieren }`, alleen voorbije kwartieren.
+
+- `kwartieren`: `[{ ts, gepland: { stand, accu, zon, verbruik, soc }, gemeten: { stand, accu, zon, verbruik, soc }, oordeel, reden }]`. Energie in kWh aan de accukant, `accu` met + voor laden en - voor ontladen; `verbruik` is zonder auto. `gepland` is `null` van vóór build 80 of als RESS gestopt was; een losse waarde is `null` als hij niet bekend is.
+  `stand`: `wacht`, `laden`, `ontladen`, en bij `gemeten` ook `dess` of `uit`. `oordeel`: `goed`, `rood` (minder dan de helft, geen bekende reden), `oranje` (meer dan 20% anders), `reden` (anders, met een bekende reden) of `null` (geen planning). `reden`: Nederlandse tekst, of `null` bij `goed`.
+- `totaal`: `{ n, laden: [gepland, gemeten], ontladen, zon, huis }` in kWh over de `n` kwartieren met een planning. Bij laden en ontladen tellen alleen de kwartieren die daarvoor gepland waren.
+- `week`: de laatste 7 hele dagen. `{ dagen, laden: { pct, kant, aantal }, ontladen, zon, huis }`. `pct` is het verschil met de planning (`null` bij minder dan 3 dagen), `kant` 1 = 5 of meer dagen duidelijk hoger, -1 = lager, 0 = niet uit de pas.
+- `panelen`: `{ nu, jaarEerder }`, het gemeten rendement van de zonnepanelen in procenten, `null` bij minder dan 5 bruikbare dagen. Het staat los van `instellingen.zonRendement`.
+- `code`: `ongeldig` (datum bestaat niet of moet nog komen), `laden` (RESS leest de metingen nog in) of `uit` (RESS staat uit).
+
 ## Laadgrafiek van de auto: `robosoft/ress/statistieken/laden` (build 75)
 
 Vraag op `robosoft/ress/statistieken/laden/vraag`: `{ id, ts, dag: "JJJJ-MM-DD" }`. Vraag dit pas als de gebruiker een laadsessie opent.
@@ -401,6 +448,7 @@ Codes: `onbekend, tijd, ongeldig, beheerder, geblokkeerd, bezig, geenSessie, gee
 | Veld | Inhoud |
 | --- | --- |
 | `build` | nummer van de RESS-build die draait, bijvoorbeeld 77 (vanaf build 77) |
+| `laadvermogen` | `{ dag, nacht }`: gehaald laadvermogen in W aan de accukant, of `null` (vanaf build 81) |
 | `versie` | versienaam (vanaf build 78): `{ nummer: "1.0.0", pre: true, tekst: "Pre-release 1.0.0" }`. Toon `tekst` zoals hij is, in elke taal gelijk, bijvoorbeeld *Pre-release 1.0.0 · Build 78*. Vergelijk altijd op `build`, nooit op `versie`. Ontbreekt het veld of is het `null`, toon dan alleen het buildnummer |
 | `aan` | false: RESS staat uit (Node-RED, tabblad 0. Toegang). Victron regelt de accu zelf |
 | `uitSinds` | epoch-ms, of `null` als RESS aan staat |

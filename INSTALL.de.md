@@ -2,7 +2,7 @@
 
 [English](INSTALL.md) · [Nederlands](INSTALL.nl.md) · **Deutsch** · [Français](INSTALL.fr.md) · [Español](INSTALL.es.md)
 
-Gilt für <!--versie-->Pre-release 1.0.0<!--/versie--> · Build <!--build-->79<!--/build-->. Was jeder Bildschirm und jedes Feld macht, steht in der [README](README.de.md).
+Gilt für <!--versie-->Pre-release 1.0.0<!--/versie--> · Build <!--build-->81<!--/build-->. Was jeder Bildschirm und jedes Feld macht, steht in der [README](README.de.md).
 
 | Deine Situation | Beginne bei |
 | --- | --- |
@@ -116,6 +116,9 @@ Wähle einen Moment ohne Lade- oder Entladeblock und ohne Lernsitzung. Bis du au
 
 | Du kommst von | Beachte |
 | --- | --- |
+| Build 80 | Deine Einstellungen bleiben und das Zugangsmodul bleibt 1.5.1. Neues Feld: **Startzeit wechseln ab** (*Einstellungen* > 2). Es steht von selbst auf 0,02 €; du musst nichts ausfüllen. Die Planung rechnet mit der erreichten Ladeleistung, sobald in den letzten 7 Tagen mindestens 3 Ladeviertelstunden gemessen wurden |
+| Build 79 | Deine Einstellungen bleiben, du musst nichts ausfüllen und das Zugangsmodul bleibt 1.5.1. Lädt oder entlädt die Batterie gerade nach Plan, dann warte, bis der Block fertig ist. Unter dem Balken auf der Seite *RESS* steht jetzt die Schaltfläche **Ablauf**. Der Vergleich beginnt mit der ersten vollen Viertelstunde nach dem Aktualisieren; davor siehst du nur die Messung |
+| Build 78 | **Build 79 kannst du überspringen**: Importiere direkt diesen Build |
 | Build 78 | Deine Einstellungen bleiben und du musst nichts ausfüllen. Lädt die Batterie gerade nach Plan, dann warte, bis der Block fertig ist. Es gibt ein neues Zugangsmodul, 1.5.1, nur für den neuen Namen der Backups: Klicke im Fenster *Neues Zugangsmodul* auf **Über das Dashboard installieren** und schalte Node-RED danach am GX einmal aus und wieder ein. *Später* geht auch. Backups mit dem alten Namen bleiben in der Liste und bleiben nutzbar |
 | Build 77 | **Build 78 kannst du überspringen**: Importiere direkt diesen Build |
 | Build 77 | Deine Einstellungen bleiben. Es gibt ein neues Zugangsmodul, 1.5.1. Das Dashboard öffnet von selbst *Einstellungen* mit dem Fenster *Neues Zugangsmodul*: Klicke auf **Über das Dashboard installieren** und schalte Node-RED danach am GX einmal aus und wieder ein. Du kannst auch *Später* wählen: Nur der Akkustand aus dem Auto und die neuen Aufbewahrungsregeln für die SD-Karte funktionieren dann noch nicht |
@@ -214,7 +217,7 @@ vorhandene Dateien. Schalte Node-RED am GX danach einmal aus und wieder ein. Bei
 **Notzugang:** Node-RED, Tabblatt *0. Toegang*, **Toegang UIT** (Zugang aus). Klappt das nicht, entferne die Zeile mit `require` aus `settings-user.js` und starte Node-RED neu.
 Alles löschen: `ress-toegang.json` löschen und neu starten. Mehr zur Anmeldung steht unter [7. Zugang](README.de.md#7-zugang).
 
-**Demo auf dem Startbildschirm** (optional): Kopiere auch `demo/ress-dashboard-demo_Pre-release-1.0.0_build79_2027-01-01_1103.html` in denselben Ordner auf dem GX und nenne sie dort `ress-dashboard-demo.html`, also ohne Buildnummer. Ohne diese Datei fehlt der Link. Die Demo zeigt nur erfundene Daten und kommt nicht an dein Dashboard heran.
+**Demo auf dem Startbildschirm** (optional): Kopiere auch `demo/ress-dashboard-demo_Pre-release-1.0.0_build81_2027-01-01_1649.html` in denselben Ordner auf dem GX und nenne sie dort `ress-dashboard-demo.html`, also ohne Buildnummer. Ohne diese Datei fehlt der Link. Die Demo zeigt nur erfundene Daten und kommt nicht an dein Dashboard heran.
 
 ## 7. Probleme lösen
 
@@ -235,7 +238,7 @@ Alles löschen: `ress-toegang.json` löschen und neu starten. Mehr zur Anmeldung
 
 Alles steht auf dem GX in `/data/home/nodered/.node-red/`: `ess_dashboard_instellingen.json` (Einstellungen, Token und Schlüssel), `ress_hoofdschakelaar.json`, `ress-toegang.json` (Konten),
 `ess_accu_gezondheid_a.json` und `_b.json` sowie die Ordner `ress-statistieken/` und `ress-backups/`. Für ein vollständiges Backup kopierst du diese Dateien über SSH. Gib sie nicht weiter: Sie enthalten Schlüssel.
-`ress_geheugen.json` gehört auch dazu: Darin stehen die Preise, die Planung und die letzten Meldungen für nach einem Neustart. Du musst die Datei nicht mitkopieren; fehlt sie, holt RESS alles neu.
+`ress_geheugen.json` gehört auch dazu: Darin stehen die Preise, die Planung und die letzten Meldungen und Warnungen für nach einem Neustart. Du musst die Datei nicht mitkopieren; fehlt sie, holt RESS alles neu.
 Ab Build 75 stehen in `ress-statistieken/` auch die Ladekurven des Autos (`laden_JJJJ-MM.jsonl`, höchstens ein paar MB pro Monat). Mit Zugangsmodul 1.3.0 kommen sie nachts mit auf die SD-Karte.
 
 **Wie lange alles bleibt** (ab Build 78, mit Zugangsmodul 1.5.0), wählst du unter *Einstellungen > 7. Daten*. Auf dem Cerbo standardmäßig 1 Jahr, auf der SD-Karte 5 Jahre. Danach wird der älteste Monat gelöscht; vom Cerbo erst, wenn dieser Monat auf der Karte steht, und von der Karte früher nur, wenn sie zu 90% voll ist. Backups löscht RESS nie.
